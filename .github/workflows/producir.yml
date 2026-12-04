@@ -1,0 +1,67 @@
+name: Producir vídeo
+
+# Genera la apertura del vídeo 001 con voz, subtítulos, sonido y miniaturas,
+# y deja los resultados en la rama `entregas`. No usa claves ni servicios de pago.
+on:
+  workflow_dispatch:
+  push:
+    branches: [video-001]
+    paths:
+      - "src/pqo/video/**"
+      - "herramientas/producir.py"
+      - "herramientas/miniaturas.py"
+      - "guiones/001-tierra-gira/apertura.txt"
+      - ".github/workflows/producir.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: producir
+  cancel-in-progress: true
+
+jobs:
+  producir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "kokoro>=0.9.4" soundfile numpy scipy pillow PyYAML pytest faster-whisper
+      - name: Pruebas
+        run: pytest -q
+      - name: Producir
+        run: |
+          python herramientas/producir.py --salida out
+          python herramientas/miniaturas.py out
+      - name: Control técnico
+        run: |
+          cd out
+          rm -f mezcla.wav
+          ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=nw=1 video-001-apertura.mp4 | tee control-tecnico.txt
+          ffmpeg -hide_banner -nostats -i video-001-apertura.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -n 12 | tee -a control-tecnico.txt
+          ffmpeg -loglevel error -y -i video-001-apertura.mp4 -vf "fps=1/3,scale=480:-1,tile=6x5" -frames:v 1 -q:v 4 hoja-de-contactos.jpg
+          ls -la
+      - name: Publicar en la rama entregas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b entregas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Entrega del vídeo 001 (apertura), ejecución ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" entregas
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-001-apertura
+          path: out/
+          retention-days: 7

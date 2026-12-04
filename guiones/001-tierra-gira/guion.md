@@ -6,13 +6,13 @@ estado: borrador
 
 ## Dato inicial
 
-Ahora mismo, mientras escuchas esto sin moverte del sitio, te estás desplazando hacia el este a una velocidad enorme. En casi cualquier ciudad donde se habla español, a más de mil kilómetros por hora. Cerca del ecuador, a más de mil seiscientos. Eso es más rápido que el sonido. Más rápido que un avión de pasajeros. Y sin embargo el vaso que tienes en la mesa no tiembla, el pelo no se te mueve y, si cierras los ojos, jurarías que estás completamente quieto.
+Ahora mismo vas a más de mil kilómetros por hora. Y no se te ha movido ni el café. No es una forma de hablar. Mientras escuchas esto, sentado y quieto, la Tierra te arrastra hacia el este más rápido que un avión de pasajeros. Cerca del ecuador, más rápido que el sonido. Y tú, tan tranquilo. El vaso no tiembla. El pelo no se mueve. Si cierras los ojos, jurarías que estás parado.
 
 ## Promesa
 
-Durante casi dos mil años, esa quietud fue el mejor argumento contra la idea de que la Tierra gira. Si de verdad nos moviéramos tan deprisa, decían, lo notaríamos. Habría un viento permanente. Las piedras caerían torcidas. Los pájaros se quedarían atrás.
+Durante casi dos mil años, esa calma fue el mejor argumento contra la idea de que la Tierra gira. Si de verdad fuéramos tan deprisa, decían, lo notaríamos. Habría un viento brutal. Las piedras caerían torcidas. Y los pájaros se quedarían atrás, preguntándose dónde está su árbol. Era un buen argumento. Y está equivocado.
 
-Era un argumento serio, y no es fácil de rebatir. En este vídeo vamos a ver por qué falla, paso a paso. Vamos a ver qué es lo que tu cuerpo siente de verdad cuando se mueve, por qué la velocidad no está en esa lista, y cómo se demostró que la Tierra gira sin salir de un edificio. Al final vas a poder explicar por qué un avión en pleno vuelo se parece más a tu sofá de lo que crees. Y vas a descubrir que, en cierto modo, sí notamos el giro. Solo hay que saber dónde mirar.
+En este vídeo vamos a ver por qué. Qué siente de verdad tu cuerpo cuando se mueve. Por qué la velocidad no está en esa lista. Y cómo se demostró que la Tierra gira sin salir de un edificio. Al final vas a descubrir que sí notamos el giro. Solo hay que saber dónde mirar.
 
 ## El argumento de la torre
 
@@ -84,7 +84,7 @@ En la Tierra pasa lo mismo. Estás tomando una curva enorme, todo el tiempo. As�
 
 Hay dos cosas que cuentan. La velocidad, que es muy alta. Y lo cerrada que es la curva, que aquí es lo decisivo. Porque esta curva tiene un radio de más de seis mil kilómetros, y tardas un día entero en completarla.
 
-Una vuelta al día. Para hacerte una idea de lo lento que es ese giro, mira la aguja de las horas de un reloj. Da una vuelta cada doce horas. La aguja de las horas gira el doble de rápido que la Tierra.
+Una vuelta al día. Para hacerte una idea de lo lento que es ese giro, mira la aguja de las horas de un reloj. Da una vuelta cada doce horas. La aguja de las horas gira el doble de rápido que la Tierra. Un planeta entero, perdiendo una carrera contra un reloj de pared.
 
 Si haces la cuenta, la aceleración que produce el giro de la Tierra en el ecuador es de unos tres centímetros por segundo cada segundo. La gravedad, que es la aceleración con la que caen las cosas, es de casi diez metros por segundo cada segundo. El giro de la Tierra equivale, por tanto, a una tercera parte del uno por ciento de la gravedad.
 
@@ -110,7 +110,7 @@ El segundo motivo es más curioso. La Tierra lleva miles de millones de años gi
 
 Así que en el ecuador estás más lejos del centro, y la gravedad allí es algo más débil.
 
-Esa forma tiene una consecuencia que sorprende. El Everest es la montaña más alta sobre el nivel del mar. Pero el punto de la superficie más alejado del centro de la Tierra no es su cima. Es la cima del Chimborazo, un volcán de Ecuador, que está casi sobre la línea ecuatorial y se beneficia de ese abultamiento.
+Esa forma tiene una consecuencia que sorprende. El Everest es la montaña más alta sobre el nivel del mar. Pero el punto de la superficie más alejado del centro de la Tierra no es su cima. Es la cima del Chimborazo, un volcán de Ecuador, que está casi sobre la línea ecuatorial y se beneficia de ese abultamiento. Lo sentimos, Everest.
 
 El giro de la Tierra, entonces, sí se nota. Está escrito en la forma del planeta.
 

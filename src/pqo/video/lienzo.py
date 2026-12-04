@@ -1,0 +1,164 @@
+"""Lienzo de dibujo con cámara (zoom y desplazamiento) y suavizado de bordes.
+
+Las formas se dibujan al doble de resolución y se reducen, para que los bordes
+salgan limpios; el texto se dibuja después, a resolución final.
+"""
+from __future__ import annotations
+
+import math
+from functools import lru_cache
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ANCHO, ALTO = 1920, 1080
+S = 2  # sobremuestreo de las formas
+FUENTES = Path(__file__).resolve().parents[3] / "recursos" / "fuentes"
+PESOS = {"black": "Inter-Black.otf", "extrabold": "Inter-ExtraBold.otf",
+         "bold": "Inter-Bold.otf", "semibold": "Inter-SemiBold.otf"}
+
+FONDO = (11, 15, 20)
+BLANCO = (242, 244, 247)
+AMARILLO = (255, 197, 61)
+CIAN = (94, 214, 255)
+NARANJA = (255, 138, 61)
+VERDE = (61, 214, 140)
+ROJO = (255, 92, 92)
+GRIS = (120, 132, 148)
+AZUL_OSCURO = (18, 50, 74)
+
+
+def clamp(x, a=0.0, b=1.0):
+    return a if x < a else b if x > b else x
+
+
+def prog(t, inicio, dur):
+    """Progreso 0-1 de un tramo que empieza en `inicio` y dura `dur`."""
+    return clamp((t - inicio) / dur) if dur > 0 else float(t >= inicio)
+
+
+def suave(x):
+    x = clamp(x)
+    return x * x * (3 - 2 * x)
+
+
+def sale(x):
+    """Desaceleración: rápido al principio, frena al final."""
+    x = clamp(x)
+    return 1 - (1 - x) ** 3
+
+
+def rebote(x):
+    """Entrada con un pequeño exceso, para dar énfasis."""
+    x = clamp(x)
+    if x <= 0:
+        return 0.0
+    c1, c3 = 1.70158, 2.70158
+    return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
+
+
+def mezcla(c1, c2, a):
+    a = clamp(a)
+    return tuple(int(round(c1[i] + (c2[i] - c1[i]) * a)) for i in range(3))
+
+
+@lru_cache(maxsize=256)
+def fuente(peso: str, tam: int):
+    return ImageFont.truetype(str(FUENTES / PESOS[peso]), max(6, tam))
+
+
+@lru_cache(maxsize=1)
+def _degradado():
+    img = Image.new("RGB", (ANCHO, ALTO))
+    px = img.load()
+    for y in range(ALTO):
+        k = y / ALTO
+        c = (int(9 + 8 * k), int(13 + 12 * k), int(19 + 22 * k))
+        for x in range(ANCHO):
+            px[x, y] = c
+    return img
+
+
+class Lienzo:
+    def __init__(self, zoom: float = 1.0, cx: float = ANCHO / 2, cy: float = ALTO / 2):
+        self.zoom, self.cx, self.cy = zoom, cx, cy
+        self.capa = Image.new("RGBA", (ANCHO * S, ALTO * S), (0, 0, 0, 0))
+        self.d = ImageDraw.Draw(self.capa)
+        self.textos = []
+
+    # --- cámara -------------------------------------------------------
+    def _p(self, x, y):
+        return ((x - self.cx) * self.zoom + ANCHO / 2, (y - self.cy) * self.zoom + ALTO / 2)
+
+    def _s(self, v):
+        return v * self.zoom
+
+    def sin_camara(self):
+        """Devuelve un lienzo que comparte capa pero ignora la cámara (subtítulos, rótulos fijos)."""
+        otro = Lienzo.__new__(Lienzo)
+        otro.zoom, otro.cx, otro.cy = 1.0, ANCHO / 2, ALTO / 2
+        otro.capa, otro.d, otro.textos = self.capa, self.d, self.textos
+        return otro
+
+    # --- formas ---------------------------------------------------------
+    def circulo(self, x, y, r, relleno=None, borde=None, grosor=0):
+        px, py = self._p(x, y)
+        r = self._s(r)
+        self.d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S],
+                       fill=relleno, outline=borde, width=max(1, int(self._s(grosor) * S)) if borde else 0)
+
+    def elipse(self, x, y, rx, ry, relleno=None, borde=None, grosor=0):
+        px, py = self._p(x, y)
+        rx, ry = self._s(rx), self._s(ry)
+        if rx < 0.5 or ry < 0.5:
+            return
+        self.d.ellipse([(px - rx) * S, (py - ry) * S, (px + rx) * S, (py + ry) * S],
+                       fill=relleno, outline=borde, width=max(1, int(self._s(grosor) * S)) if borde else 0)
+
+    def linea(self, x1, y1, x2, y2, color, grosor=4):
+        a, b = self._p(x1, y1), self._p(x2, y2)
+        w = max(1, int(self._s(grosor) * S))
+        self.d.line([a[0] * S, a[1] * S, b[0] * S, b[1] * S], fill=color, width=w)
+        r = w / 2
+        for q in (a, b):  # extremos redondeados
+            self.d.ellipse([q[0] * S - r, q[1] * S - r, q[0] * S + r, q[1] * S + r], fill=color)
+
+    def poligono(self, puntos, relleno):
+        self.d.polygon([(p[0] * S, p[1] * S) for p in (self._p(*q) for q in puntos)], fill=relleno)
+
+    def caja(self, x, y, w, h, relleno=None, borde=None, grosor=0, radio=18):
+        """Rectángulo redondeado centrado en (x, y)."""
+        px, py = self._p(x, y)
+        w, h = self._s(w), self._s(h)
+        if w < 2 or h < 2:
+            return
+        self.d.rounded_rectangle([(px - w / 2) * S, (py - h / 2) * S, (px + w / 2) * S, (py + h / 2) * S],
+                                 radius=int(min(self._s(radio), w / 2, h / 2) * S), fill=relleno, outline=borde,
+                                 width=max(1, int(self._s(grosor) * S)) if borde else 0)
+
+    def flecha(self, x1, y1, x2, y2, color, grosor=6, punta=22):
+        ang = math.atan2(y2 - y1, x2 - x1)
+        bx, by = x2 - punta * math.cos(ang), y2 - punta * math.sin(ang)
+        self.linea(x1, y1, bx, by, color, grosor)
+        self.poligono([(x2, y2),
+                       (bx - punta * 0.55 * math.sin(ang), by + punta * 0.55 * math.cos(ang)),
+                       (bx + punta * 0.55 * math.sin(ang), by - punta * 0.55 * math.cos(ang))], color)
+
+    # --- texto ----------------------------------------------------------
+    def texto(self, x, y, s, tam, color=BLANCO, peso="extrabold", ancla="mm"):
+        px, py = self._p(x, y)
+        self.textos.append((px, py, s, int(round(self._s(tam))), color, peso, ancla))
+
+    @staticmethod
+    def ancho_texto(s, tam, peso="extrabold"):
+        return fuente(peso, int(tam)).getlength(s)
+
+    # --- salida ---------------------------------------------------------
+    def imagen(self) -> Image.Image:
+        base = _degradado().copy()
+        capa = self.capa.reduce(S)
+        base.paste(capa, (0, 0), capa)
+        d = ImageDraw.Draw(base)
+        for px, py, s, tam, color, peso, ancla in self.textos:
+            d.text((px, py), s, font=fuente(peso, tam), fill=color, anchor=ancla)
+        return base
