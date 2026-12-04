@@ -1,0 +1,98 @@
+{
+  "duracion_s": 162.1,
+  "fotogramas": 4863,
+  "segundos_de_render": 372.3,
+  "alineacion_de_palabras": "reconocedor de voz en 33 de 33 líneas; proporcional en el resto",
+  "palabras": 464,
+  "grupos_de_subtitulos": 137,
+  "escenas": {
+    "inercia": {
+      "inicio": 0.0,
+      "dura": 9.77
+    },
+    "intuicion": {
+      "inicio": 9.77,
+      "dura": 7.65
+    },
+    "bici_pelota": {
+      "inicio": 17.42,
+      "dura": 5.67
+    },
+    "rozamiento": {
+      "inicio": 23.09,
+      "dura": 7.75
+    },
+    "ley": {
+      "inicio": 30.84,
+      "dura": 7.06
+    },
+    "en_avion": {
+      "inicio": 37.9,
+      "dura": 7.98
+    },
+    "vaso": {
+      "inicio": 45.88,
+      "dura": 15.42
+    },
+    "compartido": {
+      "inicio": 61.3,
+      "dura": 8.38
+    },
+    "trenes": {
+      "inicio": 69.68,
+      "dura": 32.1
+    },
+    "preguntas": {
+      "inicio": 101.78,
+      "dura": 3.86
+    },
+    "salto": {
+      "inicio": 105.64,
+      "dura": 16.64
+    },
+    "en_helicoptero": {
+      "inicio": 122.28,
+      "dura": 20.5
+    },
+    "primera_pieza": {
+      "inicio": 142.78,
+      "dura": 19.32
+    }
+  },
+  "escena_mas_larga_s": 32.1,
+  "tiempos_de_linea": {
+    "1": 0.2,
+    "2": 2.68,
+    "3": 9.89,
+    "4": 12.48,
+    "5": 17.54,
+    "6": 23.21,
+    "7": 28.41,
+    "8": 30.96,
+    "9": 38.02,
+    "10": 40.24,
+    "11": 46.0,
+    "12": 51.4,
+    "13": 61.42,
+    "14": 66.16,
+    "15": 69.8,
+    "16": 75.01,
+    "17": 81.15,
+    "18": 85.21,
+    "19": 90.96,
+    "20": 95.84,
+    "21": 101.9,
+    "22": 105.76,
+    "23": 110.4,
+    "24": 116.3,
+    "25": 122.4,
+    "26": 123.89,
+    "27": 130.07,
+    "28": 131.92,
+    "29": 138.8,
+    "30": 142.9,
+    "31": 147.1,
+    "32": 151.84,
+    "33": 155.63
+  }
+}
