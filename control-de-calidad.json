@@ -1,0 +1,76 @@
+{
+  "duracion_s": 67.1,
+  "fotogramas": 2012,
+  "segundos_de_render": 178.4,
+  "alineacion_de_palabras": "reconocedor de voz en 19 de 19 líneas; proporcional en el resto",
+  "palabras": 183,
+  "grupos_de_subtitulos": 57,
+  "escenas": {
+    "velocidad": {
+      "inicio": 0.0,
+      "dura": 3.44
+    },
+    "cafe": {
+      "inicio": 3.44,
+      "dura": 2.38
+    },
+    "gira": {
+      "inicio": 5.82,
+      "dura": 9.29
+    },
+    "barras": {
+      "inicio": 15.11,
+      "dura": 2.97
+    },
+    "tranquilo": {
+      "inicio": 18.08,
+      "dura": 7.33
+    },
+    "dos_mil": {
+      "inicio": 25.41,
+      "dura": 6.35
+    },
+    "objeciones": {
+      "inicio": 31.76,
+      "dura": 7.72
+    },
+    "pajaro": {
+      "inicio": 39.48,
+      "dura": 4.52
+    },
+    "sello": {
+      "inicio": 44.0,
+      "dura": 3.66
+    },
+    "promesa": {
+      "inicio": 47.66,
+      "dura": 12.52
+    },
+    "final": {
+      "inicio": 60.18,
+      "dura": 6.92
+    }
+  },
+  "escena_mas_larga_s": 12.52,
+  "tiempos_de_linea": {
+    "1": 0.2,
+    "2": 3.56,
+    "3": 5.94,
+    "4": 7.92,
+    "5": 15.23,
+    "6": 18.2,
+    "7": 19.88,
+    "8": 25.53,
+    "9": 31.88,
+    "10": 35.76,
+    "11": 39.6,
+    "12": 44.12,
+    "13": 46.06,
+    "14": 47.78,
+    "15": 50.29,
+    "16": 53.39,
+    "17": 56.15,
+    "18": 60.3,
+    "19": 63.66
+  }
+}
