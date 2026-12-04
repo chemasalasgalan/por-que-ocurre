@@ -10,6 +10,8 @@ on:
       - "src/**"
       - "tests/**"
       - "config/**"
+      - "guiones/**"
+      - "herramientas/**"
       - "requirements.txt"
       - ".github/workflows/prueba-entorno.yml"
 
@@ -38,6 +40,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Controles automáticos
         run: pytest -q
+      - name: Controles de los guiones
+        run: python herramientas/comprobar_guiones.py
       - name: Render de prueba
         run: |
           PYTHONPATH=src manim render -ql --media_dir out src/pqo/scenes/smoke.py Prueba
