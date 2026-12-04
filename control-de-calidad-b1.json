@@ -1,0 +1,87 @@
+{
+  "duracion_s": 142.7,
+  "fotogramas": 4281,
+  "segundos_de_render": 345.3,
+  "alineacion_de_palabras": "reconocedor de voz en 26 de 26 líneas; proporcional en el resto",
+  "palabras": 389,
+  "grupos_de_subtitulos": 123,
+  "escenas": {
+    "objecion": {
+      "inicio": 0.0,
+      "dura": 3.44
+    },
+    "torre_suelta": {
+      "inicio": 3.44,
+      "dura": 8.08
+    },
+    "torre_mueve": {
+      "inicio": 11.52,
+      "dura": 12.95
+    },
+    "torre_real": {
+      "inicio": 24.47,
+      "dura": 4.51
+    },
+    "aristoteles": {
+      "inicio": 28.98,
+      "dura": 9.36
+    },
+    "cielo_no": {
+      "inicio": 38.34,
+      "dura": 6.58
+    },
+    "galileo": {
+      "inicio": 44.92,
+      "dura": 13.17
+    },
+    "entra_cabina": {
+      "inicio": 58.09,
+      "dura": 14.07
+    },
+    "parado": {
+      "inicio": 72.16,
+      "dura": 15.87
+    },
+    "navega": {
+      "inicio": 88.03,
+      "dura": 24.04
+    },
+    "conclusion": {
+      "inicio": 112.07,
+      "dura": 9.99
+    },
+    "vuelta_torre": {
+      "inicio": 122.06,
+      "dura": 20.64
+    }
+  },
+  "escena_mas_larga_s": 24.04,
+  "tiempos_de_linea": {
+    "1": 0.2,
+    "2": 3.56,
+    "3": 8.44,
+    "4": 11.64,
+    "5": 18.06,
+    "6": 24.59,
+    "7": 29.1,
+    "8": 35.1,
+    "9": 38.46,
+    "10": 45.04,
+    "11": 47.68,
+    "12": 58.21,
+    "13": 63.88,
+    "14": 72.28,
+    "15": 75.1,
+    "16": 83.99,
+    "17": 88.15,
+    "18": 94.9,
+    "19": 102.04,
+    "20": 108.66,
+    "21": 112.19,
+    "22": 115.42,
+    "23": 122.18,
+    "24": 126.74,
+    "25": 133.22,
+    "26": 135.98
+  }
+}
