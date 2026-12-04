@@ -1,0 +1,36 @@
+# Perfil del canal. Es lo que hace distinto a este canal del siguiente:
+# cada canal nuevo tendrá su propio perfil, nunca una copia de este.
+nombre: "Por Qué Ocurre"
+idioma_principal: es
+pistas_de_audio: [es, en]
+series: [fisica, espacio, ingenieria]
+
+video:
+  duracion_min: 18        # minutos
+  duracion_max: 22
+  palabras_por_minuto: 185
+
+titulo:
+  max_caracteres: 70
+  # Fórmulas de titular que el canal no usa (la biblia las veta).
+  expresiones_vetadas:
+    - "acaba de confirmar"
+    - "por fin"
+    - "nadie te"
+    - "increíble"
+    - "aterrador"
+  max_palabras_en_mayusculas: 0
+
+temas_vetados: [salud, nutricion, pseudociencia, politica, "noticias sin confirmar"]
+
+estilo:
+  fondo: "#0B0F14"
+  texto: "#F2F4F7"
+  acento:
+    fisica: "#FFC53D"
+    espacio: "#5EB1FF"
+    ingenieria: "#3DD68C"
+
+publicacion:
+  modo: manual            # manual hasta validar el proceso; después "automatico"
+  largos_por_semana: 1

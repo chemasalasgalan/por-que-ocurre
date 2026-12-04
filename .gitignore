@@ -1,0 +1,10 @@
+# Secretos: nunca en el repositorio
+.env
+*.key
+secrets/
+# Salidas
+media/
+out/
+__pycache__/
+*.pyc
+.pytest_cache/

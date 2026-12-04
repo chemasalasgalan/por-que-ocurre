@@ -1,0 +1,51 @@
+name: Prueba de entorno
+
+# Comprueba que el entorno gratuito de GitHub puede ejecutar los controles
+# y renderizar una animación. No usa ninguna clave ni servicio de pago.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "config/**"
+      - "requirements.txt"
+      - ".github/workflows/prueba-entorno.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prueba-entorno
+  cancel-in-progress: true
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libcairo2-dev libpango1.0-dev pkg-config python3-dev
+      - name: Dependencias de Python
+        run: pip install -r requirements.txt
+      - name: Controles automáticos
+        run: pytest -q
+      - name: Render de prueba
+        run: |
+          PYTHONPATH=src manim render -ql --media_dir out src/pqo/scenes/smoke.py Prueba
+          VIDEO=$(find out -name "Prueba.mp4" | head -n 1)
+          test -n "$VIDEO"
+          ffprobe -v error -show_entries format=duration -of default=nw=1 "$VIDEO"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-de-prueba
+          path: out/**/Prueba.mp4
+          retention-days: 3
