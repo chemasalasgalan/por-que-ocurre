@@ -12,6 +12,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+from scipy.io import wavfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from pqo.video.audio import FS, poner_musica  # noqa: E402
+
 ORDEN = ["apertura", "b1", "b2", "b3", "b4", "b5"]
 CAPITULOS = {"apertura": "1.600 km/h y no notas nada", "b1": "El argumento de la torre y el barco de Galileo",
              "b2": "La inercia", "b3": "Lo que sí sientes: la aceleración",
@@ -53,15 +59,34 @@ def main():
 
     entradas = [x for v in videos for x in ("-i", str(v))]
     filtro = "".join(f"[{i}:v][{i}:a]" for i in range(len(videos))) + f"concat=n={len(videos)}:v=1:a=1[v][a]"
-    comun = ["ffmpeg", "-loglevel", "error", "-y", *entradas, "-filter_complex", filtro, "-map", "[v]", "-map", "[a]",
-             "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
-    subprocess.run([*comun, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
-                    str(out / "video-001-maestro.mp4")], check=True)
+    # 1) imagen unida y, aparte, la pista de voz y efectos de todo el vídeo
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *entradas, "-filter_complex", filtro,
+                    "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                    str(out / "imagen.mp4"), "-map", "[a]", "-ac", "1", "-ar", str(FS), str(out / "voz.wav")], check=True)
+    # 2) una sola música continua, que baja cuando hay voz y calla en los silencios marcados
+    _, pista = wavfile.read(out / "voz.wav")
+    silencios, t0 = [], 0.0
+    for b, d in zip(ORDEN, durs):
+        f = partes / f"silencios-{b}.json"
+        if f.exists():
+            silencios += [(a + t0, z + t0) for a, z in json.loads(f.read_text(encoding="utf-8"))]
+        t0 += d
+    mezcla = poner_musica(pista.astype(np.float32) / 32768.0, silencios)
+    wavfile.write(out / "mezcla.wav", FS, (mezcla * 32767).astype(np.int16))
+    # 3) copia maestra y copia de revisión (por debajo de 95 MB)
+    sonido = ["-af", "loudnorm=I=-14:TP=-2:LRA=11", "-ar", str(FS), "-ac", "2"]
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out / "imagen.mp4"), "-i", str(out / "mezcla.wav"),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", *sonido, "-c:a", "aac", "-b:a", "192k",
+                    "-movflags", "+faststart", str(out / "video-001-maestro.mp4")], check=True)
     audio_k = 112
     video_k = int(LIMITE_MB * 8192 / total - audio_k)
-    subprocess.run([*comun, "-c:v", "libx264", "-preset", "slow", "-b:v", f"{video_k}k", "-maxrate", f"{int(video_k * 1.5)}k",
-                    "-bufsize", f"{video_k * 3}k", "-c:a", "aac", "-b:a", f"{audio_k}k",
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out / "imagen.mp4"), "-i", str(out / "mezcla.wav"),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-b:v", f"{video_k}k",
+                    "-maxrate", f"{int(video_k * 1.5)}k", "-bufsize", f"{video_k * 3}k", "-pix_fmt", "yuv420p",
+                    *sonido, "-c:a", "aac", "-b:a", f"{audio_k}k", "-movflags", "+faststart",
                     str(out / "video-001-completo.mp4")], check=True)
+    for f in ("imagen.mp4", "voz.wav", "mezcla.wav"):
+        (out / f).unlink()
 
     subs, t0, capitulos, escenas, alineacion = [], 0.0, [], {}, {}
     for b, d in zip(ORDEN, durs):
@@ -77,11 +102,12 @@ def main():
     (out / "video-001-completo.vtt").write_text(
         "WEBVTT\n\n" + "".join(f"{marca(i, '.')} --> {marca(f, '.')}\n{txt}\n\n" for i, f, txt in subs), encoding="utf-8")
     (out / "capitulos.txt").write_text("\n".join(capitulos) + "\n", encoding="utf-8")
-    largas = {k: v["dura"] for k, v in escenas.items() if v["dura"] > 25}
+    largas = {k: v["dura"] for k, v in escenas.items() if v["dura"] > 25}  # ahora divididas en planos
     (out / "control-de-calidad-completo.json").write_text(json.dumps({
         "duracion_s": round(total, 2), "duracion_min": round(total / 60, 2), "bloques": dict(zip(ORDEN, [round(d, 2) for d in durs])),
         "subtitulos": len(subs), "alineacion_de_palabras": alineacion, "escenas": len(escenas),
-        "escenas_de_mas_de_25_s": largas, "version_de_revision_kbps": {"video": video_k, "audio": audio_k}},
+        "escenas_de_mas_de_25_s": largas, "musica": "una sola pista continua para todo el vídeo", "silencios_marcados": len(silencios),
+        "version_de_revision_kbps": {"video": video_k, "audio": audio_k}},
         ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{total / 60:.2f} min, {len(subs)} subtítulos, {len(escenas)} escenas")
 

@@ -373,6 +373,9 @@ EFECTOS = [(2, 0.0, "impacto"), (7, 0.0, "toque2"), (10, 0.0, "toque"), (12, 0.0
 SILENCIOS = [(14, 0.5), (27, 0.5)]
 GOLPE_INICIAL = 0.1
 
+# Cambios de plano dentro de las escenas largas: línea -> (zoom, centro x, centro y)
+PLANOS = {17: (1.25, 960, 440), 18: (1.0, 960, 540), 19: (1.15, 1080, 500), 20: (1.0, 960, 540)}
+
 CLAVES = {"inercia": "amarillo", "newton": "amarillo", "movimiento": "amarillo", "velocidad": "amarillo",
           "moviendose": "amarillo", "invisible": "naranja", "compartido": "naranja", "relativo": "naranja",
           "avion": "cian", "tren": "cian", "helicoptero": "cian", "tierra": "cian", "suelo": "cian",

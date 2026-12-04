@@ -47,6 +47,9 @@ def estrellas(L, T):
         L.circulo(x, y, 1.2 + capa * 0.9, relleno=mezcla(FONDO, BLANCO, 0.12 + 0.10 * capa))
 
 
+PLANOS = {}  # línea -> (zoom, cx, cy): cambio de plano dentro de una escena
+
+
 def fotograma(T, escenas, lineas_ini, grupos, claves):
     k = max(i for i, e in enumerate(escenas) if e["ini"] <= T + 1e-9)
     e = escenas[k]
@@ -55,7 +58,12 @@ def fotograma(T, escenas, lineas_ini, grupos, claves):
     frase = max((v for v in lineas_ini.values() if v <= T + 1e-9), default=0.0)
     if frase - e["ini"] > 0.6:  # no se suma al golpe de entrada de la escena
         zoom += 0.03 * (1 - sale(prog(T - frase, 0, 0.28)))
-    L = Lienzo(zoom=zoom)
+    cx, cy = ANCHO / 2, ALTO / 2
+    cortes = [(lineas_ini[n], p) for n, p in PLANOS.items() if e["ini"] < lineas_ini[n] <= T + 1e-9]
+    if cortes:  # el último plano declarado dentro de esta escena manda
+        cuando, (z, cx, cy) = max(cortes, key=lambda c: c[0])
+        zoom = zoom * z + 0.06 * (1 - sale(prog(T - cuando, 0, 0.3)))
+    L = Lienzo(zoom=zoom, cx=cx, cy=cy)
     estrellas(L, T)
     ctx = SimpleNamespace(T=T, rel=lambda n: lineas_ini[n] - e["ini"])
     e["f"](L, t, dur, ctx)
@@ -68,6 +76,7 @@ def main():
     ap.add_argument("--simulado", action="store_true")
     ap.add_argument("--bloque", default="apertura", choices=sorted(BLOQUES))
     ap.add_argument("--salida", default="out")
+    ap.add_argument("--sin-musica", action="store_true", help="solo voz y efectos; la música se añade al unir")
     ap.add_argument("--hasta", type=float, default=None, help="segundos a renderizar (pruebas)")
     ap.add_argument("--solo-fotogramas", default=None, help="tiempos separados por comas: guarda PNG y termina")
     a = ap.parse_args()
@@ -92,6 +101,8 @@ def main():
             p.texto = escrito + "".join(c for c in p.texto[-2:] if c in ".,;:?!")
     grupos = agrupar(palabras)
 
+    PLANOS.clear()
+    PLANOS.update(getattr(E, "PLANOS", {}))
     escenas = []
     for j, (linea, f, fx) in enumerate(E.ESCENAS):
         escenas.append({"ini": 0.0 if j == 0 else lineas_ini[linea] - 0.12, "f": f, "fx": fx, "nombre": f.__name__})
@@ -108,8 +119,11 @@ def main():
     # --- sonido ---
     eventos = [(e["ini"] + (golpe_inicial if j == 0 else 0.0), e["fx"]) for j, e in enumerate(escenas)]
     eventos += [(lineas_ini[n] + d, fx) for n, d, fx in E.EFECTOS]
+    con_efecto = {n for n, _, _ in E.EFECTOS}
+    eventos += [(lineas_ini[n], "barrido") for n in PLANOS if n not in con_efecto]
     silencios = [(lineas_ini[n] - s, lineas_ini[n]) for n, s in E.SILENCIOS]
-    mezcla_final = mezclar(voz, dur_total, eventos, silencios)
+    (out / f"silencios-{a.bloque}.json").write_text(json.dumps(silencios), encoding="utf-8")
+    mezcla_final = mezclar(voz, dur_total, eventos, silencios, con_musica=not a.sin_musica)
     wavfile.write(out / "mezcla.wav", FS, (mezcla_final * 32767).astype(np.int16))
 
     # --- imagen ---
