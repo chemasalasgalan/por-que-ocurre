@@ -73,6 +73,8 @@ def inercia(L, t, dur, ctx):
     r = ctx.rel(2)
     a = sale(prog(t, 0.1, 0.4))
     L.texto(960, 150, "Tiene nombre", 60, mezcla(FONDO, GRIS, a), "extrabold")
+    if t < r:
+        L.texto(960, 430, "?", 420 + 20 * math.sin(ctx.T * 5), mezcla(FONDO, AMARILLO, 0.2 + 0.6 * a), "black")
     if t >= r:
         g = rebote(prog(t, r, 0.4))
         L.texto(960, 380, "INERCIA", 300 * g, AMARILLO, "black")
@@ -89,6 +91,9 @@ def intuicion(L, t, dur, ctx):
     a = rebote(prog(t, 0, 0.35))
     L.caja(960, 150, 1050 * a, 130, relleno=PANEL, borde=NARANJA, grosor=5, radio=36)
     L.texto(960, 150, "Va contra la intuición", 70 * a, NARANJA, "black")
+    if t < r:
+        L.linea(200, 700, 1720, 700, mezcla(FONDO, BLANCO, 0.4 * clamp(a)), 8)
+        L.caja(520, 610, 180 * clamp(a), 170 * clamp(a), relleno=CIAN, radio=18)
     if t >= r:  # una mano empuja una caja; cuando deja de empujar, la caja se para
         ciclo = ((t - r) % 4.0)
         empuja = ciclo < 2.2
