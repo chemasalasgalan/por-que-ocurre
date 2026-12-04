@@ -1,0 +1,131 @@
+"""Produce un tramo de vídeo: voz, imagen, subtítulos, sonido y control de calidad.
+
+Uso:
+  python herramientas/producir.py --simulado            # sin voz, para probar el montaje
+  python herramientas/producir.py                       # con voz (necesita kokoro)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+import sys
+import time
+from pathlib import Path
+from types import SimpleNamespace
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "src"))
+
+import numpy as np  # noqa: E402
+from scipy.io import wavfile  # noqa: E402
+
+from pqo.config import cargar_perfil  # noqa: E402
+from pqo.video import escenas_001 as E  # noqa: E402
+from pqo.video import voz as V  # noqa: E402
+from pqo.video.audio import FS, mezclar  # noqa: E402
+from pqo.video.lienzo import ALTO, ANCHO, BLANCO, FONDO, Lienzo, mezcla, prog, sale  # noqa: E402
+from pqo.video.subtitulos import agrupar, dibujar, srt  # noqa: E402
+
+FPS = 30
+
+
+def estrellas(L, T):
+    """Fondo con tres capas que se mueven a distinta velocidad: da profundidad."""
+    for i in range(90):
+        capa = i % 3
+        x = (i * 733 % 1920 - T * (6 + 14 * capa)) % 1920
+        y = i * 397 % 1080
+        L.circulo(x, y, 1.2 + capa * 0.9, relleno=mezcla(FONDO, BLANCO, 0.12 + 0.10 * capa))
+
+
+def fotograma(T, escenas, lineas_ini, grupos, claves):
+    k = max(i for i, e in enumerate(escenas) if e["ini"] <= T + 1e-9)
+    e = escenas[k]
+    t, dur = T - e["ini"], e["fin"] - e["ini"]
+    zoom = 1 + 0.035 * (t / dur) + 0.09 * (1 - sale(prog(t, 0, 0.32)))
+    L = Lienzo(zoom=zoom)
+    estrellas(L, T)
+    ctx = SimpleNamespace(T=T, rel=lambda n: lineas_ini[n] - e["ini"])
+    e["f"](L, t, dur, ctx)
+    dibujar(L, grupos, T, claves)
+    return L.imagen()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--simulado", action="store_true")
+    ap.add_argument("--salida", default="out")
+    ap.add_argument("--hasta", type=float, default=None, help="segundos a renderizar (pruebas)")
+    ap.add_argument("--solo-fotogramas", default=None, help="tiempos separados por comas: guarda PNG y termina")
+    a = ap.parse_args()
+    out = RAIZ / a.salida
+    out.mkdir(parents=True, exist_ok=True)
+    perfil = cargar_perfil()
+    lineas = [l.strip() for l in (RAIZ / "guiones/001-tierra-gira/apertura.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+
+    if a.simulado:
+        voz, palabras, metodo = V.simular(lineas)
+    else:
+        voz, palabras, metodo = V.sintetizar(lineas, perfil["voz"]["es"], perfil["voz"]["velocidad"])
+    dur_total = palabras[-1].fin + 1.6
+    lineas_ini = {n: min(p.inicio for p in palabras if p.linea == n) for n in range(1, len(lineas) + 1)}
+    grupos = agrupar(palabras)
+
+    escenas = []
+    for j, (linea, f, fx) in enumerate(E.ESCENAS):
+        escenas.append({"ini": 0.0 if j == 0 else lineas_ini[linea] - 0.12, "f": f, "fx": fx, "nombre": f.__name__})
+    for j, e in enumerate(escenas):
+        e["fin"] = escenas[j + 1]["ini"] if j + 1 < len(escenas) else dur_total
+
+    if a.solo_fotogramas:
+        for s in a.solo_fotogramas.split(","):
+            fotograma(float(s), escenas, lineas_ini, grupos, E.CLAVES).save(out / f"f_{float(s):06.2f}.png")
+        print(json.dumps({e["nombre"]: round(e["ini"], 2) for e in escenas}))
+        return 0
+
+    # --- sonido ---
+    eventos = [(e["ini"] + (1.3 if j == 0 else 0.0), e["fx"]) for j, e in enumerate(escenas)]
+    eventos += [(lineas_ini[n] + d, fx) for n, d, fx in E.EFECTOS]
+    silencios = [(lineas_ini[n] - s, lineas_ini[n]) for n, s in E.SILENCIOS]
+    mezcla_final = mezclar(voz, dur_total, eventos, silencios)
+    wavfile.write(out / "mezcla.wav", FS, (mezcla_final * 32767).astype(np.int16))
+
+    # --- imagen ---
+    n = int((a.hasta or dur_total) * FPS)
+    video = out / "video-001-apertura.mp4"
+    ff = subprocess.Popen(
+        ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ANCHO}x{ALTO}",
+         "-r", str(FPS), "-i", "-", "-i", str(out / "mezcla.wav"),
+         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",
+         "-movflags", "+faststart", str(video)], stdin=subprocess.PIPE)
+    t0 = time.time()
+    for i in range(n):
+        ff.stdin.write(fotograma(i / FPS, escenas, lineas_ini, grupos, E.CLAVES).tobytes())
+    ff.stdin.close()
+    if ff.wait() != 0:
+        return 1
+    seg_render = time.time() - t0
+
+    (out / "video-001-apertura.srt").write_text(srt(grupos), encoding="utf-8")
+    duraciones = [round(e["fin"] - e["ini"], 2) for e in escenas]
+    qc = {
+        "duracion_s": round(dur_total, 2),
+        "fotogramas": n,
+        "segundos_de_render": round(seg_render, 1),
+        "alineacion_de_palabras": metodo,
+        "palabras": len(palabras),
+        "grupos_de_subtitulos": len(grupos),
+        "escenas": {e["nombre"]: {"inicio": round(e["ini"], 2), "dura": d} for e, d in zip(escenas, duraciones)},
+        "escena_mas_larga_s": max(duraciones),
+        "tiempos_de_linea": {str(k): round(v, 2) for k, v in lineas_ini.items()},
+    }
+    (out / "control-de-calidad.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(qc, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
