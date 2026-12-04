@@ -23,21 +23,19 @@ Estado de cada dato del guion. Un vídeo no se publica con filas en «Pendiente�
 | Distancias al centro que salen en pantalla | Chimborazo 6.384,4 km; Everest 6.382,3 km | https://en.wikipedia.org/wiki/Chimborazo | Verificado (fuente secundaria) |
 | Sentido de giro de los huracanes por hemisferio; mito del lavabo | Antihorario en el norte, horario en el sur; en un lavabo mandan la forma y el movimiento previo del agua | https://www.aoml.noaa.gov/hrd/tcfaq/D3.html | Verificado |
 | Velocidad del Sol en la galaxia | Unos 230 km/s: 828.000 km/h | https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html | Verificado; otra página de la NASA da 720.000 km/h, por eso el guion dice «ronda los ochocientos mil» |
-| Movimiento respecto al fondo cósmico de microondas | 369 km/s para el Sistema Solar (1,33 millones de km/h) | https://arxiv.org/pdf/2106.07666 | Verificado; el guion lo atribuye a «la galaxia entera», cuyo valor es mayor (unos 600 km/s), así que «más de un millón» se cumple en los dos casos |
+| Movimiento respecto al fondo cósmico de microondas | 369 km/s para el Sistema Solar (1,33 millones de km/h) | https://arxiv.org/pdf/2106.07666 | Verificado. La frase del guion («la galaxia entera… a más de un millón») se mantiene: el Grupo Local, al que pertenece la galaxia, se mueve a 627 ± 22 km/s (2,26 millones de km/h) según https://arxiv.org/pdf/astro-ph/0406567 |
 | Corales fósiles: unos 400 días por año hace 400 millones de años, días de unas 22 h | Wells, Nature, 1963 | https://www.priweb.org/blog-post/john-wells-and-coral-geochronometry | Verificado |
 | Los vientos de altura explican la distinta duración de los vuelos | Corrientes en chorro de oeste a este | https://www.flightradar24.com/blog/aviation-explainer-series/jetstream-supersonic-flights/ | Verificado (fuente secundaria) |
 | Kourou está a 5° N y el giro regala unos 460 m/s | Lo que sale en pantalla | https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport/Europe_s_Spaceport2 | Verificado |
 
-## Datos que salen en pantalla y siguen sin enlace comprobado
+## Datos que salen en pantalla
 
-Son valores de referencia muy conocidos, pero en esta revisión no se ha abierto una fuente para cada uno. Hay que cerrarlos antes de publicar.
-
-| Dato en pantalla | Valor | Estado |
-| --- | --- | --- |
-| Primera ley de Newton | Principia, 1687 | Pendiente de enlace |
-| Velocidad para quedarse en órbita baja | Unos 28.000 km/h | Pendiente de enlace |
-| Latitud de Cabo Cañaveral | 28° N | Pendiente de enlace |
-| Altura del Everest | 8.849 m | Pendiente de enlace |
-| Edad de la Tierra | Unos 4.500 millones de años | Pendiente de enlace |
-| Aceleración de la órbita alrededor del Sol | 0,006 m/s² | Recalculado: (29,78 km/s)² / 149,6 millones de km |
-| Alargamiento del día acumulado en 400 millones de años | Unas 2 h | Orden de magnitud: 2 ms por siglo × 4 millones de siglos; coherente con los días de 22 h |
+| Dato en pantalla | Valor | Fuente | Estado |
+| --- | --- | --- | --- |
+| Primera ley de Newton | Principia, 1687 | https://www.britannica.com/science/Newtons-laws-of-motion | Verificado |
+| Velocidad para quedarse en órbita baja | Unos 28.000 km/h (la Estación Espacial, a 400 km) | https://www.open.edu/openlearn/mod/oucontent/view.php?id=77544&section=3 | Verificado (fuente universitaria, no de la NASA) |
+| Latitud de Cabo Cañaveral | 28,5° N | https://www.livescience.com/32721-why-are-rockets-launched-from-florida.html | Verificado (fuente secundaria que cita a la NASA) |
+| Altura del Everest | 8.848,86 m, que redondea a 8.849 m (China y Nepal, 2020) | https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres | Verificado |
+| Edad de la Tierra | 4.540 millones de años; en pantalla, «4.500» | https://pubs.usgs.gov/gip/geotime/age.html | Verificado |
+| Aceleración de la órbita alrededor del Sol | 0,006 m/s² | (29,78 km/s)² / 149,6 millones de km | Recalculado |
+| Alargamiento del día acumulado en 400 millones de años | Unas 2 h | 2 ms por siglo × 4 millones de siglos; coherente con los días de 22 h | Orden de magnitud, así rotulado en pantalla |

@@ -433,6 +433,9 @@ EFECTOS = [(2, 0.0, "silbido"), (3, 0.0, "toque"), (4, 0.0, "toque2"), (5, 0.0, 
 SILENCIOS = [(18, 0.5), (23, 0.5)]
 GOLPE_INICIAL = 0.1
 
+# Cambios de plano dentro de las escenas largas: línea -> (zoom, centro x, centro y)
+PLANOS = {10: (1.12, 1060, 490), 11: (1.0, 960, 540), 12: (1.12, 1060, 490), 13: (1.0, 960, 540)}
+
 MOSTRAR = {"fuco": "Foucault", "leon": "Léon"}
 
 CLAVES = {"bascula": "cian", "polo": "cian", "ecuador": "amarillo", "menos": "naranja", "gramos": "amarillo",

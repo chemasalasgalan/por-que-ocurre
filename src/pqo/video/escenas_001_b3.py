@@ -492,6 +492,9 @@ EFECTOS = [(2, 0.0, "toque"), (5, 0.0, "barrido"), (6, 0.0, "barrido"), (7, 0.0,
 SILENCIOS = [(15, 0.6), (46, 0.6)]
 GOLPE_INICIAL = 0.1
 
+# Cambios de plano dentro de las escenas largas: línea -> (zoom, centro x, centro y)
+PLANOS = {46: (1.22, 960, 470), 47: (1.0, 960, 540), 48: (1.15, 1090, 480), 49: (1.0, 960, 540), 50: (1.0, 960, 540), 51: (1.0, 960, 540)}
+
 CLAVES = {"velocidad": "amarillo", "aceleracion": "amarillo", "aceleraciones": "amarillo", "sentimos": "naranja",
           "avion": "cian", "ascensor": "cian", "tierra": "cian", "curva": "cian", "gravedad": "cian",
           "despegue": "amarillo", "aterrizaje": "amarillo", "sensores": "naranja", "empujon": "naranja",

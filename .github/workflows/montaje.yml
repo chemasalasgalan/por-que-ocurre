@@ -35,7 +35,7 @@ jobs:
         run: pytest -q
       - name: Producir
         run: |
-          python herramientas/producir.py --bloque "${{ matrix.bloque }}" --salida out
+          python herramientas/producir.py --bloque "${{ matrix.bloque }}" --sin-musica --salida out
           rm -f out/mezcla.wav
       - uses: actions/upload-artifact@v4
         with:
@@ -61,9 +61,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg
-          pip install pillow PyYAML
+          pip install pillow PyYAML numpy scipy
           python herramientas/unir.py partes out
           python herramientas/miniaturas.py out
+          cp recursos/miniaturas/001-principal.jpg out/miniatura-principal.jpg
       - name: Control técnico
         run: |
           cd out

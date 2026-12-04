@@ -31,7 +31,7 @@ def _pasa(x, lo=None, hi=None):
     return sosfilt(sos, x)
 
 
-def musica(dur: float, semilla: int = 1) -> np.ndarray:
+def musica(dur: float, semilla: int = 1, pulso_desde: float = 8.0) -> np.ndarray:
     """Colchón ambiental lento en La menor con un pulso suave."""
     rng = np.random.default_rng(semilla)
     n = int(dur * FS)
@@ -59,7 +59,7 @@ def musica(dur: float, semilla: int = 1) -> np.ndarray:
     pulso = np.zeros(n)
     golpe_t = np.arange(int(0.35 * FS)) / FS
     golpe = np.sin(2 * np.pi * (55 + 30 * np.exp(-golpe_t * 30)) * golpe_t) * np.exp(-golpe_t * 9)
-    for s in np.arange(8.0, dur - 1, 1.0):
+    for s in np.arange(pulso_desde, dur - 1, 1.0):
         i = int(s * FS)
         pulso[i:i + len(golpe)] += golpe[: n - i] * (0.5 if int(s) % 2 else 0.3)
     return out + 0.22 * pulso
@@ -96,12 +96,55 @@ def silbido(dur=0.45):
     return np.sin(fase) * _env(len(t), 0.02, 0.1) * 0.35
 
 
-def mezclar(voz: np.ndarray, dur: float, eventos: list[tuple[float, str]], silencios: list[tuple[float, float]]):
+TRAMO = 96.0  # tres vueltas completas a los cuatro acordes
+
+
+def musica_larga(dur: float) -> np.ndarray:
+    """La misma música, sin cortes, para un vídeo entero. Se genera por tramos para no agotar la memoria."""
+    n = int(dur * FS)
+    out = np.zeros(n, dtype=np.float32)
+    k = 0
+    while k * TRAMO < dur:
+        a = int(k * TRAMO * FS)
+        largo = min(TRAMO + 1.5, dur - k * TRAMO)
+        trozo = musica(largo, semilla=k + 1, pulso_desde=8.0 if k == 0 else 0.0).astype(np.float32)
+        out[a:a + len(trozo)] += trozo[: n - a]
+        k += 1
+    return out
+
+
+def poner_musica(pista: np.ndarray, silencios: list[tuple[float, float]]) -> np.ndarray:
+    """Añade una sola música continua a la pista de voz y efectos de todo el vídeo."""
+    v = pista.astype(np.float32)
+    n = len(v)
+    m = musica_larga(n / FS)
+    borde_a, borde_c = int(1.5 * FS), int(3.0 * FS)
+    m[:borde_a] *= np.linspace(0, 1, borde_a, dtype=np.float32)
+    m[-borde_c:] *= np.linspace(1, 0, borde_c, dtype=np.float32)
+    ventana = int(0.25 * FS)
+    suma = np.cumsum(np.abs(v), dtype=np.float64)
+    nivel = np.empty(n, dtype=np.float32)
+    nivel[ventana:] = (suma[ventana:] - suma[:-ventana]) / ventana
+    nivel[:ventana] = nivel[ventana]
+    hay_voz = np.clip(nivel / (np.percentile(nivel[:: FS // 10], 99) * 0.08 + 1e-9), 0, 1)
+    ganancia = 0.42 - 0.26 * hay_voz
+    rampa = int(0.12 * FS)
+    for a, b in silencios:
+        i, j = int(a * FS), min(n, int(b * FS))
+        ganancia[i:j] = 0.0
+        ganancia[max(0, i - rampa):i] *= np.linspace(1, 0, min(rampa, i), dtype=np.float32)
+        ganancia[j:j + rampa] *= np.linspace(0, 1, len(ganancia[j:j + rampa]), dtype=np.float32)
+    mezcla = v / (np.abs(v).max() + 1e-9) * 0.85 + m * ganancia * 0.5
+    return np.tanh(mezcla * 1.1) / 1.1
+
+
+def mezclar(voz: np.ndarray, dur: float, eventos: list[tuple[float, str]], silencios: list[tuple[float, float]],
+            con_musica: bool = True):
     """Devuelve la mezcla final en estéreo. `voz` ya viene a 48 kHz."""
     n = int(dur * FS)
     v = np.zeros(n)
     v[: min(n, len(voz))] = voz[:n]
-    m = musica(dur) * _env(n, 1.5, 2.5)
+    m = musica(dur) * _env(n, 1.5, 2.5) if con_musica else np.zeros(n)
     # la música baja cuando hay voz: se mide la voz y se suaviza
     nivel = np.abs(v)
     ventana = int(0.25 * FS)
