@@ -1,13 +1,13 @@
 {
-  "duracion_s": 1190.27,
+  "duracion_s": 1190.33,
   "duracion_min": 19.84,
   "bloques": {
     "apertura": 67.07,
-    "b1": 142.67,
+    "b1": 142.63,
     "b2": 162.1,
     "b3": 250.33,
-    "b4": 205.5,
-    "b5": 362.6
+    "b4": 205.47,
+    "b5": 362.73
   },
   "subtitulos": 1008,
   "alineacion_de_palabras": {
@@ -20,15 +20,18 @@
   },
   "escenas": 87,
   "escenas_de_mas_de_25_s": {
-    "b2/trenes": 32.11,
-    "b3/parada": 40.54,
+    "b2/trenes": 32.12,
+    "b3/parada": 40.52,
     "b4/motivo2": 29.36,
-    "b5/huracanes": 25.2,
-    "b5/cohetes": 27.54,
-    "b5/vuelos": 39.5,
-    "b5/frena": 32.29,
-    "b5/principio": 25.98
+    "b5/huracanes": 25.22,
+    "b5/cohetes": 27.53,
+    "b5/vuelos": 39.54,
+    "b5/frena": 32.34,
+    "b5/variaciones": 25.01,
+    "b5/principio": 26.0
   },
+  "musica": "una sola pista continua para todo el vídeo",
+  "silencios_marcados": 11,
   "version_de_revision_kbps": {
     "video": 521,
     "audio": 112
