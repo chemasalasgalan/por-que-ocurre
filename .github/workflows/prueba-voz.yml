@@ -1,0 +1,40 @@
+name: Prueba de voz
+
+# Genera muestras con un modelo de voz de código abierto, sin claves ni cuentas.
+on:
+  workflow_dispatch:
+  push:
+    branches: [prueba-voz]
+    paths:
+      - "herramientas/prueba_voz.py"
+      - ".github/workflows/prueba-voz.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "kokoro>=0.9.4" soundfile numpy
+      - name: Generar muestras
+        run: |
+          /usr/bin/time -v python herramientas/prueba_voz.py out/voces 2> out-tiempo.txt || (cat out-tiempo.txt; exit 1)
+          grep -E "Elapsed|Maximum resident" out-tiempo.txt
+          for f in out/voces/*.wav; do ffmpeg -loglevel error -y -i "$f" -b:a 128k "${f%.wav}.mp3"; done
+          ls -la out/voces
+      - uses: actions/upload-artifact@v4
+        with:
+          name: muestras-de-voz
+          path: out/voces/*.mp3
+          retention-days: 7
