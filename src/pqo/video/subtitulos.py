@@ -45,6 +45,8 @@ def agrupar(palabras: list[Palabra]) -> list[list[Palabra]]:
 
 
 def color_de(palabra: str, claves: dict) -> tuple:
+    if palabra[:1].isupper() and normal(palabra) == "este":  # «Este era…» no es el punto cardinal
+        return BLANCO
     return {"amarillo": AMARILLO, "cian": CIAN, "naranja": NARANJA}.get(claves.get(normal(palabra), ""), BLANCO)
 
 
