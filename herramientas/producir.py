@@ -34,7 +34,8 @@ BLOQUES = {"apertura": ("apertura.txt", "pqo.video.escenas_001"),
            "b1": ("b1.txt", "pqo.video.escenas_001_b1"),
            "b2": ("b2.txt", "pqo.video.escenas_001_b2"),
            "b3": ("b3.txt", "pqo.video.escenas_001_b3"),
-           "b4": ("b4.txt", "pqo.video.escenas_001_b4")}
+           "b4": ("b4.txt", "pqo.video.escenas_001_b4"),
+           "b5": ("b5.txt", "pqo.video.escenas_001_b5")}
 
 
 def estrellas(L, T):
