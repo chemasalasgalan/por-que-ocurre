@@ -31,7 +31,8 @@ from pqo.video.subtitulos import agrupar, dibujar, srt  # noqa: E402
 FPS = 30
 # bloque -> (archivo de narración, módulo con sus escenas)
 BLOQUES = {"apertura": ("apertura.txt", "pqo.video.escenas_001"),
-           "b1": ("b1.txt", "pqo.video.escenas_001_b1")}
+           "b1": ("b1.txt", "pqo.video.escenas_001_b1"),
+           "b2": ("b2.txt", "pqo.video.escenas_001_b2")}
 
 
 def estrellas(L, T):
