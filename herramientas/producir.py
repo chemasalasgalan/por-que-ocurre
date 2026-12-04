@@ -22,13 +22,16 @@ import numpy as np  # noqa: E402
 from scipy.io import wavfile  # noqa: E402
 
 from pqo.config import cargar_perfil  # noqa: E402
-from pqo.video import escenas_001 as E  # noqa: E402
+import importlib  # noqa: E402
 from pqo.video import voz as V  # noqa: E402
 from pqo.video.audio import FS, mezclar  # noqa: E402
 from pqo.video.lienzo import ALTO, ANCHO, BLANCO, FONDO, Lienzo, mezcla, prog, sale  # noqa: E402
 from pqo.video.subtitulos import agrupar, dibujar, srt  # noqa: E402
 
 FPS = 30
+# bloque -> (archivo de narración, módulo con sus escenas)
+BLOQUES = {"apertura": ("apertura.txt", "pqo.video.escenas_001"),
+           "b1": ("b1.txt", "pqo.video.escenas_001_b1")}
 
 
 def estrellas(L, T):
@@ -56,6 +59,7 @@ def fotograma(T, escenas, lineas_ini, grupos, claves):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--simulado", action="store_true")
+    ap.add_argument("--bloque", default="apertura", choices=sorted(BLOQUES))
     ap.add_argument("--salida", default="out")
     ap.add_argument("--hasta", type=float, default=None, help="segundos a renderizar (pruebas)")
     ap.add_argument("--solo-fotogramas", default=None, help="tiempos separados por comas: guarda PNG y termina")
@@ -63,7 +67,9 @@ def main():
     out = RAIZ / a.salida
     out.mkdir(parents=True, exist_ok=True)
     perfil = cargar_perfil()
-    lineas = [l.strip() for l in (RAIZ / "guiones/001-tierra-gira/apertura.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+    archivo, modulo = BLOQUES[a.bloque]
+    E = importlib.import_module(modulo)
+    lineas = [l.strip() for l in (RAIZ / "guiones/001-tierra-gira" / archivo).read_text(encoding="utf-8").splitlines() if l.strip()]
 
     if a.simulado:
         voz, palabras, metodo = V.simular(lineas)
@@ -76,6 +82,7 @@ def main():
     escenas = []
     for j, (linea, f, fx) in enumerate(E.ESCENAS):
         escenas.append({"ini": 0.0 if j == 0 else lineas_ini[linea] - 0.12, "f": f, "fx": fx, "nombre": f.__name__})
+    golpe_inicial = getattr(E, "GOLPE_INICIAL", 1.3)
     for j, e in enumerate(escenas):
         e["fin"] = escenas[j + 1]["ini"] if j + 1 < len(escenas) else dur_total
 
@@ -86,7 +93,7 @@ def main():
         return 0
 
     # --- sonido ---
-    eventos = [(e["ini"] + (1.3 if j == 0 else 0.0), e["fx"]) for j, e in enumerate(escenas)]
+    eventos = [(e["ini"] + (golpe_inicial if j == 0 else 0.0), e["fx"]) for j, e in enumerate(escenas)]
     eventos += [(lineas_ini[n] + d, fx) for n, d, fx in E.EFECTOS]
     silencios = [(lineas_ini[n] - s, lineas_ini[n]) for n, s in E.SILENCIOS]
     mezcla_final = mezclar(voz, dur_total, eventos, silencios)
@@ -94,7 +101,7 @@ def main():
 
     # --- imagen ---
     n = int((a.hasta or dur_total) * FPS)
-    video = out / "video-001-apertura.mp4"
+    video = out / f"video-001-{a.bloque}.mp4"
     ff = subprocess.Popen(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ANCHO}x{ALTO}",
          "-r", str(FPS), "-i", "-", "-i", str(out / "mezcla.wav"),
@@ -109,7 +116,7 @@ def main():
         return 1
     seg_render = time.time() - t0
 
-    (out / "video-001-apertura.srt").write_text(srt(grupos), encoding="utf-8")
+    (out / f"video-001-{a.bloque}.srt").write_text(srt(grupos), encoding="utf-8")
     duraciones = [round(e["fin"] - e["ini"], 2) for e in escenas]
     qc = {
         "duracion_s": round(dur_total, 2),
@@ -122,7 +129,7 @@ def main():
         "escena_mas_larga_s": max(duraciones),
         "tiempos_de_linea": {str(k): round(v, 2) for k, v in lineas_ini.items()},
     }
-    (out / "control-de-calidad.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / f"control-de-calidad-{a.bloque}.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(qc, ensure_ascii=False, indent=2))
     return 0
 
