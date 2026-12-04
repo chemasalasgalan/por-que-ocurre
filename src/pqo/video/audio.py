@@ -13,7 +13,7 @@ FS = 48000
 
 def _env(n, ataque, caida):
     e = np.ones(n)
-    a, c = int(ataque * FS), int(caida * FS)
+    a, c = min(n, int(ataque * FS)), min(n, int(caida * FS))
     if a:
         e[:a] = np.linspace(0, 1, a)
     if c:
