@@ -265,9 +265,11 @@ def promesa(L, t, dur, ctx):
     for i, (linea, texto, color) in enumerate(puntos):
         ini = ctx.rel(linea)
         p = sale(prog(t, ini, 0.35))
-        if p <= 0:
-            continue
         y = 330 + i * 165
+        if p <= 0:  # hueco reservado: la pantalla no se queda vacía mientras llega
+            L.caja(960, y, 1300, 132, borde=mezcla(FONDO, color, 0.35 * a), grosor=4, radio=34)
+            L.texto(390, y, str(i + 1), 62, mezcla(FONDO, color, 0.45 * a), "black")
+            continue
         dx = 120 * (1 - p)
         activo = t < (ctx.rel(puntos[i + 1][0]) if i < 2 else dur + 1)
         L.caja(960 + dx, y, 1300, 132, relleno=PANEL, borde=color if activo else None, grosor=5, radio=34)

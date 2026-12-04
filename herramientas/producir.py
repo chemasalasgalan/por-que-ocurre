@@ -52,6 +52,9 @@ def fotograma(T, escenas, lineas_ini, grupos, claves):
     e = escenas[k]
     t, dur = T - e["ini"], e["fin"] - e["ini"]
     zoom = 1 + 0.035 * (t / dur) + 0.09 * (1 - sale(prog(t, 0, 0.32)))
+    frase = max((v for v in lineas_ini.values() if v <= T + 1e-9), default=0.0)
+    if frase - e["ini"] > 0.6:  # no se suma al golpe de entrada de la escena
+        zoom += 0.03 * (1 - sale(prog(T - frase, 0, 0.28)))
     L = Lienzo(zoom=zoom)
     estrellas(L, T)
     ctx = SimpleNamespace(T=T, rel=lambda n: lineas_ini[n] - e["ini"])

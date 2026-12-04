@@ -298,7 +298,7 @@ def sol(L, t, dur, ctx):
 
 def galaxia(L, t, dur, ctx):
     r31 = ctx.rel(31)
-    deriva = 0 if t < r31 else 260 * prog(t, r31, dur - r31)
+    deriva = 0 if t < r31 else 110 * prog(t, r31, dur - r31)
     cx, cy = 600 + deriva, 470
     espiral(L, cx, cy, 380, ctx.T, 1, mezcla(CIAN, BLANCO, 0.5), brazos=4, vel=0.25, aplasta=0.55, n=40)
     L.circulo(cx, cy, 34, relleno=mezcla(FONDO, AMARILLO, 0.9))
@@ -315,13 +315,13 @@ def galaxia(L, t, dur, ctx):
             L.texto(1440, 480, "km/h", 60, AMARILLO, "black")
     else:
         L.flecha(cx - 100, 800, cx + 220, 800, NARANJA, 12, 36)
-        L.texto(1440, 170, "Y la galaxia entera", 54, BLANCO, "black")
+        L.texto(1530, 170, "Y la galaxia entera", 54, BLANCO, "black")
         q = suave(prog(t, r31 + (dur - r31) * 0.45, 1.6))
         if q > 0:
-            L.texto(1440, 350, "> " + f"{int(1000000 * q):,}".replace(",", "."), 110, NARANJA, "black")
-            L.texto(1440, 450, "km/h", 60, NARANJA, "black")
-        L.texto(1440, 590, "respecto al resplandor", 40, mezcla(FONDO, BLANCO, aparece(t, r31 + (dur - r31) * 0.2)), "extrabold")
-        L.texto(1440, 640, "del origen del universo", 40, mezcla(FONDO, BLANCO, aparece(t, r31 + (dur - r31) * 0.2)), "extrabold")
+            L.texto(1530, 350, "> " + f"{int(1000000 * q):,}".replace(",", "."), 88, NARANJA, "black")
+            L.texto(1530, 440, "km/h", 56, NARANJA, "black")
+        L.texto(1530, 590, "respecto al resplandor", 40, mezcla(FONDO, BLANCO, aparece(t, r31 + (dur - r31) * 0.2)), "extrabold")
+        L.texto(1530, 640, "del origen del universo", 40, mezcla(FONDO, BLANCO, aparece(t, r31 + (dur - r31) * 0.2)), "extrabold")
 
 
 def absoluta(L, t, dur, ctx):

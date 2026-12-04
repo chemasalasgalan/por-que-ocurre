@@ -1,0 +1,94 @@
+name: Montaje completo
+
+# Produce los seis bloques del vídeo 001 en paralelo, los une en un solo vídeo
+# y deja el resultado en la rama `entregas`. No usa claves ni servicios de pago.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: montaje
+  cancel-in-progress: true
+
+jobs:
+  bloque:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        bloque: [apertura, b1, b2, b3, b4, b5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "kokoro>=0.9.4" soundfile numpy scipy pillow PyYAML pytest faster-whisper
+      - name: Pruebas
+        run: pytest -q
+      - name: Producir
+        run: |
+          python herramientas/producir.py --bloque "${{ matrix.bloque }}" --salida out
+          rm -f out/mezcla.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bloque-${{ matrix.bloque }}
+          path: out/
+          retention-days: 3
+
+  unir:
+    needs: bloque
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bloque-*
+          merge-multiple: true
+          path: partes
+      - name: Unir
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install pillow PyYAML
+          python herramientas/unir.py partes out
+          python herramientas/miniaturas.py out
+      - name: Control técnico
+        run: |
+          cd out
+          for V in maestro completo; do
+            ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=nw=1 "video-001-$V.mp4" | tee -a control-tecnico-completo.txt
+          done
+          ffmpeg -hide_banner -nostats -i video-001-maestro.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -n 12 | tee -a control-tecnico-completo.txt
+          ffmpeg -loglevel error -y -i video-001-completo.mp4 -vf "fps=1/8,scale=384:-1,tile=10x15" -frames:v 1 -q:v 4 hoja-de-contactos-completo.jpg
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-001-maestro
+          path: out/video-001-maestro.mp4
+          retention-days: 30
+      - name: Publicar en la rama entregas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm out/video-001-maestro.mp4
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch entregas "$URL" entregas
+          cp out/* entregas/
+          cd entregas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Vídeo 001 completo, ejecución ${{ github.run_id }}"
+          git push -q "$URL" entregas
