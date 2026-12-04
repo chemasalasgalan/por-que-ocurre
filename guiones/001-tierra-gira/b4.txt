@@ -1,0 +1,40 @@
+Sube a una báscula en el Polo Norte.
+Luego llévala al ecuador y vuelve a subir.
+La báscula marcará menos.
+No mucho: alrededor de un medio por ciento.
+Para una persona de setenta kilos, la diferencia ronda los trescientos setenta gramos.
+Hay dos motivos, y los dos vienen del giro.
+El primero es directo. En el ecuador, una pequeña parte de la gravedad se gasta en mantenerte dentro de la curva, en obligarte a girar con el planeta en vez de salir recto.
+Esa parte ya no te aprieta contra la báscula.
+El segundo motivo es más curioso.
+La Tierra lleva miles de millones de años girando, y la roca, a esa escala de tiempo, se comporta como un material que cede.
+El giro ha deformado el planeta. Lo ha ensanchado por el ecuador y lo ha achatado por los polos.
+La distancia del centro de la Tierra al ecuador es unos veintiún kilómetros mayor que la distancia del centro a los polos.
+Así que en el ecuador estás más lejos del centro, y la gravedad allí es algo más débil.
+Esa forma tiene una consecuencia que sorprende.
+El Everest es la montaña más alta sobre el nivel del mar.
+Pero el punto de la superficie más alejado del centro de la Tierra no es su cima.
+Es la cima del Chimborazo, un volcán de Ecuador, que está casi sobre la línea ecuatorial y se beneficia de ese abultamiento.
+Lo sentimos, Everest.
+El giro de la Tierra, entonces, sí se nota. Está escrito en la forma del planeta.
+Aun así, durante mucho tiempo faltó algo.
+La forma del planeta y las diferencias de peso eran indicios.
+Lo que nadie tenía era un experimento sencillo, hecho en una sala, que mostrara el giro a simple vista.
+Llegó en mil ochocientos cincuenta y uno, y lo ideó un físico francés llamado León Fucó.
+Su idea parte de la inercia, la misma de antes.
+Un péndulo que oscila tiende a seguir oscilando en el mismo plano.
+Si lo pones a moverse de norte a sur, quiere seguir de norte a sur. Nada en el cable lo obliga a girar.
+Ahora imagina ese péndulo colgado exactamente sobre el Polo Norte.
+El péndulo mantiene su plano de oscilación. Pero el suelo, debajo, gira con la Tierra.
+Para alguien que está de pie en ese suelo, lo que parece girar es el péndulo: da una vuelta completa en un día.
+Fucó probó primero en el sótano de su casa, con un péndulo de dos metros.
+Después lo repitió en el Observatorio de París, e invitó a los científicos de la ciudad a ver girar la Tierra.
+Y unas semanas más tarde montó la versión que se hizo famosa: una esfera de veintiocho kilos colgada de un cable de sesenta y siete metros, bajo la cúpula del Panteón de París.
+El público podía ver cómo, hora tras hora, la línea que trazaba el péndulo sobre el suelo iba rotando.
+Unos once grados cada hora.
+Y aquí hay un detalle elegante. En París el péndulo no da la vuelta en veinticuatro horas, sino en unas treinta y dos.
+Cuanto más te alejas del polo, más lento es el efecto.
+En el ecuador desaparece por completo: allí el plano del péndulo no gira nada.
+Fucó dedujo la regla exacta, y esa regla permite algo notable.
+Midiendo cuánto tarda en rotar el péndulo, puedes saber a qué latitud estás sin mirar el cielo.
+Por primera vez, el giro de la Tierra se podía ver sin telescopio, sin estrellas y sin salir de una sala.

@@ -33,7 +33,8 @@ FPS = 30
 BLOQUES = {"apertura": ("apertura.txt", "pqo.video.escenas_001"),
            "b1": ("b1.txt", "pqo.video.escenas_001_b1"),
            "b2": ("b2.txt", "pqo.video.escenas_001_b2"),
-           "b3": ("b3.txt", "pqo.video.escenas_001_b3")}
+           "b3": ("b3.txt", "pqo.video.escenas_001_b3"),
+           "b4": ("b4.txt", "pqo.video.escenas_001_b4")}
 
 
 def estrellas(L, T):
@@ -79,6 +80,12 @@ def main():
         voz, palabras, metodo = V.sintetizar(lineas, perfil["voz"]["es"], perfil["voz"]["velocidad"])
     dur_total = palabras[-1].fin + 1.6
     lineas_ini = {n: min(p.inicio for p in palabras if p.linea == n) for n in range(1, len(lineas) + 1)}
+    # Palabras que se escriben distinto de como se le dictan a la voz (p. ej. «Fucó» → «Foucault»).
+    from pqo.video.subtitulos import normal as _normal
+    for p in palabras:
+        escrito = getattr(E, "MOSTRAR", {}).get(_normal(p.texto))
+        if escrito:
+            p.texto = escrito + "".join(c for c in p.texto[-2:] if c in ".,;:?!")
     grupos = agrupar(palabras)
 
     escenas = []
