@@ -32,7 +32,8 @@ FPS = 30
 # bloque -> (archivo de narración, módulo con sus escenas)
 BLOQUES = {"apertura": ("apertura.txt", "pqo.video.escenas_001"),
            "b1": ("b1.txt", "pqo.video.escenas_001_b1"),
-           "b2": ("b2.txt", "pqo.video.escenas_001_b2")}
+           "b2": ("b2.txt", "pqo.video.escenas_001_b2"),
+           "b3": ("b3.txt", "pqo.video.escenas_001_b3")}
 
 
 def estrellas(L, T):
