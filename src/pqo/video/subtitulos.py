@@ -65,7 +65,7 @@ def dibujar(L: Lienzo, grupos, t: float, claves: dict):
         x = 960 - total / 2
         for p, w in zip(g, anchos):
             if t >= p.inicio - 0.02:  # ya dicha: color pleno y un pequeño golpe de escala
-                golpe = 1 + 0.13 * (1 - sale(prog(t, p.inicio - 0.02, 0.2)))
+                golpe = 1 + min(0.13, 18 / max(w, 1)) * (1 - sale(prog(t, p.inicio - 0.02, 0.2)))
                 L.texto(x + w / 2, Y, p.texto, TAM * golpe, color_de(p.texto, claves), "black")
             else:                     # aún no dicha: atenuada, para poder leer por delante
                 L.texto(x + w / 2, Y, p.texto, TAM, PENDIENTE, "black")
