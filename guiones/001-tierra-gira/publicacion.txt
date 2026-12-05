@@ -1,0 +1,83 @@
+FICHA DE PUBLICACIÓN — VÍDEO 001
+
+TÍTULO (52 caracteres)
+¿Por qué no notamos que la Tierra gira a 1.600 km/h?
+
+Títulos alternativos para probar más adelante
+- Vas a 1.600 km/h ahora mismo. ¿Por qué no lo notas?
+- La Tierra gira a 1.600 km/h y tu café ni se mueve
+
+MINIATURA
+Miniatura principal 1280x720.jpg (la tuya). En «Probar y comparar», añade también la del café.
+
+ETIQUETAS (pegar separadas por comas)
+por qué no notamos que la tierra gira, rotación de la tierra, velocidad de rotación de la tierra, la tierra gira a 1600 km/h, inercia, primera ley de newton, barco de galileo, péndulo de foucault, aceleración centrípeta, efecto coriolis, chimborazo everest, por qué no sentimos el movimiento de la tierra, ciencia explicada, física para todos, divulgación científica, por qué ocurre
+
+AJUSTES
+- Público: «No, no es contenido creado para niños».
+- Contenido alterado: «No» (es animación claramente no realista).
+- Idioma del vídeo: español. Subtítulos: subir «Video 001 - subtitulos.srt».
+- Categoría: Ciencia y tecnología.
+- Comentarios: activados.
+- Visibilidad: primero «Privado». Tras tu revisión, «Programar».
+- Pantalla final (últimos 20 s): botón de suscripción.
+- Lista de reproducción: «Física que no notas» (crearla).
+
+COMENTARIO FIJADO
+¿Qué pregunta de ciencia quieres que expliquemos en el próximo vídeo? La más votada la hacemos. 👇
+
+DESCRIPCIÓN (copiar desde la línea siguiente; cambia IDENTIFICADOR por el de tu canal)
+----------------------------------------
+Ahora mismo viajas hacia el este a más de 1.000 km/h y el café de tu taza ni se mueve. ¿Cómo puede ser? En este vídeo lo explicamos paso a paso: la inercia, el barco de Galileo, por qué tu cuerpo solo nota la aceleración, por qué pesas un poco menos en el ecuador y cómo un péndulo demostró en 1851 que la Tierra gira.
+
+🔔 Si te ha gustado, suscríbete y activa la campanita: cada semana, una pregunta de ciencia explicada con calma y con fuentes.
+👉 Suscríbete aquí: https://www.youtube.com/@IDENTIFICADOR?sub_confirmation=1
+
+CAPÍTULOS
+00:00 1.600 km/h y no notas nada
+01:07 El argumento de la torre y el barco de Galileo
+03:29 La inercia
+06:11 Lo que sí sientes: la aceleración
+10:22 Pesas menos en el ecuador y el péndulo de Foucault
+13:47 Huracanes, cohetes y a qué velocidad vamos de verdad
+
+EN ESTE VÍDEO
+• Por qué no sentimos la velocidad, sino los cambios de velocidad
+• Cuánto vale la aceleración del giro de la Tierra (y por qué es casi nada)
+• Por qué el Chimborazo, y no el Everest, es el punto más alejado del centro de la Tierra
+• El péndulo de Foucault y el Panteón de París
+• Huracanes, cohetes y el mito del lavabo
+• A qué velocidad nos movemos de verdad: respecto a la Tierra, al Sol y a la galaxia
+• Lo que la ciencia todavía no sabe predecir sobre la duración del día
+
+💬 ¿Qué pregunta quieres que expliquemos en el próximo vídeo? Déjala en los comentarios.
+
+FUENTES
+https://en.wikipedia.org/wiki/Theoretical_gravity
+https://www.britannica.com/science/Foucault-pendulum
+https://comptes-rendus.academie-sciences.fr/physique/item/10.1016/j.crhy.2017.11.003.pdf
+https://aps.org/apsnews/2007/02/foucault-earth-rotates
+https://www.jpl.nasa.gov/news/japan-quake-may-have-shortened-earth-days-moved-axis/
+https://www.scientificamerican.com/article/earth-rotation-summer-solstice/
+https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+https://en.wikipedia.org/wiki/Galileo%27s_ship
+https://oceanservice.noaa.gov/facts/highestpoint.html
+https://en.wikipedia.org/wiki/Chimborazo
+https://www.aoml.noaa.gov/hrd/tcfaq/D3.html
+https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html
+https://arxiv.org/pdf/2106.07666
+https://arxiv.org/pdf/astro-ph/0406567
+https://www.priweb.org/blog-post/john-wells-and-coral-geochronometry
+https://www.flightradar24.com/blog/aviation-explainer-series/jetstream-supersonic-flights/
+https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport/Europe_s_Spaceport2
+https://www.britannica.com/science/Newtons-laws-of-motion
+https://www.open.edu/openlearn/mod/oucontent/view.php?id=77544&section=3
+https://www.livescience.com/32721-why-are-rockets-launched-from-florida.html
+https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres
+https://pubs.usgs.gov/gip/geotime/age.html
+
+Las cifras están redondeadas para que se entiendan; los valores exactos y los cálculos están en las fuentes.
+
+Voz generada por ordenador. Animación, música y efectos de producción propia.
+
+#ciencia #física #tierra
