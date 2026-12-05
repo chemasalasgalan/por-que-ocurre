@@ -10,3 +10,5 @@
 | 5-12-2026 | Audio de la versión final (música continua, efectos y pronunciación de «Foucault» y «Chimborazo»): aprobado por el dueño tras escucharlo. |
 | 5-12-2026 | Origen de la miniatura principal: generada por el dueño con ChatGPT. |
 | 5-12-2026 | Licencia de la voz Kokoro para uso comercial: el dueño confirma que la tiene. |
+| 5-12-2026 | Canal para publicar: opción A, la cuenta de Google con la que el dueño paga Claude. Subida manual en YouTube Studio para este primer vídeo. |
+| 5-12-2026 | Foto de perfil del canal: `recursos/marca/foto-de-perfil.png` (interrogación amarilla cuyo punto es un planeta en órbita). |
