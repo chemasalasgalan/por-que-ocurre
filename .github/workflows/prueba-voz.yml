@@ -17,7 +17,7 @@ on:
       - ".github/workflows/prueba-voz.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   voz:
@@ -45,3 +45,18 @@ jobs:
           name: muestras-de-voz-${{ inputs.idioma || 'es' }}
           path: out/voces/*.mp3
           retention-days: 7
+      - name: Publicar en la rama entregas
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch entregas "$URL" entregas
+          mkdir -p "entregas/voces-${{ inputs.idioma }}"
+          cp out/voces/*.mp3 "entregas/voces-${{ inputs.idioma }}/"
+          cd entregas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Muestras de voz (${{ inputs.idioma }}), ejecución ${{ github.run_id }}"
+          git push -q "$URL" entregas
