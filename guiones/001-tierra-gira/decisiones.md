@@ -15,3 +15,11 @@
 | 6-12-2026 | Canal creado: «Por Qué Ocurre», @porqueocurre-JAS. Vídeo 001 subido por el dueño: https://youtu.be/Z4g4dbTttw0 |
 | 6-12-2026 | Con aprobación del dueño, hecho en YouTube Studio: subtítulos propios en español, lista «Física que no notas», pantalla final (suscripción y vídeo sugerido) y publicación programada para el 6-12-2026 a las 17:00 (hora de España). |
 | 6-12-2026 | Pendiente: la prueba A/B de miniaturas y los enlaces clicables exigen la verificación avanzada de YouTube, que solo puede hacer el dueño. Comentario fijado, cuando el vídeo sea público. |
+
+## Shorts del vídeo 001 (6 dic 2026)
+- Programados en YouTube, públicos a las 17:00 (hora de Madrid), lista «Física que no notas», categoría Ciencia y tecnología, «No» en uso de IA, no dirigidos a niños:
+  - 7 dic: «Vas a 1.600 km/h ahora mismo y ni lo notas» (corte del café)
+  - 8 dic: «Un reloj de pared gira más rápido que la Tierra»
+  - 9 dic: «La cima más alejada del centro de la Tierra no es el Everest»
+  - 10 dic: «¿El agua del lavabo gira al revés en Australia?»
+- Cada descripción enlaza el vídeo largo (https://youtu.be/Z4g4dbTttw0). El botón «Vídeo relacionado» de los Shorts pide la verificación avanzada de YouTube: pendiente de Chema; cuando la haga, enlazar los cuatro al vídeo largo.
