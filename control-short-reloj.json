@@ -1,0 +1,17 @@
+{
+  "short": "reloj",
+  "duracion_s": 26.94,
+  "menos_de_60_s": true,
+  "alineacion_de_palabras": "reconocedor de voz en 6 de 6 líneas; proporcional en el resto",
+  "escenas": [
+    "reloj"
+  ],
+  "texto": [
+    "La Tierra gira tan despacio que pierde una carrera contra un reloj.",
+    "Una vuelta al día.",
+    "Para hacerte una idea de lo lento que es ese giro, mira la aguja de las horas de un reloj. Da una vuelta cada doce horas.",
+    "La aguja de las horas gira el doble de rápido que la Tierra.",
+    "Un planeta entero, perdiendo una carrera contra un reloj de pared.",
+    "Y por eso no notas el giro. El vídeo completo, en el enlace."
+  ]
+}
