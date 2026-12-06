@@ -137,6 +137,8 @@ class Lienzo:
     def circulo(self, x, y, r, relleno=None, borde=None, grosor=0):
         px, py = self._p(x, y)
         r = self._s(r)
+        if r < 0.5:  # un radio que rebota puede quedar un instante por debajo de cero
+            return
         self.d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S],
                        fill=relleno, outline=borde, width=max(1, int(self._s(grosor) * S)) if borde else 0)
 
