@@ -228,7 +228,7 @@ def main():
     if ff.wait() != 0:
         return 1
     wav.unlink()
-    qc = {"short": a.short, "duracion_s": round(P.dur, 2), "menos_de_60_s": P.dur <= 60, "alineacion_de_palabras": P.metodo,
+    qc = {"short": a.short, "duracion_s": round(float(P.dur), 2), "menos_de_60_s": bool(P.dur <= 60), "alineacion_de_palabras": P.metodo,
           "escenas": [e["f"].__name__ for e in P.escenas], "texto": P.frases}
     (out / f"control-short-{a.short}.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(qc, ensure_ascii=False))
