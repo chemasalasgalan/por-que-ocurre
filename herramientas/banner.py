@@ -27,7 +27,12 @@ def fuente(peso, tam):
     return ImageFont.truetype(str(RAIZ / f"recursos/fuentes/Inter-{peso}.otf"), int(tam * E))
 
 
-def dibujar() -> Image.Image:
+# nombre del canal, parte resaltada en amarillo, lema y sello, por idioma
+TEXTOS = {"es": ("Por Qué Ocurre", "Ocurre", "La ciencia de lo cotidiano, explicada paso a paso", "Con fuentes y sin prisa"),
+          "en": ("Why It Happens", "Happens", "Everyday science, explained step by step", "Calm, clear and sourced")}
+
+
+def dibujar(idioma: str = "es") -> Image.Image:
     im = Image.new("RGB", (W * E, H * E), FONDO)
     d = ImageDraw.Draw(im)
     cx, cy = W * E / 2, H * E / 2
@@ -73,22 +78,26 @@ def dibujar() -> Image.Image:
     d.ellipse((lx - 7 * E, ly - 7 * E, lx + tam_logo + 7 * E, ly + tam_logo + 7 * E), fill=mezcla(FONDO, CIAN, 0.6))
     im.paste(marca, (lx, ly), mascara)
     tx = lx + tam_logo + 40 * E
-    d.text((tx + 5 * E, cy - 62 * E + 6 * E), "Por Qué Ocurre", font=fuente("Black", 106), fill=mezcla(FONDO, (0, 0, 0), 0.6), anchor="lm")
-    d.text((tx, cy - 62 * E), "Por Qué Ocurre", font=fuente("Black", 106), fill=BLANCO, anchor="lm")
-    ancho = d.textlength("Por Qué ", font=fuente("Black", 106))
-    d.text((tx + ancho, cy - 62 * E), "Ocurre", font=fuente("Black", 106), fill=AMARILLO, anchor="lm")
-    d.text((tx + 4 * E, cy + 44 * E), "La ciencia de lo cotidiano, explicada paso a paso", font=fuente("Bold", 37), fill=mezcla(FONDO, BLANCO, 0.9), anchor="lm")
-    d.rounded_rectangle((tx + 2 * E, cy + 90 * E, tx + 392 * E, cy + 148 * E), radius=29 * E, fill=CIAN)
-    d.text((tx + 197 * E, cy + 119 * E), "Con fuentes y sin prisa", font=fuente("ExtraBold", 28), fill=FONDO, anchor="mm")
+    nombre, resalte, lema, sello = TEXTOS[idioma]
+    d.text((tx + 5 * E, cy - 62 * E + 6 * E), nombre, font=fuente("Black", 106), fill=mezcla(FONDO, (0, 0, 0), 0.6), anchor="lm")
+    d.text((tx, cy - 62 * E), nombre, font=fuente("Black", 106), fill=BLANCO, anchor="lm")
+    ancho = d.textlength(nombre[: -len(resalte)], font=fuente("Black", 106))
+    d.text((tx + ancho, cy - 62 * E), resalte, font=fuente("Black", 106), fill=AMARILLO, anchor="lm")
+    d.text((tx + 4 * E, cy + 44 * E), lema, font=fuente("Bold", 37), fill=mezcla(FONDO, BLANCO, 0.9), anchor="lm")
+    ancho_sello = d.textlength(sello, font=fuente("ExtraBold", 28)) / E + 60
+    d.rounded_rectangle((tx + 2 * E, cy + 90 * E, tx + (2 + ancho_sello) * E, cy + 148 * E), radius=29 * E, fill=CIAN)
+    d.text((tx + (2 + ancho_sello / 2) * E, cy + 119 * E), sello, font=fuente("ExtraBold", 28), fill=FONDO, anchor="mm")
     return im.resize((W, H), Image.LANCZOS)
 
 
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "recursos/marca")
+    idioma = sys.argv[2] if len(sys.argv) > 2 else "es"
+    suf = "" if idioma == "es" else f"-{idioma}"
     out.mkdir(parents=True, exist_ok=True)
-    im = dibujar()
-    im.save(out / "banner-2048x1152.png")
-    im.convert("RGB").save(out / "banner-2048x1152.jpg", quality=93)
+    im = dibujar(idioma)
+    im.save(out / f"banner{suf}-2048x1152.png")
+    im.convert("RGB").save(out / f"banner{suf}-2048x1152.jpg", quality=93)
     # vista previa con los recortes de cada dispositivo
     v = im.copy()
     dv = ImageDraw.Draw(v)
@@ -96,4 +105,4 @@ if __name__ == "__main__":
         x0, y0 = (W - w) / 2, (H - h) / 2
         dv.rectangle((x0, y0, x0 + w - 1, y0 + h - 1), outline=color, width=3)
         dv.text((x0 + 8, y0 - 26), nombre, fill=color, font=ImageFont.truetype(str(RAIZ / "recursos/fuentes/Inter-Bold.otf"), 20))
-    v.resize((1366, 768), Image.LANCZOS).save(out / "banner-vista-previa.jpg", quality=85)
+    v.resize((1366, 768), Image.LANCZOS).save(out / f"banner{suf}-vista-previa.jpg", quality=85)
