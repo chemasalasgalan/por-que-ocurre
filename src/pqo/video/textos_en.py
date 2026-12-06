@@ -201,7 +201,7 @@ TEXTOS = {
     "Piedras torcidas": "Crooked stones",
     "Polo": "Pole",
     "Polo Norte": "North Pole",
-    "Por Qué Ocurre": "Why It Happens",  # nombre provisional del canal en inglés
+    "Por Qué Ocurre": "Why It Happens",  # nombre del canal en inglés, aprobado el 6-12-2026
     "Por eso giran así": "That's why they spin this way",
     "Por primera vez": "For the first time",
     "Por qué no es la velocidad": "Why it isn't the speed",
