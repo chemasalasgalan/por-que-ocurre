@@ -35,6 +35,8 @@ voz:
   motor: kokoro           # modelo de código abierto, se ejecuta en GitHub Actions
   es: em_santa            # elegida por el dueño del canal el 4-12-2026
   velocidad: 0.9          # la prueba a velocidad 1 salió por encima de 200 palabras por minuto
+  en: am_michael          # elegida por el dueño del canal el 6-12-2026 entre cinco muestras
+  velocidad_en: 1.0
 
 publicacion:
   modo: manual            # manual hasta validar el proceso; después "automatico"

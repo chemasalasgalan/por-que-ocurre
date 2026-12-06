@@ -58,10 +58,12 @@ def simular(lineas: list[str]):
     return np.zeros(int(t * FS)), palabras, "simulado"
 
 
-def sintetizar(lineas: list[str], voz: str, velocidad: float):
+def sintetizar(lineas: list[str], voz: str, velocidad: float, idioma: str = "es"):
     from kokoro import KPipeline
 
-    pipeline = KPipeline(lang_code="e")
+    # En Kokoro, la primera letra de la voz es su idioma: «e» español, «a» inglés
+    # americano, «b» inglés británico.
+    pipeline = KPipeline(lang_code=voz[0])
     trozos, limites, t = [np.zeros(int(0.25 * FS_KOKORO))], [], 0.25
     for linea in lineas:
         audio = np.concatenate([np.asarray(a, dtype=np.float32) for _, _, a in pipeline(linea, voice=voz, speed=velocidad)])
@@ -75,19 +77,19 @@ def sintetizar(lineas: list[str], voz: str, velocidad: float):
         palabras += repartir(linea.split(), a, b, n)
     metodo = "proporcional"
     try:
-        palabras, afinadas = _afinar(voz24, lineas, limites, palabras)
+        palabras, afinadas = _afinar(voz24, lineas, limites, palabras, idioma)
         metodo = f"reconocedor de voz en {afinadas} de {len(lineas)} líneas; proporcional en el resto"
     except Exception as error:  # el vídeo sale igual, con tiempos proporcionales
         print(f"Aviso: no se pudo afinar con el reconocedor de voz: {error!r}")
     return resample_poly(voz24, FS, FS_KOKORO), palabras, metodo
 
 
-def _afinar(voz24, lineas, limites, base):
+def _afinar(voz24, lineas, limites, base, idioma="es"):
     from faster_whisper import WhisperModel
 
     modelo = WhisperModel("small", device="cpu", compute_type="int8")
     voz16 = resample_poly(voz24, 16000, FS_KOKORO).astype(np.float32)
-    segmentos, _ = modelo.transcribe(voz16, language="es", word_timestamps=True, beam_size=5)
+    segmentos, _ = modelo.transcribe(voz16, language=idioma, word_timestamps=True, beam_size=5)
     oidas = [(normal(w.word), w.start, w.end) for s in segmentos for w in (s.words or []) if normal(w.word)]
     out, afinadas, i = [], 0, 0
     for n, (linea, (a, b)) in enumerate(zip(lineas, limites), 1):

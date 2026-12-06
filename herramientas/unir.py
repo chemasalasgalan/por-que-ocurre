@@ -1,6 +1,6 @@
 """Une los bloques del vídeo 001 en un solo vídeo, con sus subtítulos y su informe.
 
-Uso: python herramientas/unir.py <carpeta con los bloques> <carpeta de salida>
+Uso: python herramientas/unir.py <carpeta con los bloques> <carpeta de salida> [idioma]
 Deja dos versiones: la maestra (calidad completa) y una de revisión por debajo
 de 95 MB, que es la que cabe en la rama `entregas`.
 """
@@ -52,8 +52,14 @@ def leer_srt(f: Path):
 
 def main():
     partes, out = Path(sys.argv[1]), Path(sys.argv[2])
+    idioma = sys.argv[3] if len(sys.argv) > 3 else "es"
+    suf = "" if idioma == "es" else f"-{idioma}"  # «video-001-en-…» para el inglés
+    capitulos_de = CAPITULOS
+    if idioma != "es":
+        import importlib
+        capitulos_de = importlib.import_module(f"pqo.video.textos_{idioma}").CAPITULOS
     out.mkdir(parents=True, exist_ok=True)
-    videos = [partes / f"video-001-{b}.mp4" for b in ORDEN]
+    videos = [partes / f"video-001{suf}-{b}.mp4" for b in ORDEN]
     durs = [duracion(v) for v in videos]
     total = sum(durs)
 
@@ -67,7 +73,7 @@ def main():
     _, pista = wavfile.read(out / "voz.wav")
     silencios, t0 = [], 0.0
     for b, d in zip(ORDEN, durs):
-        f = partes / f"silencios-{b}.json"
+        f = partes / f"silencios{suf}-{b}.json"
         if f.exists():
             silencios += [(a + t0, z + t0) for a, z in json.loads(f.read_text(encoding="utf-8"))]
         t0 += d
@@ -77,34 +83,35 @@ def main():
     sonido = ["-af", "loudnorm=I=-14:TP=-2:LRA=11", "-ar", str(FS), "-ac", "2"]
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out / "imagen.mp4"), "-i", str(out / "mezcla.wav"),
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", *sonido, "-c:a", "aac", "-b:a", "192k",
-                    "-movflags", "+faststart", str(out / "video-001-maestro.mp4")], check=True)
+                    "-movflags", "+faststart", str(out / f"video-001{suf}-maestro.mp4")], check=True)
     audio_k = 112
     video_k = int(LIMITE_MB * 8192 / total - audio_k)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out / "imagen.mp4"), "-i", str(out / "mezcla.wav"),
                     "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-b:v", f"{video_k}k",
                     "-maxrate", f"{int(video_k * 1.5)}k", "-bufsize", f"{video_k * 3}k", "-pix_fmt", "yuv420p",
                     *sonido, "-c:a", "aac", "-b:a", f"{audio_k}k", "-movflags", "+faststart",
-                    str(out / "video-001-completo.mp4")], check=True)
+                    str(out / f"video-001{suf}-completo.mp4")], check=True)
     for f in ("imagen.mp4", "voz.wav", "mezcla.wav"):
         (out / f).unlink()
 
-    subs, t0, capitulos, escenas, alineacion = [], 0.0, [], {}, {}
+    subs, t0, capitulos, escenas, alineacion, sin_traducir = [], 0.0, [], {}, {}, []
     for b, d in zip(ORDEN, durs):
-        capitulos.append(f"{int(t0) // 60:02d}:{int(t0) % 60:02d} {CAPITULOS[b]}")
-        subs += [(i + t0, f + t0, txt) for i, f, txt in leer_srt(partes / f"video-001-{b}.srt")]
-        qc = json.loads((partes / f"control-de-calidad-{b}.json").read_text(encoding="utf-8"))
+        capitulos.append(f"{int(t0) // 60:02d}:{int(t0) % 60:02d} {capitulos_de[b]}")
+        subs += [(i + t0, f + t0, txt) for i, f, txt in leer_srt(partes / f"video-001{suf}-{b}.srt")]
+        qc = json.loads((partes / f"control-de-calidad{suf}-{b}.json").read_text(encoding="utf-8"))
+        sin_traducir = sorted(set(sin_traducir) | set(qc.get("textos_sin_traducir", [])))
         alineacion[b] = qc.get("alineacion_de_palabras")
         for nombre, e in qc.get("escenas", {}).items():
             escenas[f"{b}/{nombre}"] = {"inicio": round(e["inicio"] + t0, 2), "dura": e["dura"]}
         t0 += d
-    (out / "video-001-completo.srt").write_text(
+    (out / f"video-001{suf}-completo.srt").write_text(
         "".join(f"{n}\n{marca(i)} --> {marca(f)}\n{txt}\n\n" for n, (i, f, txt) in enumerate(subs, 1)), encoding="utf-8")
-    (out / "video-001-completo.vtt").write_text(
+    (out / f"video-001{suf}-completo.vtt").write_text(
         "WEBVTT\n\n" + "".join(f"{marca(i, '.')} --> {marca(f, '.')}\n{txt}\n\n" for i, f, txt in subs), encoding="utf-8")
-    (out / "capitulos.txt").write_text("\n".join(capitulos) + "\n", encoding="utf-8")
+    (out / f"capitulos{suf}.txt").write_text("\n".join(capitulos) + "\n", encoding="utf-8")
     largas = {k: v["dura"] for k, v in escenas.items() if v["dura"] > 25}  # ahora divididas en planos
-    (out / "control-de-calidad-completo.json").write_text(json.dumps({
-        "duracion_s": round(total, 2), "duracion_min": round(total / 60, 2), "bloques": dict(zip(ORDEN, [round(d, 2) for d in durs])),
+    (out / f"control-de-calidad{suf}-completo.json").write_text(json.dumps({
+        "idioma": idioma, "textos_sin_traducir": sin_traducir, "duracion_s": round(total, 2), "duracion_min": round(total / 60, 2), "bloques": dict(zip(ORDEN, [round(d, 2) for d in durs])),
         "subtitulos": len(subs), "alineacion_de_palabras": alineacion, "escenas": len(escenas),
         "escenas_de_mas_de_25_s": largas, "musica": "una sola pista continua para todo el vídeo", "silencios_marcados": len(silencios),
         "version_de_revision_kbps": {"video": video_k, "audio": audio_k}},

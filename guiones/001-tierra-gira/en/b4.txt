@@ -1,0 +1,40 @@
+Step on a scale at the North Pole.
+Then take it to the equator and step on again.
+The scale will read less.
+Not by much: about half a percent.
+For a person weighing seventy kilos, the difference is around three hundred and seventy grams.
+There are two reasons, and both come from the spin.
+The first is direct. At the equator, a small part of gravity is used up keeping you on the curve, making you turn with the planet instead of flying off in a straight line.
+That part no longer presses you into the scale.
+The second reason is stranger.
+The Earth has been spinning for billions of years, and on that timescale, rock behaves like a material that gives.
+The spin has reshaped the planet. It has widened it at the equator and flattened it at the poles.
+The distance from the center of the Earth to the equator is about twenty-one kilometers greater than the distance from the center to the poles.
+So at the equator you're farther from the center, and gravity there is a little weaker.
+That shape has a surprising consequence.
+Everest is the highest mountain above sea level.
+But the point on the surface farthest from the center of the Earth isn't its summit.
+It's the summit of Chimborazo, a volcano in Ecuador, which sits almost on the equator and gets a boost from that bulge.
+Sorry, Everest.
+So the Earth's spin can be noticed after all. It's written into the shape of the planet.
+Even so, for a long time, something was missing.
+The shape of the planet and the differences in weight were clues.
+What nobody had was a simple experiment, done in a room, that showed the spin with the naked eye.
+It arrived in eighteen fifty-one, devised by a French physicist named Layon Fookoh.
+His idea starts from inertia, the same idea as before.
+A swinging pendulum tends to keep swinging in the same plane.
+If you set it moving north to south, it wants to keep going north to south. Nothing in the wire forces it to turn.
+Now picture that pendulum hanging exactly over the North Pole.
+The pendulum keeps its plane of swing. But the floor underneath turns with the Earth.
+To someone standing on that floor, what seems to turn is the pendulum: it goes all the way around in a day.
+Fookoh first tried it in his basement, with a two-meter pendulum.
+Then he repeated it at the Paris Observatory, and invited the city's scientists to come and watch the Earth turn.
+A few weeks later, he built the version that became famous: a twenty-eight-kilo ball hanging from a sixty-seven-meter wire, under the dome of the Pantheon in Paris.
+The public could watch, hour after hour, as the line the pendulum traced over the floor slowly rotated.
+About eleven degrees every hour.
+And here's an elegant detail. In Paris, the pendulum doesn't go around in twenty-four hours, but in about thirty-two.
+The farther you are from the pole, the slower the effect.
+At the equator it disappears completely: there, the pendulum's plane doesn't turn at all.
+Fookoh worked out the exact rule, and that rule makes something remarkable possible.
+By measuring how long the pendulum takes to rotate, you can tell your latitude without looking at the sky.
+For the first time, the Earth's spin could be seen without a telescope, without stars, and without leaving a room.

@@ -236,7 +236,7 @@ def trenes(L, t, dur, ctx):
     if t >= r19:  # se ve el andén, fijo, con su señal
         L.caja(960, 700, 2000, 40, relleno=mezcla(FONDO, BLANCO, 0.5), radio=0)
         L.linea(1500, 700, 1500, 540, BLANCO, 10)
-        L.caja(1500, 500, 230, 90, relleno=VERDE, radio=14)
+        L.caja(1500, 500, max(230, L.ancho_texto("ANDÉN", 46, "black") + 50), 90, relleno=VERDE, radio=14)
         L.texto(1500, 500, "ANDÉN", 46, FONDO, "black")
     tren(L, -700 - desliza, 430, (64, 120, 170))
     # marco de la ventanilla

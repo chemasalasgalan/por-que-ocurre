@@ -59,7 +59,7 @@ def dibujar(L: Lienzo, grupos, t: float, claves: dict):
         if not (ini - 0.04 <= t < fin):
             continue
         espacio = TAM * 0.34
-        anchos = [L.ancho_texto(p.texto, TAM, "black") for p in g]
+        anchos = [L.ancho_texto(p.texto, TAM, "black", literal=True) for p in g]
         total = sum(anchos) + espacio * (len(g) - 1)
         entrada = rebote(prog(t, ini - 0.04, 0.16))
         L.caja(960, Y, (total + 90) * (0.92 + 0.08 * entrada), 112 * (0.9 + 0.1 * entrada),
@@ -68,9 +68,9 @@ def dibujar(L: Lienzo, grupos, t: float, claves: dict):
         for p, w in zip(g, anchos):
             if t >= p.inicio - 0.02:  # ya dicha: color pleno y un pequeño golpe de escala
                 golpe = 1 + min(0.13, 18 / max(w, 1)) * (1 - sale(prog(t, p.inicio - 0.02, 0.2)))
-                L.texto(x + w / 2, Y, p.texto, TAM * golpe, color_de(p.texto, claves), "black")
+                L.texto(x + w / 2, Y, p.texto, TAM * golpe, color_de(p.texto, claves), "black", literal=True)
             else:                     # aún no dicha: atenuada, para poder leer por delante
-                L.texto(x + w / 2, Y, p.texto, TAM, PENDIENTE, "black")
+                L.texto(x + w / 2, Y, p.texto, TAM, PENDIENTE, "black", literal=True)
             x += w + espacio
         return
 

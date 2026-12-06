@@ -6,6 +6,7 @@ salgan limpios; el texto se dibuja después, a resolución final.
 from __future__ import annotations
 
 import math
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -26,6 +27,38 @@ VERDE = (61, 214, 140)
 ROJO = (255, 92, 92)
 GRIS = (120, 132, 148)
 AZUL_OSCURO = (18, 50, 74)
+
+# --- idioma de los textos en pantalla ------------------------------------
+# Las escenas se escriben en español. Para otro idioma se carga aquí un
+# diccionario {texto en español: texto traducido}. Una clave puede llevar «#»
+# en lugar de cada número, para los contadores que se animan.
+TRADUCCION: dict[str, str] = {}
+SIN_TRADUCIR: set[str] = set()
+REGISTRO: set[str] | None = None   # si es un conjunto, anota cada texto dibujado
+_NUM = re.compile(r"\d+(?:[.,]\d+)*")
+_LETRA = re.compile(r"[A-Za-zÁÉÍÓÚÜáéíóúüñÑ]")
+
+
+def _numero_en(m: re.Match) -> str:
+    """Formato español a inglés: 1.600 -> 1,600 y 0,5 -> 0.5."""
+    return m.group(0).replace(".", "\0").replace(",", ".").replace("\0", ",")
+
+
+def traducir(s: str) -> str:
+    if REGISTRO is not None and _LETRA.search(s):
+        REGISTRO.add(_NUM.sub("#", s))
+    if not TRADUCCION:
+        return s
+    if s in TRADUCCION:
+        return TRADUCCION[s]
+    plantilla = _NUM.sub("#", s)
+    if plantilla != s and plantilla in TRADUCCION:
+        numeros = iter([_numero_en(m) for m in _NUM.finditer(s)])
+        return re.sub("#", lambda _: next(numeros), TRADUCCION[plantilla])
+    if _LETRA.search(s):
+        SIN_TRADUCIR.add(plantilla)
+        return s
+    return _NUM.sub(_numero_en, s)
 
 
 def clamp(x, a=0.0, b=1.0):
@@ -145,13 +178,15 @@ class Lienzo:
                        (bx + punta * 0.55 * math.sin(ang), by - punta * 0.55 * math.cos(ang))], color)
 
     # --- texto ----------------------------------------------------------
-    def texto(self, x, y, s, tam, color=BLANCO, peso="extrabold", ancla="mm"):
+    def texto(self, x, y, s, tam, color=BLANCO, peso="extrabold", ancla="mm", literal=False):
+        if not literal:
+            s = traducir(s)
         px, py = self._p(x, y)
         self.textos.append((px, py, s, int(round(self._s(tam))), color, peso, ancla))
 
     @staticmethod
-    def ancho_texto(s, tam, peso="extrabold"):
-        return fuente(peso, int(tam)).getlength(s)
+    def ancho_texto(s, tam, peso="extrabold", literal=False):
+        return fuente(peso, int(tam)).getlength(s if literal else traducir(s))
 
     # --- salida ---------------------------------------------------------
     def imagen(self) -> Image.Image:
