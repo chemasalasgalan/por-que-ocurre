@@ -12,3 +12,6 @@
 | 5-12-2026 | Licencia de la voz Kokoro para uso comercial: el dueño confirma que la tiene. |
 | 5-12-2026 | Canal para publicar: opción A, la cuenta de Google con la que el dueño paga Claude. Subida manual en YouTube Studio para este primer vídeo. |
 | 5-12-2026 | Foto de perfil del canal: `recursos/marca/foto-de-perfil.png` (interrogación amarilla cuyo punto es un planeta en órbita). |
+| 6-12-2026 | Canal creado: «Por Qué Ocurre», @porqueocurre-JAS. Vídeo 001 subido por el dueño: https://youtu.be/Z4g4dbTttw0 |
+| 6-12-2026 | Con aprobación del dueño, hecho en YouTube Studio: subtítulos propios en español, lista «Física que no notas», pantalla final (suscripción y vídeo sugerido) y publicación programada para el 6-12-2026 a las 17:00 (hora de España). |
+| 6-12-2026 | Pendiente: la prueba A/B de miniaturas y los enlaces clicables exigen la verificación avanzada de YouTube, que solo puede hacer el dueño. Comentario fijado, cuando el vídeo sea público. |
