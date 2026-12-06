@@ -53,11 +53,16 @@ def c():
     return L
 
 
-def main(salida="out"):
+def main(salida="out", idioma="es"):
     out = RAIZ / salida
     out.mkdir(parents=True, exist_ok=True)
+    prefijo = "miniatura" if idioma == "es" else f"miniatura-{idioma}"
+    if idioma != "es":  # los textos de las miniaturas se traducen como los de las escenas
+        import importlib
+        from pqo.video import lienzo
+        lienzo.TRADUCCION.update(importlib.import_module(f"pqo.video.textos_{idioma}").TEXTOS)
     for nombre, f in (("a", a), ("b", b), ("c", c)):
-        f().imagen().resize((1280, 720), Image.LANCZOS).save(out / f"miniatura-{nombre}.jpg", quality=93)
+        f().imagen().resize((1280, 720), Image.LANCZOS).save(out / f"{prefijo}-{nombre}.jpg", quality=93)
     return 0
 
 

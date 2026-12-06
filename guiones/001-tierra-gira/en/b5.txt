@@ -1,0 +1,63 @@
+At this point, it's fair to ask a question.
+If the spin barely has any effects, why does it matter? Isn't it just a curiosity?
+It isn't, and two examples make that clear.
+The first is hurricanes.
+When a huge mass of air travels thousands of kilometers over a spinning planet, its path curves relative to the ground.
+It's the same principle as the pendulum: the air tries to keep going straight, and it's the surface that turns underneath.
+That's why hurricanes in the Northern Hemisphere spin counterclockwise, and those in the Southern Hemisphere spin clockwise.
+It's an effect of long distances and long times.
+Which is why the story that sink water swirls one way or the other depending on the hemisphere is false.
+In a sink, the shape of the basin and the motion the water already had matter far, far more.
+The second example is rockets.
+Putting a satellite into orbit takes an enormous speed. And it turns out the ground gives you part of it for free.
+If you launch east from somewhere near the equator, the rocket gets a head start of more than sixteen hundred kilometers an hour before its engine even fires.
+That's why so many launch sites are at low latitudes, and why rockets almost always take off toward the east.
+There is, though, a popular idea that's worth throwing out.
+Many people think a flight heading west should be shorter, because the destination comes to meet you.
+It doesn't work that way.
+The plane takes off sharing the Earth's spin, and flies through air that shares it too, just like the helicopter from before.
+Flights in one direction and the other really do take different times, but the cause is the high-altitude winds, which blow mostly from west to east and push the plane along or hold it back.
+Those winds, by the way, owe their direction to the planet's spin. So the rotation does have an influence, but by a much less direct route.
+What your body can't sense, engineering puts to use every day.
+There's one question you might be asking yourself.
+If the spin is sixteen hundred kilometers an hour, is that our speed?
+It depends on relative to what.
+Relative to the center of the Earth, anywhere from zero to about sixteen hundred and seventy, depending on how close you are to the equator.
+In Bogotá, almost the maximum. In Mexico City, about fifteen hundred and eighty.
+In Buenos Aires, close to fourteen hundred. In Madrid, around thirteen hundred.
+But the Earth also travels around the Sun.
+And it does so at about a hundred and seven thousand kilometers an hour. Thirty kilometers every second.
+The Sun, in turn, circles the center of our galaxy, dragging us along, at a speed of around eight hundred thousand kilometers an hour.
+And the whole galaxy is moving relative to the afterglow left over from the birth of the universe at more than a million kilometers an hour.
+None of those numbers is truer than the others.
+This is the deeper lesson, the one that began with Galileo's ship: there's no such thing as absolute speed.
+There's only speed relative to something.
+Asking how fast you're moving without saying relative to what is like asking how far away you are without saying from where.
+And all of those motions have the same thing in common. They're paths so wide, curves so gentle, that the acceleration they produce is even smaller than the daily spin's.
+That's why you don't feel them either.
+It would be convenient to end by saying the Earth spins once a day, and that's that.
+But it doesn't always spin the same way, and science still has work to do here.
+Over the long term, the Earth is slowing down.
+The Moon raises tides in the oceans, and the friction of those tides drains energy from the spin.
+The effect makes the day longer by about two thousandths of a second every century.
+It sounds like nothing, but added up over hundreds of millions of years, it's a lot.
+There are fossil corals from about four hundred million years ago that grew one layer per day, and in them you can count about four hundred days per year.
+Back then, days lasted about twenty-two hours.
+In the short term, the spin has small variations.
+Winds, ocean currents and movements deep inside the planet speed it up or slow it down by fractions of a millisecond.
+Even a big earthquake can do it: according to NASA's calculations, the one that shook Japan in twenty eleven moved so much mass that it shortened the day by just under two millionths of a second.
+Those variations are measured with extraordinary precision. What we still can't do is predict them well.
+Nobody today can say exactly how long a day will be ten years from now.
+It's an open question, and its answer affects things as practical as how the world's clocks are kept in step.
+Back to the beginning. You're sitting still, traveling east at more than a thousand kilometers an hour.
+You don't feel it for three reasons.
+Because everything around you, including the air, travels with you.
+Because your body doesn't measure speed, only changes in speed.
+And because the change produced by the Earth's spin is a curve so wide and so slow that it amounts to a tiny fraction of your weight.
+But the spin is there.
+It's in the shape of the planet, in the scale, in Fookoh's pendulum, in the direction hurricanes rotate, and in the places rockets launch from.
+The stillness you feel isn't proof that you're standing still.
+It's proof that motion, when it's smooth and shared with everything around you, can't be felt.
+In the next video, we'll keep pulling on this thread.
+If gravity is still there in orbit, almost as strong as on the ground, why do astronauts float?
+The sources for everything we've covered are in the description. See you in the next one.

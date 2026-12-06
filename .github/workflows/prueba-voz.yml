@@ -3,6 +3,13 @@ name: Prueba de voz
 # Genera muestras con un modelo de voz de código abierto, sin claves ni cuentas.
 on:
   workflow_dispatch:
+    inputs:
+      idioma:
+        description: "Idioma de las muestras"
+        required: true
+        default: es
+        type: choice
+        options: [es, en]
   push:
     branches: [prueba-voz]
     paths:
@@ -29,12 +36,12 @@ jobs:
           pip install "kokoro>=0.9.4" soundfile numpy
       - name: Generar muestras
         run: |
-          /usr/bin/time -v python herramientas/prueba_voz.py out/voces 2> out-tiempo.txt || (cat out-tiempo.txt; exit 1)
+          /usr/bin/time -v python herramientas/prueba_voz.py out/voces "${{ inputs.idioma || 'es' }}" 2> out-tiempo.txt || (cat out-tiempo.txt; exit 1)
           grep -E "Elapsed|Maximum resident" out-tiempo.txt
           for f in out/voces/*.wav; do ffmpeg -loglevel error -y -i "$f" -b:a 128k "${f%.wav}.mp3"; done
           ls -la out/voces
       - uses: actions/upload-artifact@v4
         with:
-          name: muestras-de-voz
+          name: muestras-de-voz-${{ inputs.idioma || 'es' }}
           path: out/voces/*.mp3
           retention-days: 7

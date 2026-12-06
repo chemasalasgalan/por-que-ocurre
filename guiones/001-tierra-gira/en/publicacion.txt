@@ -1,0 +1,80 @@
+PUBLISHING SHEET — VIDEO 001 (ENGLISH)
+
+Pendiente de decidir: nombre del canal en inglés. Provisional en la pantalla final: «Why It Happens».
+
+TITLE (51 characters)
+Why Don't We Feel the Earth Spinning at 1,600 km/h?
+
+Alternative titles to test later
+- You're Moving at 1,600 km/h Right Now. Why Can't You Feel It?
+- The Earth Spins at 1,600 km/h and Your Coffee Doesn't Spill
+
+THUMBNAIL
+miniatura-en-b.jpg (the coffee cup) as the main one. In "Test & compare", add miniatura-en-a.jpg and miniatura-en-c.jpg.
+
+TAGS (paste separated by commas)
+why don't we feel the earth spinning, earth rotation, how fast does the earth spin, earth spins 1600 km/h, inertia, newton's first law, galileo's ship, foucault pendulum, centripetal acceleration, coriolis effect, chimborazo vs everest, why can't we feel the earth move, science explained, physics explained, science documentary
+
+SETTINGS
+- Audience: "No, it's not made for kids".
+- Altered content: "No" (clearly non-realistic animation).
+- Video language: English. Subtitles: upload video-001-en-completo.srt.
+- Category: Science & Technology.
+- Comments: on.
+- Visibility: first "Private". After review, "Schedule".
+- End screen (last 20 s): subscribe button.
+- Playlist: "Physics You Don't Notice" (create it).
+
+PINNED COMMENT
+What science question should we explain next? The most upvoted one gets a video. 👇
+
+DESCRIPTION (copy from the next line; replace HANDLE with the channel's handle)
+----------------------------------------
+Right now you're traveling east at more than 1,000 km/h, and the coffee in your cup doesn't even ripple. How is that possible? In this video we explain it step by step: inertia, Galileo's ship, why your body only feels acceleration, why you weigh a little less at the equator, and how a pendulum proved in 1851 that the Earth spins.
+
+🔔 If you enjoyed it, subscribe and turn on notifications: every week, one science question explained calmly, with sources.
+👉 Subscribe here: https://www.youtube.com/@HANDLE?sub_confirmation=1
+
+CHAPTERS
+(paste the contents of capitulos-en.txt, generated with the video)
+
+IN THIS VIDEO
+• Why we don't feel speed, only changes in speed
+• How big the acceleration from the Earth's spin really is (and why it's almost nothing)
+• Why Chimborazo, not Everest, is the point farthest from the Earth's center
+• Foucault's pendulum and the Panthéon in Paris
+• Hurricanes, rockets and the sink myth
+• How fast we're really moving: relative to the Earth, the Sun and the galaxy
+• What science still can't predict about the length of a day
+
+💬 What question should we explain in the next video? Leave it in the comments.
+
+SOURCES
+https://en.wikipedia.org/wiki/Theoretical_gravity
+https://www.britannica.com/science/Foucault-pendulum
+https://comptes-rendus.academie-sciences.fr/physique/item/10.1016/j.crhy.2017.11.003.pdf
+https://aps.org/apsnews/2007/02/foucault-earth-rotates
+https://www.jpl.nasa.gov/news/japan-quake-may-have-shortened-earth-days-moved-axis/
+https://www.scientificamerican.com/article/earth-rotation-summer-solstice/
+https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+https://en.wikipedia.org/wiki/Galileo%27s_ship
+https://oceanservice.noaa.gov/facts/highestpoint.html
+https://en.wikipedia.org/wiki/Chimborazo
+https://www.aoml.noaa.gov/hrd/tcfaq/D3.html
+https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html
+https://arxiv.org/pdf/2106.07666
+https://arxiv.org/pdf/astro-ph/0406567
+https://www.priweb.org/blog-post/john-wells-and-coral-geochronometry
+https://www.flightradar24.com/blog/aviation-explainer-series/jetstream-supersonic-flights/
+https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport/Europe_s_Spaceport2
+https://www.britannica.com/science/Newtons-laws-of-motion
+https://www.open.edu/openlearn/mod/oucontent/view.php?id=77544&section=3
+https://www.livescience.com/32721-why-are-rockets-launched-from-florida.html
+https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres
+https://pubs.usgs.gov/gip/geotime/age.html
+
+Figures are rounded for clarity; exact values and calculations are in the sources.
+
+Computer-generated voice. Original animation, music and sound effects.
+
+#science #physics #earth
