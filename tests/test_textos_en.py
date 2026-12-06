@@ -37,3 +37,9 @@ def test_numeros_en_formato_ingles(monkeypatch):
 
 def test_claves_y_capitulos_de_cada_bloque():
     assert set(textos_en.CLAVES) == set(BLOQUES) == set(textos_en.CAPITULOS)
+
+
+def test_circulo_con_radio_negativo_no_falla():
+    L = lienzo.Lienzo()
+    L.circulo(100, 100, -3, relleno=lienzo.BLANCO)
+    L.imagen()
