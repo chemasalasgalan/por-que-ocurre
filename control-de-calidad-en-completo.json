@@ -1,0 +1,39 @@
+{
+  "idioma": "en",
+  "textos_sin_traducir": [],
+  "duracion_s": 1153.27,
+  "duracion_min": 19.22,
+  "bloques": {
+    "apertura": 64.7,
+    "b1": 137.97,
+    "b2": 153.33,
+    "b3": 238.2,
+    "b4": 204.03,
+    "b5": 355.03
+  },
+  "subtitulos": 988,
+  "alineacion_de_palabras": {
+    "apertura": "reconocedor de voz en 19 de 19 líneas; proporcional en el resto",
+    "b1": "reconocedor de voz en 26 de 26 líneas; proporcional en el resto",
+    "b2": "reconocedor de voz en 33 de 33 líneas; proporcional en el resto",
+    "b3": "reconocedor de voz en 52 de 52 líneas; proporcional en el resto",
+    "b4": "reconocedor de voz en 40 de 40 líneas; proporcional en el resto",
+    "b5": "reconocedor de voz en 63 de 63 líneas; proporcional en el resto"
+  },
+  "escenas": 87,
+  "escenas_de_mas_de_25_s": {
+    "b2/trenes": 28.7,
+    "b3/parada": 38.21,
+    "b4/motivo2": 28.7,
+    "b5/huracanes": 25.02,
+    "b5/cohetes": 25.8,
+    "b5/vuelos": 39.68,
+    "b5/frena": 31.78
+  },
+  "musica": "una sola pista continua para todo el vídeo",
+  "silencios_marcados": 11,
+  "version_de_revision_kbps": {
+    "video": 541,
+    "audio": 112
+  }
+}
