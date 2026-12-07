@@ -45,3 +45,19 @@ Estado de cada dato del guion. Un vídeo no se publica con filas en «Pendiente�
 | El polo norte magnético se mueve decenas de km al año, de Canadá hacia Siberia | 55 km/año en 2007; 36 km/año en 2025 | https://www.ncei.noaa.gov/node/385 ; https://repository.library.noaa.gov/view/noaa/72269/noaa_72269_DS1.pdf | Verificado |
 | Inversiones del campo: cientos; la última hace unos 780.000 años | 183 en 83 millones de años | https://en.wikipedia.org/wiki/Geomagnetic_reversal | Verificado |
 | Las rocas volcánicas registran la dirección del campo al enfriarse | — | https://www.smithsonianmag.com (reportaje sobre Science Advances, 2019) | Verificado |
+
+## Datos que salen en pantalla
+
+| Dato en pantalla | Valor | Fuente | Estado |
+| --- | --- | --- | --- |
+| Imán de nevera en la escala de teslas | ≈ 0,005 T | Entre 1 mT (https://medium.com/predict/the-anti-gravity-frog-725b2a179193) y unos 10 mT (ScienceAlert: «1 % de un tesla») | Orden de magnitud, rotulado con «≈» |
+| Rana de Geim: 1997, Países Bajos | — | Mismas fuentes que la narración | Verificado |
+| Disprosio y terbio en los imanes de coches eléctricos | — | https://en.wikipedia.org/wiki/Neodymium_magnet | Verificado |
+| Pérdida de fuerza en un siglo rotulada como 97 % | Ilustrativo: «unos pocos por ciento menos» | Fabricantes: 1–5 % por siglo | Rotulado como aproximación |
+
+## Planos reales
+
+| Plano | Fuente | Licencia |
+| --- | --- | --- |
+| Aurora y EE. UU. de noche desde la ISS | https://commons.wikimedia.org/wiki/File:Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv | Dominio público (NASA) |
+| Metal fundido («Thermite») | https://commons.wikimedia.org/wiki/File:Thermite.webm | CC BY 4.0, Bilovitskiy: crédito en pantalla y en la descripción |
