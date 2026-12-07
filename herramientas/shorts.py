@@ -33,7 +33,8 @@ from pqo.video.audio import FS, mezclar  # noqa: E402
 from pqo.video import lienzo as LZ  # noqa: E402
 from pqo.video.lienzo import (AMARILLO, BLANCO, CIAN, FONDO, Lienzo, fuente, mezcla, prog,  # noqa: E402
                               rebote, sale)
-from producir import BLOQUES, FPS, estrellas  # noqa: E402
+from producir import FPS, estrellas  # noqa: E402
+from pqo.video.videos import VIDEOS  # noqa: E402
 
 W, H = 1080, 1920
 ESCENA_Y = 600            # franja de la escena 16:9, 1080 x 608
@@ -42,8 +43,8 @@ IDIOMA = "es"
 MARCA = {"es": "POR QUÉ OCURRE", "en": "WHY IT HAPPENS"}
 FIN_CARTEL = {"es": "Vídeo completo en el enlace de abajo", "en": "Full video at the link below"}
 
-# nombre -> bloque, primera y última línea del bloque, gancho en pantalla, frase de entrada, frase de salida
-SHORTS = {
+# vídeo -> nombre -> bloque, primera y última línea del bloque, gancho en pantalla, frase de entrada, frase de salida
+SHORTS_001 = {
     "cafe": dict(bloque="apertura", desde=1, hasta=13,
                  gancho=["Vas a 1.600 km/h", "y ni lo notas"], entrada=None,
                  salida="Por qué no lo notamos, te lo explico en el vídeo completo."),
@@ -64,7 +65,7 @@ SHORTS = {
 
 # Textos propios de cada Short en inglés; los tramos de líneas son los mismos que en español
 # porque el guion inglés tiene línea a línea la misma estructura.
-SHORTS_EN = {
+SHORTS_EN_001 = {
     "cafe": dict(gancho=["You're doing 1,600 km/h", "and you can't feel it"], entrada=None,
                  salida="Why we can't feel it? I explain it in the full video."),
     "reloj": dict(gancho=["A wall clock", "beats the Earth"],
@@ -77,6 +78,44 @@ SHORTS_EN = {
                    entrada="Does sink water swirl the other way in the other hemisphere?",
                    salida="Where you can actually see the Earth's spin, in the full video."),
 }
+
+
+SHORTS_002 = {
+    "rana": dict(bloque="b3", desde=11, hasta=14,
+                 gancho=["Un imán hizo", "flotar a una rana"],
+                 entrada="Esta rana está flotando de verdad, dentro de un imán.",
+                 salida="Por qué el agua huye de los imanes, en el vídeo completo."),
+    "gadolinio": dict(bloque="b4", desde=14, hasta=17,
+                      gancho=["Un metal que es imán", "solo en invierno"],
+                      entrada="Hay un metal que deja de ser magnético en un día templado.",
+                      salida="Qué acaba de verdad con un imán, en el vídeo completo."),
+    "nevera": dict(bloque="b4", desde=29, hasta=36,
+                   gancho=["Tu imán de nevera", "esconde un truco"],
+                   entrada="Dale la vuelta a un imán de nevera y verás que no se sujeta.",
+                   salida="De dónde saca un imán su fuerza, en el vídeo completo."),
+    "tierra": dict(bloque="b6", desde=7, hasta=13,
+                   gancho=["El centro de la Tierra", "no puede ser un imán"],
+                   entrada="La Tierra es un imán. Pero no como el de tu nevera.",
+                   salida="Cómo funciona la dinamo de la Tierra, en el vídeo completo."),
+}
+
+SHORTS_EN_002 = {
+    "rana": dict(gancho=["A magnet made", "a frog float"],
+                 entrada="This frog is really floating, inside a magnet.",
+                 salida="Why water runs away from magnets, in the full video."),
+    "gadolinio": dict(gancho=["A metal that's a magnet", "only in winter"],
+                      entrada="There's a metal that stops being magnetic on a mild day.",
+                      salida="What really finishes off a magnet, in the full video."),
+    "nevera": dict(gancho=["Your fridge magnet", "hides a trick"],
+                   entrada="Flip a fridge magnet over and it won't hold.",
+                   salida="Where a magnet gets its strength, in the full video."),
+    "tierra": dict(gancho=["The Earth's center", "can't be a magnet"],
+                   entrada="The Earth is a magnet. But not like the one on your fridge.",
+                   salida="How the Earth's dynamo works, in the full video."),
+}
+
+SHORTS = {"001": SHORTS_001, "002": SHORTS_002}
+SHORTS_EN = {"001": SHORTS_EN_001, "002": SHORTS_EN_002}
 
 
 def fondo_vertical() -> Image.Image:
@@ -124,16 +163,16 @@ def subtitulos_verticales(d, grupos, t, claves):
         return
 
 
-def preparar(nombre: str, simulado: bool, idioma: str = "es"):
-    cfg = dict(SHORTS[nombre])
-    archivo, modulo = BLOQUES[cfg["bloque"]]
+def preparar(nombre: str, simulado: bool, idioma: str = "es", video: str = "001"):
+    cfg = dict(SHORTS[video][nombre])
+    archivo, modulo = VIDEOS[video]["bloques"][cfg["bloque"]]
     E = importlib.import_module(modulo)
-    guiones = RAIZ / "guiones/001-tierra-gira"
+    guiones = RAIZ / "guiones" / VIDEOS[video]["carpeta"]
     claves, mostrar = E.CLAVES, getattr(E, "MOSTRAR", {})
     if idioma != "es":
-        cfg.update(SHORTS_EN[nombre] if idioma == "en" else {})
+        cfg.update(SHORTS_EN[video][nombre] if idioma == "en" else {})
         guiones = guiones / idioma
-        T = importlib.import_module(f"pqo.video.textos_{idioma}")
+        T = importlib.import_module(VIDEOS[video]["textos"][idioma])
         LZ.TRADUCCION.update(T.TEXTOS)
         claves, mostrar = T.CLAVES[cfg["bloque"]], T.MOSTRAR
     todas = [l.strip() for l in (guiones / archivo).read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -224,7 +263,8 @@ def fotograma(T, P):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--short", required=True, choices=sorted(SHORTS))
+    ap.add_argument("--video", default="001", choices=sorted(SHORTS))
+    ap.add_argument("--short", required=True)
     ap.add_argument("--simulado", action="store_true")
     ap.add_argument("--salida", default="out")
     ap.add_argument("--solo-fotogramas", default=None)
@@ -232,12 +272,12 @@ def main():
     a = ap.parse_args()
     out = RAIZ / a.salida
     out.mkdir(parents=True, exist_ok=True)
-    P = preparar(a.short, a.simulado, a.idioma)
+    P = preparar(a.short, a.simulado, a.idioma, a.video)
     suf = "" if a.idioma == "es" else f"-{a.idioma}"
 
     if a.solo_fotogramas:
         for s in a.solo_fotogramas.split(","):
-            fotograma(float(s), P).save(out / f"short{suf}-{a.short}-{float(s):06.2f}.png")
+            fotograma(float(s), P).save(out / f"short-{a.video}{suf}-{a.short}-{float(s):06.2f}.png")
         print(json.dumps({"duracion_s": round(P.dur, 1), "escenas": [e["f"].__name__ for e in P.escenas],
                           "salida_en": round(P.inicio_salida, 1)}))
         return 0
@@ -246,7 +286,7 @@ def main():
     mezcla_final = mezclar(P.voz, P.dur, eventos, [], con_musica=True)
     wav = out / f"short-{a.short}.wav"
     wavfile.write(wav, FS, (mezcla_final * 32767).astype(np.int16))
-    video = out / f"short-001{suf}-{a.short}.mp4"
+    video = out / f"short-{a.video}{suf}-{a.short}.mp4"
     ff = subprocess.Popen(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
          "-r", str(FPS), "-i", "-", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-2:LRA=11",
@@ -261,7 +301,7 @@ def main():
     wav.unlink()
     qc = {"short": a.short, "duracion_s": round(float(P.dur), 2), "menos_de_60_s": bool(P.dur <= 60), "alineacion_de_palabras": P.metodo,
           "escenas": [e["f"].__name__ for e in P.escenas], "texto": P.frases}
-    (out / f"control-short{suf}-{a.short}.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / f"control-short-{a.video}{suf}-{a.short}.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(qc, ensure_ascii=False))
     if P.dur > 60:
         print(f"AVISO: el Short dura {P.dur:.1f} s; para que YouTube lo trate como Short corto conviene bajar de 60 s")
