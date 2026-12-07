@@ -1,19 +1,19 @@
-Volvamos con Gilbert y su pequeña Tierra de piedra imán.
-Gilbert dijo que la Tierra es un imán, y es verdad: tiene un polo norte y un polo sur magnéticos, y por eso funcionan las brújulas.
+Volvamos con Guílbert y su pequeña Tierra de piedra imán.
+Guílbert dijo que la Tierra es un imán, y es verdad: tiene un polo norte y un polo sur magnéticos, y por eso funcionan las brújulas.
 En la superficie, su campo es débil, de unas pocas decenas de microteslas.
 Un imán de nevera, pegado a la puerta, es bastante más fuerte que eso.
-Pero Gilbert imaginaba un imán como el suyo: una enorme piedra imantada, un imán permanente.
+Pero Guílbert imaginaba un imán como el suyo: una enorme piedra imantada, un imán permanente.
 Y eso es imposible.
 El centro de la Tierra está formado sobre todo por hierro, sí.
 Pero su núcleo externo es hierro líquido a entre cuatro mil quinientos y cinco mil quinientos grados.
-Muy por encima de los 770 grados de la temperatura de Curie.
+Muy por encima de los 770 grados de la temperatura de Kurí.
 A esa temperatura, ningún trozo de hierro puede conservar sus dominios alineados.
 Un imán permanente, en el centro de la Tierra, se desimantaría al instante.
 Entonces, ¿de dónde sale el campo magnético de la Tierra?
 Del movimiento.
 Ese hierro líquido conduce la electricidad, y se mueve sin parar, empujado por el calor que sube desde el centro y retorcido por el giro del planeta.
 Un metal conductor moviéndose dentro de un campo magnético genera corrientes eléctricas.
-Y esas corrientes, como en la clase de Ørsted, generan un campo magnético.
+Y esas corrientes, como en la clase de Érsted, generan un campo magnético.
 Que a su vez mantiene las corrientes.
 Es una dinamo del tamaño de un planeta.
 O sea, que la Tierra no es un imán como el de tu nevera.
@@ -26,7 +26,7 @@ El polo norte magnético se mueve: en los últimos años ha avanzado unas decena
 Por eso los mapas magnéticos que usan los aviones y tu propio móvil se actualizan cada pocos años.
 Y de vez en cuando, el campo hace algo todavía más radical: se da la vuelta.
 El norte magnético pasa a estar en el sur y el sur en el norte.
-Ha ocurrido cientos de veces en la historia del planeta, y sabemos cuándo gracias a las rocas volcánicas, que al enfriarse por debajo de su temperatura de Curie congelan la dirección del campo que había en ese momento, como una fotografía.
+Ha ocurrido cientos de veces en la historia del planeta, y sabemos cuándo gracias a las rocas volcánicas, que al enfriarse por debajo de su temperatura de Kurí congelan la dirección del campo que había en ese momento, como una fotografía.
 La última inversión fue hace unos 780.000 años.
 Así que volvamos a la nevera.
 El imán que sujeta tu lista de la compra no gasta energía porque no trabaja: está quieto, en el fondo de su cuenco.

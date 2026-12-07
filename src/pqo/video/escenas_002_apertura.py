@@ -329,7 +329,7 @@ def gadolinio(L, t, dur, ctx):
     calor = suave(prog(t, dur * 0.45, dur * 0.3))
     color = mezcla(CIAN, NARANJA, calor)
     termometro(L, 300, 560, 0.25 + 0.5 * calor, color)
-    L.texto(300, 900, f"{int(round(10 + 15 * calor))} °C", 56, color, "black")
+    L.texto(380, 640, f"{int(round(10 + 15 * calor))} °C", 56, color, "black", "lm")
     caida = suave(prog(t, dur * 0.62, 0.5)) if calor > 0.6 else 0.0
     by = 420 + 380 * caida * caida
     L.caja(960, by, 260, 90, relleno=(170, 170, 160), borde=BLANCO, grosor=3, radio=8)
@@ -350,8 +350,8 @@ def tierra_caliente(L, t, dur, ctx):
         L.circulo(cx, cy, R * 0.62 * corte, relleno=(150, 50, 30))
         L.circulo(cx, cy, R * 0.55 * corte, relleno=NARANJA)
         L.circulo(cx, cy, R * 0.25 * corte, relleno=AMARILLO)
-    p = sale(prog(t, 1.0, 1.2))
-    L.texto(1420, 330, f"{int(round(5000 * p / 100) * 100):,}".replace(",", ".") + " °C", 120, NARANJA, "black")
+    p = rebote(prog(t, 0.9, 0.4))
+    L.texto(1420, 330, "5.000 °C", 120 * p, NARANJA, "black")
     L.texto(1420, 430, "el centro de la Tierra", 44, GRIS, "extrabold")
     q = sale(prog(t, dur * 0.55, 0.4))
     if q > 0:
@@ -365,6 +365,7 @@ def pregunta(L, t, dur, ctx):
     r19, r20 = ctx.rel(19), ctx.rel(20)
     lineas_campo(L, 960, 560, 360, ctx.T, a=0.8)
     iman_barra(L, 960, 560, 360, 110)
+    L.texto(960, 170, "La pregunta", 70, mezcla(FONDO, GRIS, sale(prog(t, 0.1, 0.3)) * (1 - prog(t, r19, 0.2))), "black")
     a = rebote(prog(t, r19, 0.35))
     L.texto(960, 170, "¿De dónde saca su fuerza?", 92 * a, BLANCO, "black")
     b = rebote(prog(t, r20, 0.35))

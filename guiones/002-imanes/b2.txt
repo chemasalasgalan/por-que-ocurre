@@ -1,4 +1,4 @@
-En 1925, dos jóvenes físicos holandeses, Samuel Goudsmit y George Uhlenbeck, propusieron algo que hoy está en todos los libros de física: el electrón, la partícula que rodea los átomos, es en sí mismo un imán.
+En 1925, dos jóvenes físicos holandeses, Samuel Jáudsmit y George Úlenbek, propusieron algo que hoy está en todos los libros de física: el electrón, la partícula que rodea los átomos, es en sí mismo un imán.
 No porque gire de verdad sobre sí mismo como una peonza, aunque a esa propiedad la llamaron espín, que en inglés significa precisamente giro.
 Es algo más extraño.
 Es una propiedad tan básica del electrón como su carga eléctrica.
@@ -25,7 +25,7 @@ Por un efecto cuántico entre átomos vecinos, a cada átomo le sale más a cuen
 El vecino se alinea con el siguiente, y el siguiente con el siguiente.
 Miles de millones de átomos acaban apuntando en la misma dirección, como un estadio entero que se pone de pie a la vez.
 Esas zonas donde todos los átomos están de acuerdo se llaman dominios magnéticos.
-Los propuso el físico francés Pierre Weiss en 1906, y hoy se pueden ver al microscopio.
+Los propuso el físico francés Pierre Vais en 1906, y hoy se pueden ver al microscopio.
 Pero entonces surge otra pregunta.
 Si el hierro está lleno de dominios alineados, ¿por qué un clavo cualquiera no es un imán?
 Porque un trozo de hierro normal está dividido en muchísimos dominios, y cada uno apunta en una dirección distinta.

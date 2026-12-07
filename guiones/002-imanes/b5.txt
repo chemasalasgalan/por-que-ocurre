@@ -15,25 +15,25 @@ En Europa aparece descrita a finales del siglo doce.
 Pero que funcionara no significaba que nadie supiera por qué.
 ¿Qué atraía a la aguja hacia el norte?
 Se propusieron de todo: la estrella polar, unas montañas magnéticas en el fin del mundo...
-La respuesta llegó en 1600, de la mano de un médico inglés, William Gilbert.
-Gilbert talló una bola de piedra imán, una Tierra en miniatura a la que llamó terrella, y fue paseando una brújula diminuta por su superficie.
+La respuesta llegó en 1600, de la mano de un médico inglés, William Guílbert.
+Guílbert talló una bola de piedra imán, una Tierra en miniatura a la que llamó terrela, y fue paseando una brújula diminuta por su superficie.
 La aguja se comportaba exactamente igual que las brújulas de los marineros: apuntaba de un polo a otro de la bola y, cerca de los polos, se inclinaba hacia el suelo.
 Su conclusión fue tan audaz que la puso en el título del libro: la Tierra entera es un gran imán.
-Gilbert tenía razón en lo que veía y, como vas a ver enseguida, se equivocaba en el porqué.
+Guílbert tenía razón en lo que veía y, como vas a ver enseguida, se equivocaba en el porqué.
 Durante más de dos siglos, el magnetismo y la electricidad se estudiaron como dos cosas distintas.
 Una hacía saltar chispas.
 La otra movía agujas.
 No parecían tener nada que ver.
 Eso cambió en la primavera de 1820, en una clase de la Universidad de Copenhague.
-El profesor Hans Christian Ørsted hizo pasar una corriente eléctrica por un alambre fino colocado justo encima de una brújula.
+El profesor Hans Christian Érsted hizo pasar una corriente eléctrica por un alambre fino colocado justo encima de una brújula.
 Y la aguja se movió.
 Se movió muy poco, tan poco que el público ni se enteró.
-A menudo se cuenta como un descubrimiento por casualidad, pero no lo fue del todo: Ørsted llevaba un par de años buscando precisamente esa conexión.
+A menudo se cuenta como un descubrimiento por casualidad, pero no lo fue del todo: Érsted llevaba un par de años buscando precisamente esa conexión.
 Lo que sí fue es pequeño.
 Unos meses después repitió el experimento con una batería mucho más potente y publicó el resultado.
 Ya no había duda: una corriente eléctrica crea a su alrededor lo mismo que una piedra imán.
 Un campo magnético.
-En Francia, un físico llamado André-Marie Ampère dio el siguiente paso casi de inmediato, y fue un paso de gigante.
+En Francia, un físico llamado André-Marie Ampér dio el siguiente paso casi de inmediato, y fue un paso de gigante.
 Si una corriente crea magnetismo, pensó, quizá todo el magnetismo venga de corrientes.
 Quizá dentro de la piedra imán haya diminutas corrientes eléctricas circulando, en círculos minúsculos, todas en el mismo sentido.
 Era una idea preciosa con un problema enorme.
@@ -41,6 +41,6 @@ Las corrientes que conocemos se gastan.
 Un cable por el que pasa corriente se calienta, y ese calor es energía que se pierde.
 Si dentro del imán hubiera corrientes normales, el imán estaría caliente y se agotaría en poco tiempo.
 Y un imán está frío y dura décadas.
-Ampère tenía la intuición correcta, pero le faltaba una pieza que no llegaría hasta un siglo después: la que ya conoces.
+Ampér tenía la intuición correcta, pero le faltaba una pieza que no llegaría hasta un siglo después: la que ya conoces.
 Esas corrientes diminutas son los electrones, imanes que no se calientan ni se agotan.
-Y la idea de Ørsted, que una corriente crea un campo magnético, es justo la que explica el último misterio: el de la Tierra.
+Y la idea de Érsted, que una corriente crea un campo magnético, es justo la que explica el último misterio: el de la Tierra.
