@@ -1,0 +1,33 @@
+Piensa en una mesa con un libro encima.
+La mesa empuja el libro hacia arriba con exactamente la misma fuerza con la que la gravedad tira de él hacia abajo.
+Lo hace día y noche, durante años.
+Y nadie le pregunta a la mesa de dónde saca la energía.
+No se lo preguntamos porque intuimos la respuesta: la mesa no gasta nada.
+Hace fuerza, sí, pero no mueve nada.
+Y en física la energía solo se gasta cuando una fuerza mueve algo.
+Ese gasto tiene un nombre, trabajo, y su receta es corta: fuerza multiplicada por la distancia que recorre aquello que empujas.
+Si la distancia es cero, el trabajo es cero, por grande que sea la fuerza.
+Entonces, ¿por qué se cansa tu brazo?
+Porque un músculo no es una mesa.
+Un músculo sostiene una postura a base de miles de fibras que se contraen, se sueltan y se vuelven a contraer sin parar, muchas veces por segundo.
+Cada una de esas contracciones consume energía química y la convierte en calor.
+Tu brazo está trabajando muchísimo por dentro para conseguir, por fuera, lo mismo que una mesa consigue sin hacer nada.
+El imán se parece a la mesa, no al brazo.
+Pegado a la nevera, no se mueve, así que no trabaja.
+Ejerce una fuerza constante, pero una fuerza constante y quieta no cuesta energía.
+¿Y cuándo hay energía de por medio?
+Cuando el imán se mueve.
+Si lo acercas a la puerta, en los últimos centímetros notas cómo tira de tu mano y lo oyes chocar: clac.
+Ese golpe es energía que se libera, y acaba como un poco de sonido y un poco de calor.
+Si luego quieres despegarlo, eres tú quien tiene que tirar y poner esa energía de vuelta.
+Hay una imagen que lo resume bien.
+Un imán pegado a la nevera es como una canica en el fondo de un cuenco.
+Caer hasta el fondo libera energía.
+Quedarse en el fondo no cuesta nada.
+Sacarla de ahí, sí.
+El imán no está empujando sin descanso: simplemente está en el sitio más cómodo posible, y se queda.
+Con esto hemos resuelto la mitad del misterio.
+Sujetar no gasta.
+Pero queda la otra mitad, la de verdad: ¿qué es lo que crea esa atracción?
+¿Por qué un imán tira de un clavo y no de un trozo de madera?
+Para contestar eso hay que bajar al tamaño de un átomo.
