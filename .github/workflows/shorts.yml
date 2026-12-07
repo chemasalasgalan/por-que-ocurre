@@ -1,10 +1,13 @@
 name: Shorts
 
-# Produce los Shorts verticales del vídeo 001 en paralelo y los deja en la rama
+# Produce los Shorts verticales de un vídeo en paralelo y los deja en la rama
 # `entregas`. No usa claves ni servicios de pago.
 on:
   workflow_dispatch:
     inputs:
+      video:
+        description: "Vídeo (001, 002...)"
+        default: "001"
       idioma:
         description: "es o en"
         default: "es"
@@ -13,13 +16,25 @@ permissions:
   contents: write
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shorts: ${{ steps.s.outputs.shorts }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: |
+          pip install numpy scipy pillow PyYAML >/dev/null
+          echo "shorts=$(cd herramientas && python3 -c 'import json,sys; sys.argv=[sys.argv[0]]; import shorts; print(json.dumps(sorted(shorts.SHORTS["${{ inputs.video }}"])))')" >> "$GITHUB_OUTPUT"
+
   short:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        short: [cafe, reloj, everest, lavabo]
+        short: ${{ fromJson(needs.plan.outputs.shorts) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,14 +46,16 @@ jobs:
           sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install "kokoro>=0.9.4" soundfile numpy scipy pillow PyYAML pytest faster-whisper
+      - name: Planos reales
+        run: python herramientas/planos.py
       - name: Producir
         run: |
           I="${{ inputs.idioma || 'es' }}"; SUF=""; [ "$I" != "es" ] && SUF="-$I"
-          python herramientas/shorts.py --short "${{ matrix.short }}" --idioma "$I" --salida out
-          ffmpeg -loglevel error -y -i "out/short-001${SUF}-${{ matrix.short }}.mp4" -vf "fps=1/3,scale=216:-1,tile=8x3" -frames:v 1 -q:v 4 "out/hoja-short${SUF}-${{ matrix.short }}.jpg"
+          python herramientas/shorts.py --video "${{ inputs.video }}" --short "${{ matrix.short }}" --idioma "$I" --salida out
+          ffmpeg -loglevel error -y -i "out/short-${{ inputs.video }}${SUF}-${{ matrix.short }}.mp4" -vf "fps=1/3,scale=216:-1,tile=8x3" -frames:v 1 -q:v 4 "out/hoja-short-${{ inputs.video }}${SUF}-${{ matrix.short }}.jpg"
       - uses: actions/upload-artifact@v4
         with:
-          name: short-${{ inputs.idioma || 'es' }}-${{ matrix.short }}
+          name: short-${{ inputs.video }}-${{ inputs.idioma || 'es' }}-${{ matrix.short }}
           path: out/
           retention-days: 3
 
@@ -62,5 +79,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Shorts del vídeo 001 (${{ inputs.idioma || 'es' }}), ejecución ${{ github.run_id }}"
+          git commit -q -m "Shorts del vídeo ${{ inputs.video }} (${{ inputs.idioma || 'es' }}), ejecución ${{ github.run_id }}"
           git push -q "$URL" entregas
