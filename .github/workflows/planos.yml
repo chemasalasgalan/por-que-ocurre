@@ -1,0 +1,35 @@
+name: Planos reales
+
+# Descarga los planos de bancos libres y deja una hoja de contactos de cada uno en `entregas`,
+# para elegir qué segundos se usan. No usa claves ni servicios de pago.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hojas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y hacer hojas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python herramientas/planos.py --hojas out
+          ls -la out recursos/planos
+      - name: Publicar en la rama entregas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch entregas "$URL" entregas
+          cp out/* entregas/
+          cd entregas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Hojas de los planos reales, ejecución ${{ github.run_id }}"
+          git push -q "$URL" entregas

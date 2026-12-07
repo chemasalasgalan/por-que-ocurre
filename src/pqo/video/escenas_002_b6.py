@@ -250,3 +250,11 @@ MOSTRAR = {"guilbert": "Gilbert", "ersted": "Ørsted", "kuri": "Curie"}
 CLAVES = {"tierra": "cian", "planeta": "cian", "iman": "amarillo", "electroiman": "amarillo", "movimiento": "amarillo",
           "dinamo": "amarillo", "nucleo": "naranja", "grados": "naranja", "liquido": "naranja", "polo": "cian",
           "vuelta": "amarillo", "nevera": "naranja", "energia": "amarillo", "quieto": "cian"}
+
+# planos reales de bancos libres (ver recursos/planos/fuentes.json)
+PLANOS_REALES = [
+    {"linea": 8, "dura": 4.0, "archivo": "Thermite.webm", "desde": 12.0,
+     "credito": "Vídeo: Bilovitskiy, Wikimedia Commons (CC BY 4.0)"},
+    {"linea": 24, "dura": 4.0, "archivo": "Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv", "desde": 12.0,
+     "credito": "Imagen: NASA / ISS, Expedición 29 (dominio público)"},
+]

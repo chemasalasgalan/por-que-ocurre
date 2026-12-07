@@ -191,8 +191,9 @@ class Lienzo:
         return fuente(peso, int(tam)).getlength(s if literal else traducir(s))
 
     # --- salida ---------------------------------------------------------
-    def imagen(self) -> Image.Image:
-        base = _degradado().copy()
+    def imagen(self, fondo: Image.Image | None = None) -> Image.Image:
+        """Compone formas y textos sobre el degradado del canal o sobre `fondo` (un plano real)."""
+        base = fondo.copy() if fondo is not None else _degradado().copy()
         capa = self.capa.reduce(S)
         base.paste(capa, (0, 0), capa)
         d = ImageDraw.Draw(base)

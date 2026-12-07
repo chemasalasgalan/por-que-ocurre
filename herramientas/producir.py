@@ -45,9 +45,45 @@ def estrellas(L, T):
 
 
 PLANOS = {}  # línea -> (zoom, cx, cy): cambio de plano dentro de una escena
+REALES = []  # planos reales de bancos libres: {"ini", "fin", "carpeta", "credito"}
+
+
+def preparar_reales(E, lineas_ini, tmp: Path):
+    """Extrae a JPEG los fotogramas de cada plano real declarado por el bloque (PLANOS_REALES)."""
+    REALES.clear()
+    for k, p in enumerate(getattr(E, "PLANOS_REALES", [])):
+        fuente = RAIZ / "recursos" / "planos" / p["archivo"]
+        if not fuente.exists():
+            print(f"aviso: falta {fuente}; el plano real se omite", file=sys.stderr)
+            continue
+        carpeta = tmp / f"plano{k}"
+        carpeta.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(p.get("desde", 0)), "-t", str(p["dura"] + 0.5),
+                        "-i", str(fuente), "-an", "-vf",
+                        "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,"
+                        "eq=brightness=-0.05:saturation=1.08", "-q:v", "3", str(carpeta / "%05d.jpg")], check=True)
+        ini = lineas_ini[p["linea"]] + p.get("retraso", 0.0)
+        REALES.append({"ini": ini, "fin": ini + p["dura"], "carpeta": carpeta, "credito": p["credito"],
+                       "n": len(list(carpeta.glob("*.jpg")))})
+
+
+def fotograma_real(T, grupos, claves):
+    from PIL import Image
+    for r in REALES:
+        if r["ini"] <= T < r["fin"] and r["n"]:
+            i = min(r["n"], 1 + int((T - r["ini"]) * FPS))
+            fondo = Image.open(r["carpeta"] / f"{i:05d}.jpg").convert("RGB")
+            L = Lienzo()
+            L.texto(40, 1050, r["credito"], 22, mezcla(FONDO, BLANCO, 0.75), "semibold", "lm", literal=True)
+            dibujar(L, grupos, T, claves)
+            return L.imagen(fondo)
+    return None
 
 
 def fotograma(T, escenas, lineas_ini, grupos, claves):
+    real = fotograma_real(T, grupos, claves)
+    if real is not None:
+        return real
     k = max(i for i, e in enumerate(escenas) if e["ini"] <= T + 1e-9)
     e = escenas[k]
     t, dur = T - e["ini"], e["fin"] - e["ini"]
@@ -125,6 +161,9 @@ def main():
     golpe_inicial = getattr(E, "GOLPE_INICIAL", 1.3)
     for j, e in enumerate(escenas):
         e["fin"] = escenas[j + 1]["ini"] if j + 1 < len(escenas) else dur_total
+
+    import tempfile
+    preparar_reales(E, lineas_ini, Path(tempfile.mkdtemp(prefix="planos-")))
 
     if a.recoger_textos:
         LZ.REGISTRO = set()
