@@ -98,6 +98,7 @@ jobs:
           pip install pillow PyYAML numpy scipy
           python herramientas/unir.py partes out "$IDIOMA" "$VID"
           if [ "$VID" = 001 ]; then python herramientas/miniaturas.py out "$IDIOMA"; fi
+          if [ -f "herramientas/miniaturas_$VID.py" ]; then python "herramientas/miniaturas_$VID.py" out "$IDIOMA"; fi
           if [ "$IDIOMA" = es ] && [ -f "recursos/miniaturas/$VID-principal.jpg" ]; then cp "recursos/miniaturas/$VID-principal.jpg" "out/miniatura-principal-$VID.jpg"; fi
       - name: Control técnico
         run: |
