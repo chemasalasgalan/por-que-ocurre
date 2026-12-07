@@ -1,0 +1,34 @@
+codec_name=h264
+width=1920
+height=1080
+r_frame_rate=30/1
+codec_name=aac
+sample_rate=48000
+channels=2
+r_frame_rate=0/0
+duration=1247.933008
+size=161938771
+bit_rate=1038124
+codec_name=h264
+width=1920
+height=1080
+r_frame_rate=30/1
+codec_name=aac
+sample_rate=48000
+channels=2
+r_frame_rate=0/0
+duration=1247.933008
+size=95995034
+bit_rate=615385
+    Threshold: -25.3 LUFS
+
+  Loudness range:
+    LRA:         1.5 LU
+    Threshold: -35.3 LUFS
+    LRA low:   -16.0 LUFS
+    LRA high:  -14.5 LUFS
+
+  True peak:
+    Peak:       -0.4 dBFS
+[out#0/null @ 0x64db6c134c00] video:15209KiB audio:233952KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=37437 fps=372 q=-0.0 Lsize=N/A time=00:20:47.81 bitrate=N/A speed=12.4x elapsed=0:01:40.57    
