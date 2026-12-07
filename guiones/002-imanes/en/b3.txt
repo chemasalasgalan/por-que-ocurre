@@ -1,0 +1,24 @@
+And now, the frog.
+We said wood, water and your body aren't magnetic.
+That's not entirely true.
+Everything responds a little to a magnetic field.
+It's just that, for most things, the response is so weak and so counterintuitive that we never notice it.
+Water, for example, isn't attracted to a magnet: it's pushed away.
+Very, very weakly.
+That push is called diamagnetism.
+With a fridge magnet, the effect is invisible.
+But with a magnet that's strong enough, everything changes.
+In 1997, in a lab in the Netherlands, the physicist Andre Gaim put a live frog inside a giant electromagnet, with a field of about 16 teslas.
+To give you an idea, that's around three hundred thousand times stronger than the Earth's magnetic field at the surface.
+And the frog, which is mostly water, floated in midair.
+The field pushed it up with exactly the same force that gravity pulled it down.
+In 2000, Gaim won the Ig Nobel, a humorous prize for research that first makes you laugh and then makes you think.
+Ten years later he won the real Nobel, for different work, on graphene.
+He's the only person to hold both.
+The most powerful continuous magnets, at the National High Magnetic Field Laboratory in Florida, go beyond 45 teslas.
+A hospital MRI scanner works with just a few, usually up to 3.
+And all of them are electromagnets, not permanent magnets.
+Their field doesn't come from lined-up electrons, but from a current that has to be kept running.
+The big 45-tesla magnet in Florida needs about 31 megawatts for its copper part, the output of a small power station.
+But let's get back to ordinary magnets, the ones that need no current.
+If they don't run out, can anything finish them off?

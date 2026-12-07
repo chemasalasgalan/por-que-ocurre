@@ -1,0 +1,48 @@
+In 1925, two young Dutch physicists, Samuel Goudsmit and George Oolenbeck, proposed something that's now in every physics textbook: the electron, the particle that surrounds atoms, is itself a magnet.
+Not because it really spins on itself like a top, even though they named that property spin.
+It's something stranger.
+It's as basic a property of the electron as its electric charge.
+Every electron in the universe comes with a tiny built-in magnet, with its own north pole and south pole, and there's no way to take it away.
+And this is the key to the whole video.
+That magnet doesn't run on a current that has to be fed.
+Nothing rubs, nothing slows down, nothing heats up.
+It's not an engine that's switched on: it's a fixed feature of the particle, like its mass.
+That's why it doesn't run out.
+An electron doesn't get tired of being a magnet any more than a rock gets tired of being heavy.
+But hold on: if every electron is a magnet, and everything is made of atoms full of electrons, why isn't everything magnetic?
+Why doesn't your magnet stick to a wooden spoon, or an aluminum can, or you?
+Because electrons almost always come in pairs, and in each pair the two magnets point in opposite directions.
+One up, one down.
+Their fields cancel out.
+So even though your body contains trillions of trillions of tiny magnets, almost all of them are paired up and cancelled.
+From the outside, nothing.
+For a material to be magnetic, it needs unpaired electrons, loose electrons whose magnet isn't balanced out.
+But even that isn't enough.
+Plenty of atoms have a loose electron or two and the material still doesn't stick to anything, because each atom points wherever it likes.
+A pile of tiny compasses pointing in random directions adds up to zero.
+What makes iron, cobalt and nickel special is that their loose electrons agree with each other.
+Because of a quantum effect between neighboring atoms, each atom is better off lining its magnet up with its neighbor's than pointing the other way.
+That neighbor lines up with the next, and the next with the next.
+Billions of atoms end up pointing the same way, like a whole stadium rising to its feet at once.
+These regions where all the atoms agree are called magnetic domains.
+They were proposed by the French physicist Pierre Vice in 1906, and today you can see them under a microscope.
+But that raises another question.
+If iron is full of aligned domains, why isn't any old nail a magnet?
+Because an ordinary piece of iron is split into a huge number of domains, and each one points in a different direction.
+Inside each domain, perfect order.
+Between domains, chaos.
+And overall, they cancel out.
+When you bring a magnet close to that nail, its field persuades the domains to line up with it.
+The ones already pointing the right way grow and swallow their neighbors.
+Suddenly the nail has become a temporary magnet, with the opposite pole facing your magnet.
+And opposite poles attract.
+That's why the nail jumps.
+Take the magnet away, and in a soft iron nail most of the domains go back to chaos.
+The effect is gone.
+A permanent magnet is simply a material where the domains stay lined up and don't want to go back to chaos.
+Its internal structure keeps them locked in place.
+They're at the bottom of the bowl we talked about, and getting them out takes effort.
+So now we have the full answer.
+A magnet doesn't use up energy because its strength comes from quadrillions of electrons that are magnets by nature, consuming nothing, and that are also ordered and locked into formation.
+As long as they don't get scrambled, the magnet keeps working.
+And scrambling them isn't easy.
