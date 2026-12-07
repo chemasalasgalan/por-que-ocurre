@@ -258,3 +258,6 @@ PLANOS_REALES = [
     {"linea": 24, "dura": 4.0, "archivo": "Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv", "desde": 12.0,
      "credito": "Imagen: NASA / ISS, Expedición 29 (dominio público)"},
 ]
+
+# cambios de plano dentro de las escenas largas (línea: zoom, centro x, centro y)
+PLANOS = {9: (1.1, 960, 540), 16: (1.12, 900, 540)}

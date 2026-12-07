@@ -193,3 +193,6 @@ MOSTRAR = {"gueim": "Geim"}
 CLAVES = {"rana": "naranja", "agua": "cian", "diamagnetismo": "cian", "repelida": "cian", "teslas": "amarillo",
           "flota": "naranja", "floto": "naranja", "nobel": "amarillo", "electroimanes": "amarillo",
           "megavatios": "naranja", "corriente": "amarillo", "tierra": "cian"}
+
+# cambios de plano dentro de las escenas largas (línea: zoom, centro x, centro y)
+PLANOS = {13: (1.18, 960, 560)}
