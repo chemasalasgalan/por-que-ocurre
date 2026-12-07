@@ -1,0 +1,53 @@
+FICHA DE PUBLICACIÓN — VÍDEO 002
+
+TÍTULO (54 caracteres)
+¿De dónde saca un imán su fuerza si no se gasta nunca?
+
+Títulos alternativos para la prueba de títulos más adelante
+- Un imán de nevera dura décadas sin pilas. ¿Cómo?
+- Por qué un imán no se gasta nunca (y la Tierra sí)
+
+MINIATURAS (prueba A/B con las tres)
+miniatura-002-b.jpg (la rana que flota) como principal; miniatura-002-a.jpg y miniatura-002-c.jpg en «Probar y comparar».
+
+ETIQUETAS
+de dónde saca un imán su fuerza, por qué un imán no se gasta, cómo funcionan los imanes, magnetismo, espín del electrón, dominios magnéticos, temperatura de curie, gadolinio, rana levitando, diamagnetismo, imán de neodimio, imán de nevera, campo magnético de la tierra, geodinamo, ørsted, ciencia explicada, física para todos, divulgación científica, por qué ocurre
+
+AJUSTES
+- Público: «No, no es contenido creado para niños».
+- Contenido alterado: «No» (animación claramente no realista; los planos reales son grabaciones auténticas).
+- Idioma: español. Subtítulos: video-002-completo.srt.
+- Categoría: Ciencia y tecnología.
+- Lista: «Física que no notas».
+- Pantalla final: suscripción + vídeo 001 (¿Por qué no notamos que la Tierra gira a 1.600 km/h?).
+- Visibilidad: privado hasta la aprobación de Chema; después, programar.
+
+COMENTARIO FIJADO
+¿Qué imán de tu casa crees que lleva más años sin perder fuerza? Y si tienes una pregunta de ciencia, déjala aquí: la más votada tiene vídeo. 👇
+
+DESCRIPCIÓN
+----------------------------------------
+Un imán de nevera puede sujetar una foto durante diez años sin pilas, sin enchufe y sin descansar. Tu brazo no aguantaría ni una hora. ¿De dónde saca el imán su fuerza? ¿Por qué no se gasta?
+
+En este vídeo:
+- Por qué sujetar algo no gasta energía (aunque a tu brazo le cueste).
+- El electrón: el imán más pequeño del universo, que no se puede gastar.
+- Por qué casi nada es magnético y qué tiene de especial el hierro.
+- La rana que flotó dentro de un imán gigante (y el único científico con Nobel e Ig Nobel).
+- El metal que es imán en invierno y deja de serlo en un día templado.
+- Por qué la Tierra no puede ser un imán como el de tu nevera.
+
+CAPÍTULOS
+(se pegan aquí los de capitulos-002.txt tras el montaje final)
+
+Vídeo relacionado: ¿Por qué no notamos que la Tierra gira a 1.600 km/h? → https://youtu.be/Z4g4dbTttw0
+
+Fuentes principales: NOAA (campo geomagnético), National MagLab, Britannica, APS, IEEE Spectrum. Lista completa en el libro de afirmaciones del canal.
+
+Imágenes reales:
+- Aurora vista desde la Estación Espacial Internacional: NASA, Expedición 29 (dominio público).
+- Metal fundido: «Thermite», de Bilovitskiy, Wikimedia Commons, licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Animaciones, voz y música: Por Qué Ocurre.
+
+#ciencia #física #imanes
+----------------------------------------
