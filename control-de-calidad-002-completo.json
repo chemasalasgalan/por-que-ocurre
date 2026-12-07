@@ -1,0 +1,48 @@
+{
+  "idioma": "es",
+  "textos_sin_traducir": [],
+  "duracion_s": 1288.2,
+  "duracion_min": 21.47,
+  "bloques": {
+    "apertura": 91.73,
+    "b1": 140.2,
+    "b2": 245.73,
+    "b3": 124.83,
+    "b4": 229.0,
+    "b5": 248.6,
+    "b6": 208.1
+  },
+  "subtitulos": 1053,
+  "alineacion_de_palabras": {
+    "apertura": "reconocedor de voz en 23 de 23 líneas; proporcional en el resto",
+    "b1": "reconocedor de voz en 33 de 33 líneas; proporcional en el resto",
+    "b2": "reconocedor de voz en 48 de 48 líneas; proporcional en el resto",
+    "b3": "reconocedor de voz en 24 de 24 líneas; proporcional en el resto",
+    "b4": "reconocedor de voz en 44 de 44 líneas; proporcional en el resto",
+    "b5": "reconocedor de voz en 46 de 46 líneas; proporcional en el resto",
+    "b6": "reconocedor de voz en 40 de 40 líneas; proporcional en el resto"
+  },
+  "escenas": 74,
+  "escenas_de_mas_de_25_s": {
+    "b1/musculo": 26.86,
+    "b2/estadio": 39.12,
+    "b2/iman_llega": 28.08,
+    "b2/permanente": 38.62,
+    "b3/laboratorio": 30.01,
+    "b4/neodimio": 31.66,
+    "b5/shen_kuo": 29.53,
+    "b5/gilbert": 35.84,
+    "b5/oersted": 30.77,
+    "b5/ampere": 41.62,
+    "b6/imposible": 33.28,
+    "b6/dinamo": 30.4,
+    "b6/inversion": 28.65,
+    "b6/resumen": 28.55
+  },
+  "musica": "una sola pista continua para todo el vídeo",
+  "silencios_marcados": 10,
+  "version_de_revision_kbps": {
+    "video": 473,
+    "audio": 112
+  }
+}
