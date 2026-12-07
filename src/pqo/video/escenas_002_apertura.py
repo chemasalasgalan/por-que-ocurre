@@ -444,4 +444,4 @@ CLAVES = {"iman": "amarillo", "imanes": "amarillo", "fuerza": "amarillo", "gasta
 
 # planos reales de bancos libres (ver recursos/planos/fuentes.json): un plano real en el gancho
 PLANOS_REALES = [{"linea": 17, "dura": 3.4, "archivo": "Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
-                  "desde": 2.0, "credito": "Imagen: NASA / ISS, Expedición 29 (dominio público)"}]
+                  "desde": 4.5, "credito": "Imagen: NASA / ISS, Expedición 29 (dominio público)"}]
