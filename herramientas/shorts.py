@@ -30,6 +30,7 @@ from pqo.config import cargar_perfil  # noqa: E402
 from pqo.video import subtitulos as S  # noqa: E402
 from pqo.video import voz as V  # noqa: E402
 from pqo.video.audio import FS, mezclar  # noqa: E402
+from pqo.video import lienzo as LZ  # noqa: E402
 from pqo.video.lienzo import (AMARILLO, BLANCO, CIAN, FONDO, Lienzo, fuente, mezcla, prog,  # noqa: E402
                               rebote, sale)
 from producir import BLOQUES, FPS, estrellas  # noqa: E402
@@ -37,7 +38,9 @@ from producir import BLOQUES, FPS, estrellas  # noqa: E402
 W, H = 1080, 1920
 ESCENA_Y = 600            # franja de la escena 16:9, 1080 x 608
 SUB_Y = 1330              # subtítulos: por encima de la zona que tapa la interfaz de Shorts
-FIN_CARTEL = "Vídeo completo en el enlace de abajo"
+IDIOMA = "es"
+MARCA = {"es": "POR QUÉ OCURRE", "en": "WHY IT HAPPENS"}
+FIN_CARTEL = {"es": "Vídeo completo en el enlace de abajo", "en": "Full video at the link below"}
 
 # nombre -> bloque, primera y última línea del bloque, gancho en pantalla, frase de entrada, frase de salida
 SHORTS = {
@@ -56,6 +59,23 @@ SHORTS = {
                    gancho=["¿El lavabo gira", "al revés en Australia?"],
                    entrada="¿El agua del lavabo gira al revés en el otro hemisferio?",
                    salida="Dónde sí se nota el giro de la Tierra, en el vídeo completo."),
+}
+
+
+# Textos propios de cada Short en inglés; los tramos de líneas son los mismos que en español
+# porque el guion inglés tiene línea a línea la misma estructura.
+SHORTS_EN = {
+    "cafe": dict(gancho=["You're doing 1,600 km/h", "and you can't feel it"], entrada=None,
+                 salida="Why we can't feel it? I explain it in the full video."),
+    "reloj": dict(gancho=["A wall clock", "beats the Earth"],
+                  entrada="The Earth turns so slowly it loses a race to a clock.",
+                  salida="And that's why you can't feel the spin. Full video at the link."),
+    "everest": dict(gancho=["The farthest peak", "isn't Everest"],
+                    entrada="Everest is not the point on Earth farthest from its center.",
+                    salida="Why the Earth is flattened, in the full video."),
+    "lavabo": dict(gancho=["Does the sink drain", "spin the other way?"],
+                   entrada="Does sink water swirl the other way in the other hemisphere?",
+                   salida="Where you can actually see the Earth's spin, in the full video."),
 }
 
 
@@ -104,12 +124,19 @@ def subtitulos_verticales(d, grupos, t, claves):
         return
 
 
-def preparar(nombre: str, simulado: bool):
-    cfg = SHORTS[nombre]
+def preparar(nombre: str, simulado: bool, idioma: str = "es"):
+    cfg = dict(SHORTS[nombre])
     archivo, modulo = BLOQUES[cfg["bloque"]]
     E = importlib.import_module(modulo)
-    todas = [l.strip() for l in (RAIZ / "guiones/001-tierra-gira" / archivo).read_text(encoding="utf-8").splitlines()
-             if l.strip()]
+    guiones = RAIZ / "guiones/001-tierra-gira"
+    claves, mostrar = E.CLAVES, getattr(E, "MOSTRAR", {})
+    if idioma != "es":
+        cfg.update(SHORTS_EN[nombre] if idioma == "en" else {})
+        guiones = guiones / idioma
+        T = importlib.import_module(f"pqo.video.textos_{idioma}")
+        LZ.TRADUCCION.update(T.TEXTOS)
+        claves, mostrar = T.CLAVES[cfg["bloque"]], T.MOSTRAR
+    todas = [l.strip() for l in (guiones / archivo).read_text(encoding="utf-8").splitlines() if l.strip()]
     tramo = list(range(cfg["desde"], cfg["hasta"] + 1))
     # lo que se dice, en orden; los números de línea del bloque se conservan para que las escenas encajen
     frases = ([cfg["entrada"]] if cfg["entrada"] else []) + [todas[n - 1] for n in tramo] + [cfg["salida"]]
@@ -118,10 +145,11 @@ def preparar(nombre: str, simulado: bool):
         voz, palabras, metodo = V.simular(frases)
     else:
         perfil = cargar_perfil()
-        voz, palabras, metodo = V.sintetizar(frases, perfil["voz"]["es"], perfil["voz"]["velocidad"])
+        velocidad = perfil["voz"].get(f"velocidad_{idioma}", perfil["voz"]["velocidad"])
+        voz, palabras, metodo = V.sintetizar(frases, perfil["voz"][idioma], velocidad, idioma)
     for p in palabras:                       # la línea pasa a ser la del bloque
         p.linea = numeros[p.linea - 1]
-        escrito = getattr(E, "MOSTRAR", {}).get(S.normal(p.texto))
+        escrito = mostrar.get(S.normal(p.texto))
         if escrito:
             p.texto = escrito + "".join(c for c in p.texto[-2:] if c in ".,;:?!")
     ini = {n: min(q.inicio for q in palabras if q.linea == n) for n in set(numeros)}
@@ -143,7 +171,8 @@ def preparar(nombre: str, simulado: bool):
     S.MAX_PALABRAS, S.MAX_LETRAS = 3, 17
     grupos = S.agrupar(palabras)
     return SimpleNamespace(cfg=cfg, E=E, voz=voz, palabras=palabras, metodo=metodo, dur=dur, momento=momento,
-                           escenas=escenas, grupos=grupos, inicio_salida=inicio_salida, frases=frases)
+                           escenas=escenas, grupos=grupos, inicio_salida=inicio_salida, frases=frases,
+                           claves=claves, idioma=idioma)
 
 
 FONDO_V = None
@@ -173,13 +202,13 @@ def fotograma(T, P):
     d.line((0, ESCENA_Y + 610, W, ESCENA_Y + 610), fill=mezcla(FONDO, CIAN, 0.6), width=4)
 
     # gancho fijo arriba
-    texto_centrado(d, 150, "POR QUÉ OCURRE", 40, mezcla(FONDO, CIAN, 0.9), "extrabold", sombra=False)
+    texto_centrado(d, 150, MARCA[P.idioma], 40, mezcla(FONDO, CIAN, 0.9), "extrabold", sombra=False)
     g = rebote(prog(T, 0.0, 0.45))
     l1, l2 = P.cfg["gancho"]
     texto_centrado(d, 300, l1, 96 * max(g, 0.05), BLANCO)
     texto_centrado(d, 420, l2, 96 * max(g, 0.05), AMARILLO)
 
-    subtitulos_verticales(d, P.grupos, T, P.E.CLAVES)
+    subtitulos_verticales(d, P.grupos, T, P.claves)
 
     if salida > 0:                           # cartel final hacia el vídeo largo
         c = rebote(prog(T, P.inicio_salida + 0.1, 0.4))
@@ -187,7 +216,7 @@ def fotograma(T, P):
             bw, bh = 940 * c, 170 * c
             d.rounded_rectangle((W / 2 - bw / 2, ESCENA_Y + 304 - bh / 2, W / 2 + bw / 2, ESCENA_Y + 304 + bh / 2),
                                 radius=40, fill=AMARILLO)
-            texto_centrado(d, ESCENA_Y + 304, FIN_CARTEL, 52 * c, FONDO, sombra=False, ancho_max=bw - 70)
+            texto_centrado(d, ESCENA_Y + 304, FIN_CARTEL[P.idioma], 52 * c, FONDO, sombra=False, ancho_max=bw - 70)
     # barra de progreso fina bajo el gancho
     d.rounded_rectangle((90, 500, 90 + (W - 180) * min(1, T / P.dur), 508), radius=4, fill=mezcla(FONDO, AMARILLO, 0.8))
     return img
@@ -199,14 +228,16 @@ def main():
     ap.add_argument("--simulado", action="store_true")
     ap.add_argument("--salida", default="out")
     ap.add_argument("--solo-fotogramas", default=None)
+    ap.add_argument("--idioma", default="es", choices=["es", "en"])
     a = ap.parse_args()
     out = RAIZ / a.salida
     out.mkdir(parents=True, exist_ok=True)
-    P = preparar(a.short, a.simulado)
+    P = preparar(a.short, a.simulado, a.idioma)
+    suf = "" if a.idioma == "es" else f"-{a.idioma}"
 
     if a.solo_fotogramas:
         for s in a.solo_fotogramas.split(","):
-            fotograma(float(s), P).save(out / f"short-{a.short}-{float(s):06.2f}.png")
+            fotograma(float(s), P).save(out / f"short{suf}-{a.short}-{float(s):06.2f}.png")
         print(json.dumps({"duracion_s": round(P.dur, 1), "escenas": [e["f"].__name__ for e in P.escenas],
                           "salida_en": round(P.inicio_salida, 1)}))
         return 0
@@ -215,7 +246,7 @@ def main():
     mezcla_final = mezclar(P.voz, P.dur, eventos, [], con_musica=True)
     wav = out / f"short-{a.short}.wav"
     wavfile.write(wav, FS, (mezcla_final * 32767).astype(np.int16))
-    video = out / f"short-001-{a.short}.mp4"
+    video = out / f"short-001{suf}-{a.short}.mp4"
     ff = subprocess.Popen(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
          "-r", str(FPS), "-i", "-", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-2:LRA=11",
@@ -230,7 +261,7 @@ def main():
     wav.unlink()
     qc = {"short": a.short, "duracion_s": round(float(P.dur), 2), "menos_de_60_s": bool(P.dur <= 60), "alineacion_de_palabras": P.metodo,
           "escenas": [e["f"].__name__ for e in P.escenas], "texto": P.frases}
-    (out / f"control-short-{a.short}.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / f"control-short{suf}-{a.short}.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(qc, ensure_ascii=False))
     if P.dur > 60:
         print(f"AVISO: el Short dura {P.dur:.1f} s; para que YouTube lo trate como Short corto conviene bajar de 60 s")
