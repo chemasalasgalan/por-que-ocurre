@@ -1,0 +1,21 @@
+{
+  "short": "tierra",
+  "duracion_s": 38.14,
+  "menos_de_60_s": true,
+  "alineacion_de_palabras": "reconocedor de voz en 9 de 9 líneas; proporcional en el resto",
+  "escenas": [
+    "imposible",
+    "dinamo"
+  ],
+  "texto": [
+    "La Tierra es un imán. Pero no como el de tu nevera.",
+    "El centro de la Tierra está formado sobre todo por hierro, sí.",
+    "Pero su núcleo externo es hierro líquido a entre cuatro mil quinientos y cinco mil quinientos grados.",
+    "Muy por encima de los 770 grados de la temperatura de Kurí.",
+    "A esa temperatura, ningún trozo de hierro puede conservar sus dominios alineados.",
+    "Un imán permanente, en el centro de la Tierra, se desimantaría al instante.",
+    "Entonces, ¿de dónde sale el campo magnético de la Tierra?",
+    "Del movimiento.",
+    "Cómo funciona la dinamo de la Tierra, en el vídeo completo."
+  ]
+}
