@@ -38,6 +38,8 @@ jobs:
           pip install "kokoro>=0.9.4" soundfile numpy scipy pillow PyYAML pytest faster-whisper
       - name: Pruebas
         run: pytest -q
+      - name: Planos reales
+        run: python herramientas/planos.py
       - name: Producir
         run: |
           python herramientas/producir.py --video "${{ inputs.video }}" --bloque "${{ inputs.bloque }}" --salida out

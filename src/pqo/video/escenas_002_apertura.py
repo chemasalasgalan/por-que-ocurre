@@ -441,3 +441,7 @@ SILENCIOS = [(12, 0.6), (21, 0.5)]
 CLAVES = {"iman": "amarillo", "imanes": "amarillo", "fuerza": "amarillo", "gasta": "amarillo", "gastar": "amarillo",
           "electron": "cian", "diminuto": "cian", "tierra": "cian", "planeta": "cian", "motor": "cian",
           "rana": "naranja", "caliente": "naranja", "brazo": "naranja", "cansa": "naranja", "anos": "amarillo"}
+
+# planos reales de bancos libres (ver recursos/planos/fuentes.json): un plano real en el gancho
+PLANOS_REALES = [{"linea": 17, "dura": 3.4, "archivo": "Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
+                  "desde": 2.0, "credito": "Imagen: NASA / ISS, Expedición 29 (dominio público)"}]
