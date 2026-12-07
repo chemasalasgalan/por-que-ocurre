@@ -118,6 +118,8 @@ def poner_musica(pista: np.ndarray, silencios: list[tuple[float, float]]) -> np.
     v = pista.astype(np.float32)
     n = len(v)
     m = musica_larga(n / FS)
+    if len(m) != n:  # el redondeo de la duración puede dejar una muestra de más o de menos
+        m = np.pad(m, (0, max(0, n - len(m))))[:n]
     borde_a, borde_c = int(1.5 * FS), int(3.0 * FS)
     m[:borde_a] *= np.linspace(0, 1, borde_a, dtype=np.float32)
     m[-borde_c:] *= np.linspace(1, 0, borde_c, dtype=np.float32)
