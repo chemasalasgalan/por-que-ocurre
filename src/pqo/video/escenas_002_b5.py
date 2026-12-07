@@ -219,7 +219,7 @@ def campo_corriente(L, t, dur, ctx):
     cx, cy = 960, 560
     L.circulo(cx, cy, 26, relleno=(200, 140, 80))
     L.circulo(cx, cy, 10, relleno=AMARILLO)  # corriente saliendo de la pantalla
-    p = sale(prog(t, r34, 0.8))
+    p = sale(prog(t, 0.2, 0.8))
     for k in range(4):  # anillos de campo alrededor del cable
         r = 110 + 90 * k
         L.circulo(cx, cy, r, borde=mezcla(FONDO, CIAN, 0.6 * p), grosor=4)
@@ -292,3 +292,6 @@ MOSTRAR = {"ersted": "Ørsted", "amper": "Ampère", "guilbert": "Gilbert", "terr
 CLAVES = {"piedra": "naranja", "magnesia": "amarillo", "brujula": "cian", "aguja": "cian", "norte": "cian",
           "gilbert": "amarillo", "guilbert": "amarillo", "tierra": "cian", "iman": "amarillo", "corriente": "amarillo",
           "ersted": "amarillo", "amper": "amarillo", "electrones": "cian", "campo": "cian"}
+
+# cambios de plano dentro de las escenas largas (línea: zoom, centro x, centro y)
+PLANOS = {11: (1.15, 1040, 560), 20: (1.2, 960, 560), 30: (1.2, 1000, 560), 40: (1.1, 1100, 540)}

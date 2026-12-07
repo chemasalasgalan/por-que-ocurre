@@ -357,3 +357,6 @@ CLAVES = {"electron": "cian", "electrones": "cian", "iman": "amarillo", "imanes"
           "gasta": "amarillo", "parejas": "cian", "anulan": "naranja", "cero": "naranja", "hierro": "amarillo",
           "dominios": "amarillo", "estadio": "naranja", "clavo": "naranja", "desorden": "naranja",
           "atrapados": "amarillo", "permanente": "amarillo"}
+
+# cambios de plano dentro de las escenas largas (línea: zoom, centro x, centro y)
+PLANOS = {26: (1.12, 960, 560), 38: (1.1, 900, 560), 44: (1.12, 960, 520)}

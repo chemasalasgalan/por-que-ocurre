@@ -258,3 +258,6 @@ SILENCIOS = [(30, 0.5)]
 CLAVES = {"energia": "amarillo", "trabajo": "amarillo", "fuerza": "cian", "distancia": "naranja", "cero": "naranja",
           "musculo": "naranja", "calor": "naranja", "iman": "amarillo", "mesa": "cian", "clac": "amarillo",
           "canica": "cian", "cuenco": "cian", "atomo": "cian", "gasta": "amarillo"}
+
+# cambios de plano dentro de las escenas largas (línea: zoom, centro x, centro y)
+PLANOS = {13: (1.15, 760, 560)}
