@@ -7,8 +7,8 @@ sample_rate=48000
 channels=2
 r_frame_rate=0/0
 duration=1288.233333
-size=157060876
-bit_rate=975356
+size=167122280
+bit_rate=1037838
 codec_name=h264
 width=1920
 height=1080
@@ -18,8 +18,8 @@ sample_rate=48000
 channels=2
 r_frame_rate=0/0
 duration=1288.233333
-size=96193581
-bit_rate=597367
+size=96348726
+bit_rate=598330
     Threshold: -25.2 LUFS
 
   Loudness range:
@@ -29,6 +29,6 @@ bit_rate=597367
     LRA high:  -14.3 LUFS
 
   True peak:
-    Peak:       -4.1 dBFS
-[out#0/null @ 0x5d7d56a29d40] video:15700KiB audio:241516KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=38646 fps=510 q=-0.0 Lsize=N/A time=00:21:28.10 bitrate=N/A speed=  17x elapsed=0:01:15.77    
+    Peak:       -4.0 dBFS
+[out#0/null @ 0x5e2657da3c40] video:15700KiB audio:241476KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=38647 fps=358 q=-0.0 Lsize=N/A time=00:21:27.90 bitrate=N/A speed=11.9x elapsed=0:01:47.91    
