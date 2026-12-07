@@ -1,0 +1,90 @@
+{
+  "duracion_s": 91.74,
+  "fotogramas": 2752,
+  "segundos_de_render": 212.1,
+  "alineacion_de_palabras": "reconocedor de voz en 23 de 23 líneas; proporcional en el resto",
+  "palabras": 265,
+  "grupos_de_subtitulos": 78,
+  "escenas": {
+    "puerta": {
+      "inicio": 0.0,
+      "dura": 8.62
+    },
+    "diez_anos": {
+      "inicio": 8.62,
+      "dura": 6.92
+    },
+    "brazo": {
+      "inicio": 15.54,
+      "dura": 10.46
+    },
+    "duelo": {
+      "inicio": 26.0,
+      "dura": 2.94
+    },
+    "gastos": {
+      "inicio": 28.94,
+      "dura": 7.62
+    },
+    "lo_mas_raro": {
+      "inicio": 36.56,
+      "dura": 2.8
+    },
+    "rana_flota": {
+      "inicio": 39.36,
+      "dura": 4.8
+    },
+    "gadolinio": {
+      "inicio": 44.16,
+      "dura": 5.14
+    },
+    "tierra_caliente": {
+      "inicio": 49.3,
+      "dura": 8.0
+    },
+    "pregunta": {
+      "inicio": 57.3,
+      "dura": 6.87
+    },
+    "respuesta_corta": {
+      "inicio": 64.17,
+      "dura": 10.89
+    },
+    "promesa": {
+      "inicio": 75.06,
+      "dura": 11.18
+    },
+    "empecemos": {
+      "inicio": 86.24,
+      "dura": 5.5
+    }
+  },
+  "escena_mas_larga_s": 11.18,
+  "tiempos_de_linea": {
+    "1": 0.2,
+    "2": 2.26,
+    "3": 8.74,
+    "4": 11.0,
+    "5": 12.2,
+    "6": 13.54,
+    "7": 15.66,
+    "8": 17.94,
+    "9": 21.46,
+    "10": 24.2,
+    "11": 26.12,
+    "12": 27.76,
+    "13": 29.06,
+    "14": 36.68,
+    "15": 39.48,
+    "16": 44.28,
+    "17": 49.42,
+    "18": 57.42,
+    "19": 60.1,
+    "20": 62.58,
+    "21": 64.29,
+    "22": 75.18,
+    "23": 86.36
+  },
+  "idioma": "es",
+  "textos_sin_traducir": []
+}
