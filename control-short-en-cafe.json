@@ -1,0 +1,33 @@
+{
+  "short": "cafe",
+  "duracion_s": 51.88,
+  "menos_de_60_s": true,
+  "alineacion_de_palabras": "reconocedor de voz en 14 de 14 líneas; proporcional en el resto",
+  "escenas": [
+    "velocidad",
+    "cafe",
+    "gira",
+    "barras",
+    "tranquilo",
+    "dos_mil",
+    "objeciones",
+    "pajaro",
+    "sello"
+  ],
+  "texto": [
+    "Right now, you're moving at more than a thousand kilometers an hour.",
+    "And your coffee hasn't even rippled.",
+    "That's not a figure of speech.",
+    "As you listen to this, sitting perfectly still, the Earth is carrying you east faster than a passenger jet.",
+    "Near the equator, faster than the speed of sound.",
+    "And you're totally relaxed.",
+    "The glass doesn't shake. Your hair doesn't move. Close your eyes and you'd swear you were standing still.",
+    "For almost two thousand years, that calm was the best argument against the idea that the Earth spins.",
+    "If we were really moving that fast, people said, we would feel it.",
+    "There would be a brutal wind. Falling stones would land crooked.",
+    "And birds would be left behind, wondering where their tree went.",
+    "It was a good argument.",
+    "And it's wrong.",
+    "Why we can't feel it? I explain it in the full video."
+  ]
+}
