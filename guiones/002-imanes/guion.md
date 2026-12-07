@@ -12,13 +12,15 @@ Ahora haz la prueba con tu mano. Aprieta esa misma foto contra la puerta y aguan
 
 La mano se cansa. El imán no. Y eso parece imposible, porque en nuestro mundo todo lo que hace fuerza acaba gastando algo: comida, gasolina, electricidad.
 
+Y eso no es lo más raro de los imanes. Con uno lo bastante potente se puede hacer flotar una rana viva en el aire. Hay un metal que se pega a un imán en invierno y deja de pegarse en un día templado. Y el imán más grande que conoces, la Tierra, no puede ser un imán como el de tu nevera, porque su centro está demasiado caliente.
+
 ## Promesa
 
 Así que la pregunta es muy sencilla. ¿De dónde saca un imán su fuerza? ¿Por qué no se gasta?
 
-En este vídeo vamos a contestarla en tres pasos. Primero, por qué sujetar algo no cuesta energía, aunque a tu brazo le cueste. Después, dónde está escondida la fuerza de un imán, que es mucho más pequeño y mucho más raro de lo que parece. Y al final, por qué el imán más grande que conoces, el planeta entero, es justo el único que sí necesita un motor para seguir funcionando.
+La respuesta corta cabe en una frase, y te la doy ya: la fuerza de un imán viene de algo que no se puede gastar, porque cada electrón del universo es, él solo, un imán diminuto. En los próximos minutos vas a ver qué significa eso, por qué entonces no se pega todo a todo, cómo flota esa rana y por qué el planeta es justo el único imán que necesita un motor.
 
-Empecemos por el brazo, porque el brazo nos está engañando.
+Empecemos por tu brazo, porque tu brazo nos está engañando.
 
 ## Fuerza no es lo mismo que energía
 
@@ -34,37 +36,7 @@ El imán se parece a la mesa, no al brazo. Pegado a la nevera, no se mueve, así
 
 Hay una imagen que lo resume bien. Un imán pegado a la nevera es como una canica en el fondo de un cuenco. Caer hasta el fondo libera energía. Quedarse en el fondo no cuesta nada. Sacarla de ahí, sí. El imán no está empujando sin descanso: simplemente está en el sitio más cómodo posible, y se queda.
 
-Con esto hemos resuelto la mitad del misterio. Sujetar no gasta. Pero queda la otra mitad, la de verdad: ¿qué es lo que crea esa atracción? ¿Por qué una piedra negra tira de un clavo y no de un trozo de madera? Para contestar eso hay que viajar muy atrás, y luego muy adentro.
-
-## Una piedra que señalaba el norte
-
-La historia empieza con una piedra. Hace más de dos mil años, en Grecia ya se conocían unas rocas negras y pesadas capaces de atraer el hierro. Una de las regiones donde aparecían se llamaba Magnesia, y de ahí vienen palabras como magnetismo o magnetita, el mineral del que están hechas esas piedras. En inglés, al imán lo siguen llamando magnet.
-
-Durante siglos fueron una curiosidad casi mágica. Había quien decía que la piedra tenía alma. Pero en China alguien les encontró una utilidad que iba a cambiar el mundo.
-
-En el año 1088, un sabio chino llamado Shen Kuo escribió una colección de ensayos en la que describe algo muy concreto: si frotas una aguja de hierro con una de esas piedras y la cuelgas de un hilo, la aguja gira sola hasta señalar más o menos el sur y el norte. Y Shen Kuo fue más fino todavía: se dio cuenta de que no apuntaba exactamente al norte verdadero, sino un poco desviada. Acababa de describir la brújula de aguja y, de paso, el primer error de la brújula.
-
-Pocas décadas después, los barcos chinos ya la usaban para navegar. En Europa aparece descrita a finales del siglo doce.
-
-Pero que funcionara no significaba que nadie supiera por qué. ¿Qué atraía a la aguja hacia el norte? Se propusieron de todo: la estrella polar, unas montañas magnéticas en el fin del mundo... La respuesta llegó en 1600, de la mano de un médico inglés, William Gilbert.
-
-Gilbert talló una bola de piedra imán, una Tierra en miniatura a la que llamó terrella, y fue paseando una brújula diminuta por su superficie. La aguja se comportaba exactamente igual que las brújulas de los marineros: apuntaba de un polo a otro de la bola y, cerca de los polos, se inclinaba hacia el suelo. Su conclusión fue tan audaz que la puso en el título del libro: la Tierra entera es un gran imán.
-
-Gilbert tenía razón en lo que veía y, como vamos a descubrir al final, se equivocaba en el porqué. Pero eso tendrá que esperar.
-
-## El día que la electricidad movió una aguja
-
-Durante más de dos siglos, el magnetismo y la electricidad se estudiaron como dos cosas distintas. Una hacía saltar chispas. La otra movía agujas. No parecían tener nada que ver.
-
-Eso cambió en la primavera de 1820, en una clase de la Universidad de Copenhague. El profesor Hans Christian Ørsted hizo pasar una corriente eléctrica por un alambre fino colocado justo encima de una brújula. Y la aguja se movió.
-
-Se movió muy poco, tan poco que el público ni se enteró. A menudo se cuenta como un descubrimiento por casualidad, pero no lo fue del todo: Ørsted llevaba un par de años buscando precisamente esa conexión. Lo que sí fue es pequeño. Unos meses después repitió el experimento con una batería mucho más potente y publicó el resultado. Ya no había duda: una corriente eléctrica crea a su alrededor lo mismo que una piedra imán. Un campo magnético.
-
-En Francia, un físico llamado André-Marie Ampère dio el siguiente paso casi de inmediato, y fue un paso de gigante. Si una corriente crea magnetismo, pensó, quizá todo el magnetismo venga de corrientes. Quizá dentro de la piedra imán haya diminutas corrientes eléctricas circulando, en círculos minúsculos, todas en el mismo sentido.
-
-Era una idea preciosa con un problema enorme. Las corrientes que conocemos se gastan. Un cable por el que pasa corriente se calienta, y ese calor es energía que se pierde. Si dentro del imán hubiera corrientes normales, el imán estaría caliente y se agotaría en poco tiempo. Y un imán está frío y dura décadas.
-
-Ampère tenía la intuición correcta, pero le faltaba una pieza que no existiría hasta un siglo después. Y es la pieza que contesta nuestra pregunta.
+Con esto hemos resuelto la mitad del misterio. Sujetar no gasta. Pero queda la otra mitad, la de verdad: ¿qué es lo que crea esa atracción? ¿Por qué un imán tira de un clavo y no de un trozo de madera? Para contestar eso hay que bajar al tamaño de un átomo.
 
 ## El imán más pequeño del universo
 
@@ -73,8 +45,6 @@ En 1925, dos jóvenes físicos holandeses, Samuel Goudsmit y George Uhlenbeck, p
 No porque gire de verdad sobre sí mismo como una peonza, aunque a esa propiedad la llamaron espín, que en inglés significa precisamente giro. Es algo más extraño. Es una propiedad tan básica del electrón como su carga eléctrica. Cada electrón del universo lleva incorporado un pequeño imán, con su polo norte y su polo sur, y no hay manera de quitárselo.
 
 Y aquí está la clave de todo el vídeo. Ese imán no funciona con una corriente que haya que alimentar. No hay nada que roce, nada que se frene, nada que se caliente. No es un motor que está encendido: es una característica fija de la partícula, como su masa. Por eso no se gasta. Un electrón no se cansa de ser un imán igual que una piedra no se cansa de pesar.
-
-Las corrientes de Ampère existen, en cierto sentido, pero son corrientes de un tipo que la física clásica no podía imaginar: corrientes que no disipan calor y que duran indefinidamente.
 
 Ahora bien, si todos los electrones son imanes, y todo está hecho de átomos con electrones, ¿por qué no es todo magnético? ¿Por qué tu imán no se pega a una cuchara de madera, ni a una lata de aluminio, ni a ti?
 
@@ -100,15 +70,31 @@ Un imán permanente es, sencillamente, un material en el que los dominios se que
 
 Así que ya tenemos la respuesta completa. Un imán no gasta energía porque su fuerza viene de miles de billones de electrones que son imanes por naturaleza, sin consumir nada, y que además están ordenados y atrapados en esa formación. Mientras no se desordenen, el imán sigue funcionando. Y desordenarlos no es fácil.
 
+## Todo es un poco magnético
+
+Y ahora, la rana. Hemos dicho que la madera, el agua o tu cuerpo no son magnéticos. No es del todo verdad.
+
+Todo responde un poco a un campo magnético. Lo que pasa es que, en la mayoría de las cosas, la respuesta es tan débil y tan contraria a la intuición que no la vemos. El agua, por ejemplo, no se siente atraída por un imán: es repelida. Muy, muy débilmente. A ese rechazo se le llama diamagnetismo.
+
+Con un imán de nevera, ese efecto es invisible. Pero con un imán lo bastante potente, cambia todo.
+
+En 1997, en un laboratorio de los Países Bajos, el físico Andre Geim metió una rana viva dentro de un electroimán gigante, con un campo de unos 16 teslas. Para que te hagas una idea, eso es unas trescientas mil veces más que el campo magnético que la Tierra tiene en su superficie. Y la rana, que está hecha sobre todo de agua, flotó en el aire. El campo la empujaba hacia arriba con la misma fuerza con la que la gravedad tiraba de ella hacia abajo.
+
+Geim se llevó en el año 2000 el Ig Nobel, un premio humorístico para investigaciones que primero te hacen reír y luego te hacen pensar. Diez años después ganó el Nobel de verdad, por otro trabajo, el del grafeno. Es la única persona que tiene los dos.
+
+Los imanes más potentes que funcionan de forma continua, en el Laboratorio Nacional de Campos Magnéticos Altos de Florida, superan los 45 teslas. Una máquina de resonancia magnética de hospital trabaja con unos pocos, normalmente hasta 3. Y todos ellos son electroimanes, no imanes permanentes. Su campo no sale de electrones alineados, sino de una corriente que hay que mantener. El gran imán de 45 teslas de Florida necesita para su parte de cobre unos 31 megavatios, la potencia de una pequeña central eléctrica.
+
+Pero volvamos a los imanes normales, los que no necesitan corriente. Si no se gastan, ¿hay algo que pueda acabar con ellos?
+
 ## Lo que sí puede acabar con un imán
 
-No es fácil, pero se puede. Un imán no se gasta por usarlo, pero sí se puede estropear. Y la forma más eficaz es calentarlo.
+Sí. Un imán no se gasta por usarlo, pero sí se puede estropear. Y la forma más eficaz es calentarlo.
 
 El calor es movimiento. Cuanto más caliente está un material, más se agitan sus átomos. Al principio esa agitación solo hace que el imán sea un poco más débil. Pero hay una temperatura a partir de la cual la agitación gana la partida: los átomos se sacuden tanto que dejan de ponerse de acuerdo, y el orden desaparece de golpe. Se llama temperatura de Curie, por Pierre Curie, que estudió este fenómeno en 1895.
 
 Para el hierro, esa temperatura está en unos 770 grados. Por encima, el hierro deja de ser magnético: un imán no lo atrae como antes. Y si un imán permanente pasa por encima de su temperatura de Curie, al enfriarse no recupera su magnetismo. Hay que volver a imantarlo.
 
-Hay un metal en el que esto se puede ver sin horno. Se llama gadolinio, y su temperatura de Curie está en unos 20 grados. Un trozo de gadolinio recién sacado de agua fría se pega a un imán. Si lo pasas a agua tibia unos segundos, deja de pegarse. Es un metal que es magnético en invierno y deja de serlo en un día templado.
+Y aquí está el metal del principio, el que cambia con el tiempo que hace. Se llama gadolinio, y su temperatura de Curie está en unos 20 grados. Un trozo de gadolinio recién sacado de agua fría se pega a un imán. Si lo pasas a agua tibia unos segundos, deja de pegarse. Es un metal que es magnético en invierno y deja de serlo en un día templado.
 
 Además del calor, hay otras dos maneras de debilitar un imán. Golpearlo con fuerza, porque las sacudidas ayudan a que algunos dominios se desordenen. Y acercarlo a otro imán más potente orientado al revés, que puede obligar a sus dominios a darse la vuelta.
 
@@ -128,25 +114,39 @@ En el otro extremo están los imanes de neodimio. Los inventaron casi a la vez, 
 
 Aunque tienen un punto débil: el calor. Muchos de ellos empiezan a perder fuerza de forma permanente a partir de unos 80 grados, una temperatura que alcanza fácilmente un motor muy exigido. Por eso los que van en los coches eléctricos llevan añadidos otros metales escasos que los hacen más resistentes al calor.
 
-## Todo es un poco magnético
+## Una piedra que señalaba el norte
 
-Ahora, un giro. Hemos dicho que la madera, el agua o tu cuerpo no son magnéticos. No es del todo verdad.
+Ya sabemos qué es un imán. Lo curioso es que la humanidad los usó durante casi mil años sin tener ni idea. La historia empieza con una piedra. Hace más de dos mil años, en Grecia ya se conocían unas rocas negras y pesadas capaces de atraer el hierro. Una de las regiones donde aparecían se llamaba Magnesia, y de ahí vienen palabras como magnetismo o magnetita, el mineral del que están hechas esas piedras. En inglés, al imán lo siguen llamando magnet.
 
-Todo responde un poco a un campo magnético. Lo que pasa es que, en la mayoría de las cosas, la respuesta es tan débil y tan contraria a la intuición que no la vemos. El agua, por ejemplo, no se siente atraída por un imán: es repelida. Muy, muy débilmente. A ese rechazo se le llama diamagnetismo.
+Durante siglos fueron una curiosidad casi mágica. Había quien decía que la piedra tenía alma. Pero en China alguien les encontró una utilidad que iba a cambiar el mundo.
 
-Con un imán de nevera, ese efecto es invisible. Pero con un imán lo bastante potente, cambia todo.
+En el año 1088, un sabio chino llamado Shen Kuo escribió una colección de ensayos en la que describe algo muy concreto: si frotas una aguja de hierro con una de esas piedras y la cuelgas de un hilo, la aguja gira sola hasta señalar más o menos el sur y el norte. Y Shen Kuo fue más fino todavía: se dio cuenta de que no apuntaba exactamente al norte verdadero, sino un poco desviada. Acababa de describir la brújula de aguja y, de paso, el primer error de la brújula.
 
-En 1997, en un laboratorio de los Países Bajos, el físico Andre Geim metió una rana viva dentro de un electroimán gigante, con un campo de unos 16 teslas. Para que te hagas una idea, eso es unas trescientas mil veces más que el campo magnético que la Tierra tiene en su superficie. Y la rana, que está hecha sobre todo de agua, flotó en el aire. El campo la empujaba hacia arriba con la misma fuerza con la que la gravedad tiraba de ella hacia abajo.
+Pocas décadas después, los barcos chinos ya la usaban para navegar. En Europa aparece descrita a finales del siglo doce.
 
-Geim se llevó en el año 2000 el Ig Nobel, un premio humorístico para investigaciones que primero te hacen reír y luego te hacen pensar. Diez años después ganó el Nobel de verdad, por otro trabajo, el del grafeno. Es la única persona que tiene los dos.
+Pero que funcionara no significaba que nadie supiera por qué. ¿Qué atraía a la aguja hacia el norte? Se propusieron de todo: la estrella polar, unas montañas magnéticas en el fin del mundo... La respuesta llegó en 1600, de la mano de un médico inglés, William Gilbert.
 
-Los imanes más potentes que funcionan de forma continua, en el Laboratorio Nacional de Campos Magnéticos Altos de Florida, superan los 45 teslas. Una máquina de resonancia magnética de hospital trabaja con unos pocos, normalmente hasta 3. Y todos ellos tienen algo en común con la aguja de Ørsted: son electroimanes. Su campo no sale de electrones alineados, sino de una corriente que hay que mantener. El gran imán de 45 teslas de Florida necesita para su parte de cobre unos 31 megavatios, la potencia de una pequeña central eléctrica.
+Gilbert talló una bola de piedra imán, una Tierra en miniatura a la que llamó terrella, y fue paseando una brújula diminuta por su superficie. La aguja se comportaba exactamente igual que las brújulas de los marineros: apuntaba de un polo a otro de la bola y, cerca de los polos, se inclinaba hacia el suelo. Su conclusión fue tan audaz que la puso en el título del libro: la Tierra entera es un gran imán.
 
-Lo que nos lleva al imán más grande que tienes cerca.
+Gilbert tenía razón en lo que veía y, como vas a ver enseguida, se equivocaba en el porqué.
+
+## El día que la electricidad movió una aguja
+
+Durante más de dos siglos, el magnetismo y la electricidad se estudiaron como dos cosas distintas. Una hacía saltar chispas. La otra movía agujas. No parecían tener nada que ver.
+
+Eso cambió en la primavera de 1820, en una clase de la Universidad de Copenhague. El profesor Hans Christian Ørsted hizo pasar una corriente eléctrica por un alambre fino colocado justo encima de una brújula. Y la aguja se movió.
+
+Se movió muy poco, tan poco que el público ni se enteró. A menudo se cuenta como un descubrimiento por casualidad, pero no lo fue del todo: Ørsted llevaba un par de años buscando precisamente esa conexión. Lo que sí fue es pequeño. Unos meses después repitió el experimento con una batería mucho más potente y publicó el resultado. Ya no había duda: una corriente eléctrica crea a su alrededor lo mismo que una piedra imán. Un campo magnético.
+
+En Francia, un físico llamado André-Marie Ampère dio el siguiente paso casi de inmediato, y fue un paso de gigante. Si una corriente crea magnetismo, pensó, quizá todo el magnetismo venga de corrientes. Quizá dentro de la piedra imán haya diminutas corrientes eléctricas circulando, en círculos minúsculos, todas en el mismo sentido.
+
+Era una idea preciosa con un problema enorme. Las corrientes que conocemos se gastan. Un cable por el que pasa corriente se calienta, y ese calor es energía que se pierde. Si dentro del imán hubiera corrientes normales, el imán estaría caliente y se agotaría en poco tiempo. Y un imán está frío y dura décadas.
+
+Ampère tenía la intuición correcta, pero le faltaba una pieza que no llegaría hasta un siglo después: la que ya conoces. Esas corrientes diminutas son los electrones, imanes que no se calientan ni se agotan. Y la idea de Ørsted, que una corriente crea un campo magnético, es justo la que explica el último misterio: el de la Tierra.
 
 ## El imán que sí necesita un motor
 
-Volvamos con William Gilbert y su pequeña Tierra de piedra imán. Gilbert dijo que la Tierra es un imán, y es verdad: tiene un polo norte y un polo sur magnéticos, y por eso funcionan las brújulas. En la superficie, su campo es débil, de unas pocas decenas de microteslas. Un imán de nevera, pegado a la puerta, es bastante más fuerte que eso.
+Volvamos con Gilbert y su pequeña Tierra de piedra imán. Gilbert dijo que la Tierra es un imán, y es verdad: tiene un polo norte y un polo sur magnéticos, y por eso funcionan las brújulas. En la superficie, su campo es débil, de unas pocas decenas de microteslas. Un imán de nevera, pegado a la puerta, es bastante más fuerte que eso.
 
 Pero Gilbert imaginaba un imán como el suyo: una enorme piedra imantada, un imán permanente. Y eso es imposible.
 
