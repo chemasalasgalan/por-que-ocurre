@@ -1,0 +1,46 @@
+Ya sabemos qué es un imán.
+Lo curioso es que la humanidad los usó durante casi mil años sin tener ni idea.
+La historia empieza con una piedra.
+Hace más de dos mil años, en Grecia ya se conocían unas rocas negras y pesadas capaces de atraer el hierro.
+Una de las regiones donde aparecían se llamaba Magnesia, y de ahí vienen palabras como magnetismo o magnetita, el mineral del que están hechas esas piedras.
+En inglés, al imán lo siguen llamando magnet.
+Durante siglos fueron una curiosidad casi mágica.
+Había quien decía que la piedra tenía alma.
+Pero en China alguien les encontró una utilidad que iba a cambiar el mundo.
+En el año 1088, un sabio chino llamado Shen Kuo escribió una colección de ensayos en la que describe algo muy concreto: si frotas una aguja de hierro con una de esas piedras y la cuelgas de un hilo, la aguja gira sola hasta señalar más o menos el sur y el norte.
+Y Shen Kuo fue más fino todavía: se dio cuenta de que no apuntaba exactamente al norte verdadero, sino un poco desviada.
+Acababa de describir la brújula de aguja y, de paso, el primer error de la brújula.
+Pocas décadas después, los barcos chinos ya la usaban para navegar.
+En Europa aparece descrita a finales del siglo doce.
+Pero que funcionara no significaba que nadie supiera por qué.
+¿Qué atraía a la aguja hacia el norte?
+Se propusieron de todo: la estrella polar, unas montañas magnéticas en el fin del mundo...
+La respuesta llegó en 1600, de la mano de un médico inglés, William Gilbert.
+Gilbert talló una bola de piedra imán, una Tierra en miniatura a la que llamó terrella, y fue paseando una brújula diminuta por su superficie.
+La aguja se comportaba exactamente igual que las brújulas de los marineros: apuntaba de un polo a otro de la bola y, cerca de los polos, se inclinaba hacia el suelo.
+Su conclusión fue tan audaz que la puso en el título del libro: la Tierra entera es un gran imán.
+Gilbert tenía razón en lo que veía y, como vas a ver enseguida, se equivocaba en el porqué.
+Durante más de dos siglos, el magnetismo y la electricidad se estudiaron como dos cosas distintas.
+Una hacía saltar chispas.
+La otra movía agujas.
+No parecían tener nada que ver.
+Eso cambió en la primavera de 1820, en una clase de la Universidad de Copenhague.
+El profesor Hans Christian Ørsted hizo pasar una corriente eléctrica por un alambre fino colocado justo encima de una brújula.
+Y la aguja se movió.
+Se movió muy poco, tan poco que el público ni se enteró.
+A menudo se cuenta como un descubrimiento por casualidad, pero no lo fue del todo: Ørsted llevaba un par de años buscando precisamente esa conexión.
+Lo que sí fue es pequeño.
+Unos meses después repitió el experimento con una batería mucho más potente y publicó el resultado.
+Ya no había duda: una corriente eléctrica crea a su alrededor lo mismo que una piedra imán.
+Un campo magnético.
+En Francia, un físico llamado André-Marie Ampère dio el siguiente paso casi de inmediato, y fue un paso de gigante.
+Si una corriente crea magnetismo, pensó, quizá todo el magnetismo venga de corrientes.
+Quizá dentro de la piedra imán haya diminutas corrientes eléctricas circulando, en círculos minúsculos, todas en el mismo sentido.
+Era una idea preciosa con un problema enorme.
+Las corrientes que conocemos se gastan.
+Un cable por el que pasa corriente se calienta, y ese calor es energía que se pierde.
+Si dentro del imán hubiera corrientes normales, el imán estaría caliente y se agotaría en poco tiempo.
+Y un imán está frío y dura décadas.
+Ampère tenía la intuición correcta, pero le faltaba una pieza que no llegaría hasta un siglo después: la que ya conoces.
+Esas corrientes diminutas son los electrones, imanes que no se calientan ni se agotan.
+Y la idea de Ørsted, que una corriente crea un campo magnético, es justo la que explica el último misterio: el de la Tierra.

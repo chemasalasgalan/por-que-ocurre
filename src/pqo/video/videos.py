@@ -1,0 +1,43 @@
+"""Registro de vídeos: carpeta del guion, bloques en orden, módulos de escenas y capítulos.
+
+Cada vídeo nuevo se añade aquí; las herramientas (producir, unir, shorts) y los
+flujos de trabajo leen de este registro, así que no hay que tocarlas.
+"""
+from __future__ import annotations
+
+VIDEOS = {
+    "001": {
+        "carpeta": "001-tierra-gira",
+        "bloques": {"apertura": ("apertura.txt", "pqo.video.escenas_001"),
+                    "b1": ("b1.txt", "pqo.video.escenas_001_b1"),
+                    "b2": ("b2.txt", "pqo.video.escenas_001_b2"),
+                    "b3": ("b3.txt", "pqo.video.escenas_001_b3"),
+                    "b4": ("b4.txt", "pqo.video.escenas_001_b4"),
+                    "b5": ("b5.txt", "pqo.video.escenas_001_b5")},
+        "capitulos": {"apertura": "1.600 km/h y no notas nada", "b1": "El argumento de la torre y el barco de Galileo",
+                      "b2": "La inercia", "b3": "Lo que sí sientes: la aceleración",
+                      "b4": "Pesas menos en el ecuador y el péndulo de Foucault",
+                      "b5": "Huracanes, cohetes y a qué velocidad vamos de verdad"},
+        "textos": {"en": "pqo.video.textos_en"},
+        "miniatura": "recursos/miniaturas/001-principal.jpg",
+    },
+    "002": {
+        "carpeta": "002-imanes",
+        "bloques": {b: (f"{b}.txt", f"pqo.video.escenas_002_{b}")
+                    for b in ("apertura", "b1", "b2", "b3", "b4", "b5", "b6")},
+        "capitulos": {"apertura": "Un imán que no se cansa", "b1": "Fuerza no es lo mismo que energía",
+                      "b2": "El electrón, el imán más pequeño", "b3": "La rana que flota",
+                      "b4": "Lo que sí acaba con un imán", "b5": "De la brújula china a Ørsted",
+                      "b6": "La Tierra, el imán que necesita un motor"},
+        "textos": {"en": "pqo.video.textos_002_en"},
+        "miniatura": "recursos/miniaturas/002-principal.jpg",
+    },
+}
+
+
+def video(clave: str) -> dict:
+    return VIDEOS[clave]
+
+
+def orden(clave: str) -> list[str]:
+    return list(VIDEOS[clave]["bloques"])

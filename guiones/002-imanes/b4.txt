@@ -1,0 +1,44 @@
+Sí.
+Un imán no se gasta por usarlo, pero sí se puede estropear.
+Y la forma más eficaz es calentarlo.
+El calor es movimiento.
+Cuanto más caliente está un material, más se agitan sus átomos.
+Al principio esa agitación solo hace que el imán sea un poco más débil.
+Pero hay una temperatura a partir de la cual la agitación gana la partida: los átomos se sacuden tanto que dejan de ponerse de acuerdo, y el orden desaparece de golpe.
+Se llama temperatura de Curie, por Pierre Curie, que estudió este fenómeno en 1895.
+Para el hierro, esa temperatura está en unos 770 grados.
+Por encima, el hierro deja de ser magnético: un imán no lo atrae como antes.
+Y si un imán permanente pasa por encima de su temperatura de Curie, al enfriarse no recupera su magnetismo.
+Hay que volver a imantarlo.
+Y aquí está el metal del principio, el que cambia con el tiempo que hace.
+Se llama gadolinio, y su temperatura de Curie está en unos 20 grados.
+Un trozo de gadolinio recién sacado de agua fría se pega a un imán.
+Si lo pasas a agua tibia unos segundos, deja de pegarse.
+Es un metal que es magnético en invierno y deja de serlo en un día templado.
+Además del calor, hay otras dos maneras de debilitar un imán.
+Golpearlo con fuerza, porque las sacudidas ayudan a que algunos dominios se desordenen.
+Y acercarlo a otro imán más potente orientado al revés, que puede obligar a sus dominios a darse la vuelta.
+Y sin calor, ni golpes, ni otros imanes, ¿cuánto dura?
+Muchísimo.
+Las cifras que dan los fabricantes para un buen imán moderno guardado a temperatura normal hablan de pérdidas de unos pocos por ciento a lo largo de un siglo.
+En la escala de una vida humana, es prácticamente permanente.
+Si los imanes son tan duraderos, ¿por qué el imán publicitario de la pizzería apenas aguanta un folio?
+Porque no está hecho para ser fuerte, sino para ser barato.
+Es una lámina de goma o plástico con polvo de un material magnético cerámico mezclado dentro.
+Ese material es mucho más flojo que los mejores imanes que existen.
+Y tiene un truco escondido.
+Si miras un imán de nevera por la cara que se pega, parece una superficie lisa.
+Pero está imantado en franjas: norte, sur, norte, sur, en bandas estrechas una al lado de otra.
+Esa disposición concentra la fuerza en una sola cara, la que se pega, y deja la otra casi sin fuerza.
+Por eso, si le das la vuelta, el imán de nevera no se sujeta.
+Puedes comprobarlo en casa.
+Coge dos imanes flexibles de nevera, pon uno sobre otro con las caras que se pegan enfrentadas y deslízalos despacio.
+Vas a notar pequeños tirones, como si el imán pasara por encima de un suelo ondulado.
+Cada tirón es una franja que encaja con la del otro imán.
+En el otro extremo están los imanes de neodimio.
+Los inventaron casi a la vez, sin saber nada el uno del otro, un investigador japonés, Masato Sagawa, y un equipo de General Motors en Estados Unidos, a principios de los años ochenta.
+Mezclan neodimio, hierro y boro, y son tan potentes que un imán de un gramo puede llegar a sostener un kilo de acero.
+Hoy están por todas partes: en los motores de los coches eléctricos, en los aerogeneradores, en los altavoces de tus auriculares y en los discos duros.
+Aunque tienen un punto débil: el calor.
+Muchos de ellos empiezan a perder fuerza de forma permanente a partir de unos 80 grados, una temperatura que alcanza fácilmente un motor muy exigido.
+Por eso los que van en los coches eléctricos llevan añadidos otros metales escasos que los hacen más resistentes al calor.

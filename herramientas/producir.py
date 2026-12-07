@@ -31,16 +31,9 @@ from pqo.video.audio import FS, mezclar  # noqa: E402
 from pqo.video import lienzo as LZ  # noqa: E402
 from pqo.video.lienzo import ALTO, ANCHO, BLANCO, FONDO, Lienzo, mezcla, prog, sale  # noqa: E402
 from pqo.video.subtitulos import agrupar, dibujar, srt  # noqa: E402
+from pqo.video.videos import VIDEOS  # noqa: E402
 
 FPS = 30
-# bloque -> (archivo de narración, módulo con sus escenas)
-BLOQUES = {"apertura": ("apertura.txt", "pqo.video.escenas_001"),
-           "b1": ("b1.txt", "pqo.video.escenas_001_b1"),
-           "b2": ("b2.txt", "pqo.video.escenas_001_b2"),
-           "b3": ("b3.txt", "pqo.video.escenas_001_b3"),
-           "b4": ("b4.txt", "pqo.video.escenas_001_b4"),
-           "b5": ("b5.txt", "pqo.video.escenas_001_b5")}
-
 
 def estrellas(L, T):
     """Fondo con tres capas que se mueven a distinta velocidad: da profundidad."""
@@ -78,7 +71,8 @@ def fotograma(T, escenas, lineas_ini, grupos, claves):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--simulado", action="store_true")
-    ap.add_argument("--bloque", default="apertura", choices=sorted(BLOQUES))
+    ap.add_argument("--video", default="001", choices=sorted(VIDEOS))
+    ap.add_argument("--bloque", default="apertura")
     ap.add_argument("--salida", default="out")
     ap.add_argument("--sin-musica", action="store_true", help="solo voz y efectos; la música se añade al unir")
     ap.add_argument("--hasta", type=float, default=None, help="segundos a renderizar (pruebas)")
@@ -90,17 +84,20 @@ def main():
     out = RAIZ / a.salida
     out.mkdir(parents=True, exist_ok=True)
     perfil = cargar_perfil()
-    archivo, modulo = BLOQUES[a.bloque]
+    V_ = VIDEOS[a.video]
+    archivo, modulo = V_["bloques"][a.bloque]
     E = importlib.import_module(modulo)
-    guiones = RAIZ / "guiones/001-tierra-gira"
+    guiones = RAIZ / "guiones" / V_["carpeta"]
     if a.idioma != "es":
         guiones = guiones / a.idioma
     lineas = [l.strip() for l in (guiones / archivo).read_text(encoding="utf-8").splitlines() if l.strip()]
-    pref = "video-001" if a.idioma == "es" else f"video-001-{a.idioma}"
+    pref = f"video-{a.video}" if a.idioma == "es" else f"video-{a.video}-{a.idioma}"
+    # sufijo de los informes: el 001 conserva sus nombres de siempre
+    qs = ("" if a.video == "001" else f"-{a.video}") + ("" if a.idioma == "es" else f"-{a.idioma}")
     if a.idioma == "es":
         claves, mostrar = E.CLAVES, getattr(E, "MOSTRAR", {})
     else:  # textos en pantalla, palabras resaltadas y grafías del otro idioma
-        T = importlib.import_module(f"pqo.video.textos_{a.idioma}")
+        T = importlib.import_module(V_["textos"][a.idioma])
         LZ.TRADUCCION.update(T.TEXTOS)
         claves, mostrar = T.CLAVES[a.bloque], T.MOSTRAR
 
@@ -149,7 +146,7 @@ def main():
     con_efecto = {n for n, _, _ in E.EFECTOS}
     eventos += [(lineas_ini[n], "barrido") for n in PLANOS if n not in con_efecto]
     silencios = [(lineas_ini[n] - s, lineas_ini[n]) for n, s in E.SILENCIOS]
-    (out / f"silencios{pref[9:]}-{a.bloque}.json").write_text(json.dumps(silencios), encoding="utf-8")
+    (out / f"silencios{qs}-{a.bloque}.json").write_text(json.dumps(silencios), encoding="utf-8")
     mezcla_final = mezclar(voz, dur_total, eventos, silencios, con_musica=not a.sin_musica)
     wavfile.write(out / "mezcla.wav", FS, (mezcla_final * 32767).astype(np.int16))
 
@@ -185,7 +182,7 @@ def main():
         "idioma": a.idioma,
         "textos_sin_traducir": sorted(LZ.SIN_TRADUCIR),
     }
-    (out / f"control-de-calidad{pref[9:]}-{a.bloque}.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / f"control-de-calidad{qs}-{a.bloque}.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(qc, ensure_ascii=False, indent=2))
     return 0
 

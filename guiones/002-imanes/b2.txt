@@ -1,0 +1,48 @@
+En 1925, dos jóvenes físicos holandeses, Samuel Goudsmit y George Uhlenbeck, propusieron algo que hoy está en todos los libros de física: el electrón, la partícula que rodea los átomos, es en sí mismo un imán.
+No porque gire de verdad sobre sí mismo como una peonza, aunque a esa propiedad la llamaron espín, que en inglés significa precisamente giro.
+Es algo más extraño.
+Es una propiedad tan básica del electrón como su carga eléctrica.
+Cada electrón del universo lleva incorporado un pequeño imán, con su polo norte y su polo sur, y no hay manera de quitárselo.
+Y aquí está la clave de todo el vídeo.
+Ese imán no funciona con una corriente que haya que alimentar.
+No hay nada que roce, nada que se frene, nada que se caliente.
+No es un motor que está encendido: es una característica fija de la partícula, como su masa.
+Por eso no se gasta.
+Un electrón no se cansa de ser un imán igual que una piedra no se cansa de pesar.
+Ahora bien, si todos los electrones son imanes, y todo está hecho de átomos con electrones, ¿por qué no es todo magnético?
+¿Por qué tu imán no se pega a una cuchara de madera, ni a una lata de aluminio, ni a ti?
+Porque los electrones casi siempre van en parejas, y en cada pareja los dos imanes apuntan en sentidos opuestos.
+Uno hacia arriba, otro hacia abajo.
+Sus campos se anulan.
+Así que, aunque tu cuerpo contenga billones de billones de diminutos imanes, están casi todos emparejados y cancelados.
+Desde fuera, nada.
+Para que un material sea magnético necesita electrones desparejados, electrones sueltos cuyo imán no está compensado.
+Pero con eso tampoco basta.
+Muchos átomos tienen algún electrón suelto y, aun así, el material no se pega a nada, porque cada átomo apunta hacia donde quiere.
+Un montón de brújulas diminutas apuntando en direcciones al azar suman cero.
+Lo que hace especiales al hierro, al cobalto y al níquel es que sus electrones sueltos se ponen de acuerdo.
+Por un efecto cuántico entre átomos vecinos, a cada átomo le sale más a cuenta alinear su imán con el del vecino que llevarle la contraria.
+El vecino se alinea con el siguiente, y el siguiente con el siguiente.
+Miles de millones de átomos acaban apuntando en la misma dirección, como un estadio entero que se pone de pie a la vez.
+Esas zonas donde todos los átomos están de acuerdo se llaman dominios magnéticos.
+Los propuso el físico francés Pierre Weiss en 1906, y hoy se pueden ver al microscopio.
+Pero entonces surge otra pregunta.
+Si el hierro está lleno de dominios alineados, ¿por qué un clavo cualquiera no es un imán?
+Porque un trozo de hierro normal está dividido en muchísimos dominios, y cada uno apunta en una dirección distinta.
+Dentro de cada dominio hay un orden perfecto.
+Entre dominios, desorden.
+Y en conjunto se anulan.
+Cuando acercas un imán a ese clavo, su campo convence a los dominios para que se alineen con él.
+Los que ya apuntaban en la buena dirección crecen y se comen a los vecinos.
+De repente el clavo se ha convertido en un imán temporal, con el polo opuesto mirando hacia tu imán.
+Y polos opuestos se atraen.
+Por eso el clavo salta.
+Retira el imán, y en un clavo de hierro dulce la mayoría de los dominios vuelve al desorden.
+Se acabó el efecto.
+Un imán permanente es, sencillamente, un material en el que los dominios se quedan alineados y no quieren volver al desorden.
+Su estructura interna los tiene atrapados en esa posición.
+Están en el fondo del cuenco del que hablábamos antes, y sacarlos de ahí cuesta.
+Así que ya tenemos la respuesta completa.
+Un imán no gasta energía porque su fuerza viene de miles de billones de electrones que son imanes por naturaleza, sin consumir nada, y que además están ordenados y atrapados en esa formación.
+Mientras no se desordenen, el imán sigue funcionando.
+Y desordenarlos no es fácil.
