@@ -1,0 +1,44 @@
+Yes.
+A magnet doesn't wear out from being used, but it can be damaged.
+And the most effective way is to heat it up.
+Heat is motion.
+The hotter a material is, the more its atoms jiggle.
+At first, that jiggling just makes the magnet a little weaker.
+But there's a temperature beyond which the jiggling wins: the atoms shake so hard that they stop agreeing, and the order collapses all at once.
+It's called the Curie temperature, after Pierre Curie, who studied this effect in 1895.
+For iron, that temperature is about 770 degrees Celsius.
+Above it, iron stops being magnetic: a magnet no longer pulls on it the way it did.
+And if a permanent magnet goes above its Curie temperature, it doesn't get its magnetism back when it cools down.
+It has to be magnetized again.
+And here's the metal from the start, the one that changes with the weather.
+It's called gadolinium, and its Curie temperature is about 20 degrees.
+A piece of gadolinium fresh out of cold water sticks to a magnet.
+Dip it in lukewarm water for a few seconds, and it stops sticking.
+It's a metal that's magnetic in winter and stops being magnetic on a mild day.
+Besides heat, there are two other ways to weaken a magnet.
+Hitting it hard, because the jolts help some domains get scrambled.
+And bringing it close to a stronger magnet pointing the other way, which can force its domains to flip around.
+And with no heat, no knocks and no other magnets, how long does it last?
+A very long time.
+The figures manufacturers give for a good modern magnet kept at normal temperature are losses of just a few percent over a whole century.
+On the scale of a human life, it's practically permanent.
+If magnets last that long, why can the pizza place's promotional magnet barely hold up a sheet of paper?
+Because it isn't made to be strong, it's made to be cheap.
+It's a sheet of rubber or plastic with a magnetic ceramic powder mixed in.
+That material is much weaker than the best magnets around.
+And it has a hidden trick.
+If you look at the sticky side of a fridge magnet, it seems perfectly smooth.
+But it's magnetized in stripes: north, south, north, south, in narrow bands side by side.
+That pattern concentrates the strength on one face, the one that sticks, and leaves the other side with almost none.
+That's why, if you flip it over, a fridge magnet won't hold.
+You can check this at home.
+Take two flexible fridge magnets, put one on top of the other with the sticky sides facing, and slide them slowly.
+You'll feel little bumps, as if the magnet were passing over a wavy floor.
+Each bump is one stripe locking into a stripe on the other magnet.
+At the other extreme are neodymium magnets.
+They were invented almost at the same time, without either knowing about the other, by a Japanese researcher, Masato Sagawa, and by a team at General Motors in the United States, in the early nineteen eighties.
+They combine neodymium, iron and boron, and they're so powerful that a one-gram magnet can hold up a kilogram of steel.
+Today they're everywhere: in electric car motors, wind turbines, the speakers in your earbuds and hard drives.
+But they have a weak spot: heat.
+Many of them start losing strength permanently above about 80 degrees, a temperature a hard-working motor can easily reach.
+That's why the ones in electric cars include other rare metals that make them more heat resistant.

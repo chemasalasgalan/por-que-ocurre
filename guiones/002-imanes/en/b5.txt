@@ -1,0 +1,46 @@
+Now we know what a magnet is.
+The funny thing is that humanity used them for almost a thousand years without having a clue.
+The story starts with a stone.
+More than two thousand years ago, people in Greece already knew about heavy black rocks that could attract iron.
+One of the regions where they turned up was called Magnesia, and that's where words like magnetism and magnetite come from, magnetite being the mineral those stones are made of.
+In English, the magnet itself still carries that name.
+For centuries they were an almost magical curiosity.
+Some said the stone had a soul.
+But in China, someone found a use for them that would change the world.
+In the year 1088, a Chinese scholar named Shen Kwo wrote a collection of essays describing something very specific: if you rub an iron needle with one of those stones and hang it from a thread, the needle turns by itself until it points roughly south and north.
+And Shen Kwo went even further: he noticed it didn't point exactly to true north, but slightly off to one side.
+He had just described the needle compass and, while he was at it, the compass's first error.
+A few decades later, Chinese ships were already using it to navigate.
+In Europe, it shows up in writing at the end of the twelfth century.
+But the fact that it worked didn't mean anyone knew why.
+What was pulling the needle toward the north?
+People suggested everything: the North Star, magnetic mountains at the end of the world...
+The answer came in 1600, from an English physician, William Gilbert.
+Gilbert carved a ball out of lodestone, a miniature Earth he called a terrella, and moved a tiny compass around its surface.
+The needle behaved exactly like sailors' compasses: it pointed from one pole of the ball to the other and, near the poles, it tilted toward the ground.
+His conclusion was so bold that he put it in the title of his book: the whole Earth is one great magnet.
+Gilbert was right about what he saw and, as you'll see in a moment, wrong about the why.
+For more than two centuries, magnetism and electricity were studied as two separate things.
+One made sparks fly.
+The other moved needles.
+They seemed to have nothing to do with each other.
+That changed in the spring of 1820, in a lecture at the University of Copenhagen.
+Professor Hans Christian Ursted ran an electric current through a thin wire placed just above a compass.
+And the needle moved.
+It moved so little that the audience didn't even notice.
+It's often told as a lucky accident, but it wasn't entirely: Ursted had spent a couple of years looking for exactly that connection.
+What it was, was small.
+A few months later he repeated the experiment with a much more powerful battery and published the result.
+There was no doubt anymore: an electric current creates around itself the same thing a lodestone does.
+A magnetic field.
+In France, a physicist named André-Marie Ahmpair took the next step almost immediately, and it was a giant one.
+If a current creates magnetism, he thought, maybe all magnetism comes from currents.
+Maybe inside the lodestone there are tiny electric currents flowing in minuscule circles, all in the same direction.
+It was a beautiful idea with a huge problem.
+The currents we know run out.
+A wire carrying a current heats up, and that heat is energy being lost.
+If a magnet had ordinary currents inside, it would be hot and it would run down in no time.
+And a magnet is cold and lasts for decades.
+Ahmpair's intuition was right, but he was missing a piece that wouldn't arrive for another century: the one you already know.
+Those tiny currents are electrons, magnets that never heat up and never run down.
+And Ursted's idea, that a current creates a magnetic field, is exactly what explains the last mystery: the Earth's.

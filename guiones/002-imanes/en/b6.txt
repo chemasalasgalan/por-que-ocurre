@@ -1,0 +1,40 @@
+Let's go back to Gilbert and his little lodestone Earth.
+Gilbert said the Earth is a magnet, and it's true: it has a magnetic north pole and a magnetic south pole, and that's why compasses work.
+At the surface, its field is weak, just a few tens of microteslas.
+A fridge magnet, stuck to the door, is quite a bit stronger than that.
+But Gilbert imagined a magnet like his own: a huge magnetized stone, a permanent magnet.
+And that's impossible.
+The center of the Earth is mostly iron, yes.
+But its outer core is liquid iron at somewhere between four thousand five hundred and five thousand five hundred degrees.
+Far above iron's Curie temperature of 770 degrees.
+At that temperature, no piece of iron can keep its domains lined up.
+A permanent magnet at the center of the Earth would lose its magnetism instantly.
+So where does the Earth's magnetic field come from?
+From motion.
+That liquid iron conducts electricity, and it moves nonstop, pushed by heat rising from the center and twisted by the planet's rotation.
+A conducting metal moving through a magnetic field generates electric currents.
+And those currents, just like in Ursted's lecture, generate a magnetic field.
+Which in turn keeps the currents going.
+It's a dynamo the size of a planet.
+In other words, the Earth isn't a magnet like the one on your fridge.
+It's an electromagnet.
+And an electromagnet does use energy.
+If the core stopped moving, the currents would fade and the field would disappear.
+What keeps it switched on is the heat that keeps flowing out of the planet's interior.
+That's why the Earth's field is alive.
+The magnetic north pole moves: in recent years it has traveled a few tens of kilometers every year, from the Canadian Arctic toward Siberia.
+That's why the magnetic maps used by planes and by your own phone get updated every few years.
+And every so often, the field does something even more dramatic: it flips.
+Magnetic north ends up in the south, and south in the north.
+It has happened hundreds of times in the planet's history, and we know when thanks to volcanic rocks, which, as they cool below their Curie temperature, freeze the direction of the field at that moment, like a photograph.
+The last reversal was about 780,000 years ago.
+So let's go back to the fridge.
+The magnet holding up your shopping list uses no energy because it does no work: it sits still, at the bottom of its bowl.
+Its strength comes from a crowd of electrons that are magnets by nature, with no batteries and no friction, and that in that material have been lined up and locked in the same direction.
+As long as nothing scrambles them, not heat, not a knock, not a stronger magnet, it will stay there.
+Probably longer than the fridge will.
+And the Earth, which has had its magnetic field for hundreds of millions of years, is exactly the opposite.
+A magnet that can't stay still, because the moment it stopped, it would switch off.
+If you enjoyed finding out why a magnet never gets tired, I've got a similar question for you: why don't we feel the Earth spinning at 1,600 kilometers an hour?
+The answer also comes down to something that doesn't run out.
+I explain it in this video.
