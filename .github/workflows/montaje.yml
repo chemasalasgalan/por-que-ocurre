@@ -1,11 +1,15 @@
 name: Montaje completo
 
-# Produce los seis bloques del vídeo 001 en paralelo, los une en un solo vídeo
+# Produce todos los bloques de un vídeo en paralelo, los une en un solo vídeo
 # y deja el resultado en la rama `entregas`. No usa claves ni servicios de pago.
 # Con idioma «en» produce la versión inglesa (archivos «video-001-en-…»).
 on:
   workflow_dispatch:
     inputs:
+      video:
+        description: "Vídeo (001, 002...)"
+        required: true
+        default: "001"
       idioma:
         description: "Idioma del vídeo"
         required: true
@@ -21,21 +25,32 @@ permissions:
   contents: write
 
 concurrency:
-  group: montaje-${{ inputs.idioma }}
+  group: montaje-${{ inputs.video }}-${{ inputs.idioma }}
   cancel-in-progress: true
 
 env:
+  VID: ${{ inputs.video }}
   IDIOMA: ${{ inputs.idioma }}
   SUF: ${{ inputs.idioma != 'es' && format('-{0}', inputs.idioma) || '' }}
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      bloques: ${{ steps.b.outputs.bloques }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: b
+        run: echo "bloques=$(PYTHONPATH=src python3 -c 'import json,sys; from pqo.video.videos import orden; print(json.dumps(orden(sys.argv[1])))' '${{ inputs.video }}')" >> "$GITHUB_OUTPUT"
+
   bloque:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: true
       matrix:
-        bloque: [apertura, b1, b2, b3, b4, b5]
+        bloque: ${{ fromJson(needs.plan.outputs.bloques) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,11 +67,11 @@ jobs:
       - name: Producir
         run: |
           VOZ="${{ inputs.voz }}"
-          python herramientas/producir.py --bloque "${{ matrix.bloque }}" --idioma "$IDIOMA" ${VOZ:+--voz "$VOZ"} --sin-musica --salida out
+          python herramientas/producir.py --video "${{ inputs.video }}" --bloque "${{ matrix.bloque }}" --idioma "$IDIOMA" ${VOZ:+--voz "$VOZ"} --sin-musica --salida out
           rm -f out/mezcla.wav
       - uses: actions/upload-artifact@v4
         with:
-          name: bloque-${{ inputs.idioma }}-${{ matrix.bloque }}
+          name: bloque-${{ inputs.video }}-${{ inputs.idioma }}-${{ matrix.bloque }}
           path: out/
           retention-days: 3
 
@@ -71,7 +86,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/download-artifact@v4
         with:
-          pattern: bloque-${{ inputs.idioma }}-*
+          pattern: bloque-${{ inputs.video }}-${{ inputs.idioma }}-*
           merge-multiple: true
           path: partes
       - name: Unir
@@ -79,28 +94,28 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg
           pip install pillow PyYAML numpy scipy
-          python herramientas/unir.py partes out "$IDIOMA"
-          python herramientas/miniaturas.py out "$IDIOMA"
-          if [ "$IDIOMA" = es ]; then cp recursos/miniaturas/001-principal.jpg out/miniatura-principal.jpg; fi
+          python herramientas/unir.py partes out "$IDIOMA" "$VID"
+          if [ "$VID" = 001 ]; then python herramientas/miniaturas.py out "$IDIOMA"; fi
+          if [ "$IDIOMA" = es ] && [ -f "recursos/miniaturas/$VID-principal.jpg" ]; then cp "recursos/miniaturas/$VID-principal.jpg" "out/miniatura-principal-$VID.jpg"; fi
       - name: Control técnico
         run: |
           cd out
           for V in maestro completo; do
-            ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=nw=1 "video-001$SUF-$V.mp4" | tee -a "control-tecnico$SUF-completo.txt"
+            ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=nw=1 "video-$VID$SUF-$V.mp4" | tee -a "control-tecnico-$VID$SUF-completo.txt"
           done
-          ffmpeg -hide_banner -nostats -i "video-001$SUF-maestro.mp4" -af ebur128=peak=true -f null - 2>&1 | tail -n 12 | tee -a "control-tecnico$SUF-completo.txt"
-          ffmpeg -loglevel error -y -i "video-001$SUF-completo.mp4" -vf "fps=1/8,scale=384:-1,tile=10x15" -frames:v 1 -q:v 4 "hoja-de-contactos$SUF-completo.jpg"
+          ffmpeg -hide_banner -nostats -i "video-$VID$SUF-maestro.mp4" -af ebur128=peak=true -f null - 2>&1 | tail -n 12 | tee -a "control-tecnico-$VID$SUF-completo.txt"
+          ffmpeg -loglevel error -y -i "video-$VID$SUF-completo.mp4" -vf "fps=1/8,scale=384:-1,tile=10x15" -frames:v 1 -q:v 4 "hoja-de-contactos-$VID$SUF-completo.jpg"
           ls -la
       - uses: actions/upload-artifact@v4
         with:
-          name: video-001${{ env.SUF }}-maestro
-          path: out/video-001${{ env.SUF }}-maestro.mp4
+          name: video-${{ inputs.video }}${{ env.SUF }}-maestro
+          path: out/video-${{ inputs.video }}${{ env.SUF }}-maestro.mp4
           retention-days: 30
       - name: Publicar en la rama entregas
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          rm "out/video-001$SUF-maestro.mp4"
+          rm "out/video-$VID$SUF-maestro.mp4"
           URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
           git clone -q --depth 1 --branch entregas "$URL" entregas
           cp out/* entregas/
@@ -108,5 +123,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Vídeo 001 completo ($IDIOMA), ejecución ${{ github.run_id }}"
+          git commit -q -m "Vídeo $VID completo ($IDIOMA), ejecución ${{ github.run_id }}"
           git push -q "$URL" entregas

@@ -5,13 +5,13 @@ El calor es movimiento.
 Cuanto más caliente está un material, más se agitan sus átomos.
 Al principio esa agitación solo hace que el imán sea un poco más débil.
 Pero hay una temperatura a partir de la cual la agitación gana la partida: los átomos se sacuden tanto que dejan de ponerse de acuerdo, y el orden desaparece de golpe.
-Se llama temperatura de Curie, por Pierre Curie, que estudió este fenómeno en 1895.
+Se llama temperatura de Kurí, por Pierre Kurí, que estudió este fenómeno en 1895.
 Para el hierro, esa temperatura está en unos 770 grados.
 Por encima, el hierro deja de ser magnético: un imán no lo atrae como antes.
-Y si un imán permanente pasa por encima de su temperatura de Curie, al enfriarse no recupera su magnetismo.
+Y si un imán permanente pasa por encima de su temperatura de Kurí, al enfriarse no recupera su magnetismo.
 Hay que volver a imantarlo.
 Y aquí está el metal del principio, el que cambia con el tiempo que hace.
-Se llama gadolinio, y su temperatura de Curie está en unos 20 grados.
+Se llama gadolinio, y su temperatura de Kurí está en unos 20 grados.
 Un trozo de gadolinio recién sacado de agua fría se pega a un imán.
 Si lo pasas a agua tibia unos segundos, deja de pegarse.
 Es un metal que es magnético en invierno y deja de serlo en un día templado.
