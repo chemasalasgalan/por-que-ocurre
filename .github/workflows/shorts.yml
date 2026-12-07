@@ -4,6 +4,10 @@ name: Shorts
 # `entregas`. No usa claves ni servicios de pago.
 on:
   workflow_dispatch:
+    inputs:
+      idioma:
+        description: "es o en"
+        default: "es"
 
 permissions:
   contents: write
@@ -29,11 +33,12 @@ jobs:
           pip install "kokoro>=0.9.4" soundfile numpy scipy pillow PyYAML pytest faster-whisper
       - name: Producir
         run: |
-          python herramientas/shorts.py --short "${{ matrix.short }}" --salida out
-          ffmpeg -loglevel error -y -i "out/short-001-${{ matrix.short }}.mp4" -vf "fps=1/3,scale=216:-1,tile=8x3" -frames:v 1 -q:v 4 "out/hoja-short-${{ matrix.short }}.jpg"
+          I="${{ inputs.idioma || 'es' }}"; SUF=""; [ "$I" != "es" ] && SUF="-$I"
+          python herramientas/shorts.py --short "${{ matrix.short }}" --idioma "$I" --salida out
+          ffmpeg -loglevel error -y -i "out/short-001${SUF}-${{ matrix.short }}.mp4" -vf "fps=1/3,scale=216:-1,tile=8x3" -frames:v 1 -q:v 4 "out/hoja-short${SUF}-${{ matrix.short }}.jpg"
       - uses: actions/upload-artifact@v4
         with:
-          name: short-${{ matrix.short }}
+          name: short-${{ inputs.idioma || 'es' }}-${{ matrix.short }}
           path: out/
           retention-days: 3
 
@@ -57,5 +62,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Shorts del vídeo 001, ejecución ${{ github.run_id }}"
+          git commit -q -m "Shorts del vídeo 001 (${{ inputs.idioma || 'es' }}), ejecución ${{ github.run_id }}"
           git push -q "$URL" entregas
