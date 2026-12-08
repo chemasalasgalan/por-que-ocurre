@@ -46,7 +46,7 @@ VIDEOS = {
         "carpeta": "005-todo-a-un-euro",
         "bloques": {b: (f"{b}.txt", f"pqo.video.escenas_005_{b}")
                     for b in ("apertura", "b1", "b2", "b3", "b4", "b5")},
-        "capitulos": {"apertura": "18 céntimos de cada euro", "b1": "Todo a 100 yenes por culpa de las etiquetas",
+        "capitulos": {"apertura": "18 céntimos de cada dólar", "b1": "Todo a 100 yenes por culpa de las etiquetas",
                       "b2": "La cuenta al revés", "b3": "Lo que te trae y lo que paga las facturas",
                       "b4": "«Total, es solo un euro»", "b5": "La inflación contra el precio único"},
         "textos": {"en": "pqo.video.textos_005_en"},
