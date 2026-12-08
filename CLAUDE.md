@@ -58,4 +58,6 @@ Al terminar una sesión, apunta lo aprendido en «Aprendido con datos propios»,
 - **Planos reales:** de 3 a 4 por vídeo, de Wikimedia Commons (NASA en dominio público o CC BY), con crédito en pantalla y en la descripción.
 - **Nombres extranjeros:** en el texto de la voz se escriben como suenan; en pantalla, bien escritos (con `MOSTRAR`).
 - **Radios:** `circulo` ignora los menores de 0,5 para que nada dibuje con radio negativo. Mantén los anchos de caja calculados con `ancho_texto`.
+- **Afirmaciones:** «Verificado» solo si la fuente se ha abierto y dice eso mismo. Si las fuentes discrepan, se usa una fórmula que valga para todas. Nada de «el primero» o «ninguno» sin una fuente sólida.
+- **Créditos de planos reales:** cada plano lleva `credito` y `credito_en`; `producir.py` usa el del idioma.
 - **Shorts:** se enlazan al vídeo largo con «Vídeo relacionado» solo cuando el largo ya es público.

@@ -48,7 +48,7 @@ PLANOS = {}  # línea -> (zoom, cx, cy): cambio de plano dentro de una escena
 REALES = []  # planos reales de bancos libres: {"ini", "fin", "carpeta", "credito"}
 
 
-def preparar_reales(E, lineas_ini, tmp: Path):
+def preparar_reales(E, lineas_ini, tmp: Path, idioma: str = "es"):
     """Extrae a JPEG los fotogramas de cada plano real declarado por el bloque (PLANOS_REALES)."""
     REALES.clear()
     for k, p in enumerate(getattr(E, "PLANOS_REALES", [])):
@@ -64,7 +64,7 @@ def preparar_reales(E, lineas_ini, tmp: Path):
                         "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,"
                         "eq=brightness=-0.05:saturation=1.08", "-q:v", "3", str(carpeta / "%05d.jpg")], check=True)
         ini = lineas_ini[p["linea"]] + p.get("retraso", 0.0)
-        REALES.append({"ini": ini, "fin": ini + p["dura"], "carpeta": carpeta, "credito": p["credito"],
+        REALES.append({"ini": ini, "fin": ini + p["dura"], "carpeta": carpeta, "credito": p.get(f"credito_{idioma}", p["credito"]),
                        "n": len(list(carpeta.glob("*.jpg")))})
 
 
@@ -164,7 +164,7 @@ def main():
         e["fin"] = escenas[j + 1]["ini"] if j + 1 < len(escenas) else dur_total
 
     import tempfile
-    preparar_reales(E, lineas_ini, Path(tempfile.mkdtemp(prefix="planos-")))
+    preparar_reales(E, lineas_ini, Path(tempfile.mkdtemp(prefix="planos-")), a.idioma)
 
     if a.recoger_textos:
         LZ.REGISTRO = set()

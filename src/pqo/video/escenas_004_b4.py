@@ -62,7 +62,7 @@ def paises(L, t, dur, ctx):
 
 
 def espacio(L, t, dur, ctx):
-    """5-7: 1995, al espacio: el primer caramelo enviado a la estación Mir."""
+    """5-7: 1995, al espacio: la empresa envía caramelos a la estación Mir."""
     r6, r7 = ctx.rel(6), ctx.rel(7)
     a = sale(prog(t, 0.05, 0.4))
     L.texto(960, 160, "1995", 110, mezcla(FONDO, AMARILLO, a), "black", literal=True)
@@ -141,5 +141,6 @@ PLANOS = {10: (1.15, 960, 700)}
 
 PLANOS_REALES = [
     {"linea": 6, "dura": 4.0, "archivo": "Sts-71-mir-dock-2.ogv", "desde": 2.0, "recorte": "crop=iw/2:ih:0:0",
-     "credito": "Vídeo: NASA, misión STS-71 (dominio público)"},
+     "credito": "Vídeo: NASA, misión STS-71 (dominio público)",
+     "credito_en": "Footage: NASA, STS-71 mission (public domain)"},
 ]

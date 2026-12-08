@@ -132,18 +132,19 @@ def en_serie(L, t, dur, ctx):
 
 
 def sabores(L, t, dur, ctx):
-    """15-17: 1958, el control de la empresa; cinco sabores; palo de madera y luego de plástico."""
+    """15-17: 1958, el control de la empresa; una bola a rayas a una peseta; palo de madera y luego de plástico."""
     r16, r17 = ctx.rel(16), ctx.rel(17)
     a = sale(prog(t, 0.05, 0.4))
     L.texto(960, 180, "1958", 130, mezcla(FONDO, AMARILLO, a), "black", literal=True)
     if t > r16:
-        nombres = [("fresa", FRESA), ("limón", LIMON), ("naranja", NARANJA_C), ("cola", COLA), ("menta", MENTA)]
-        for i, (s, c) in enumerate(nombres):
+        colores = [FRESA, LIMON, NARANJA_C, COLA, MENTA]
+        for i, c in enumerate(colores):
             p = rebote(prog(t, r16 + 0.25 * i, 0.4))
             x = 360 + i * 300
             madera = t < r17 + 1.0
             piruleta(L, x, 470, 1.0 * p, c, palo=MADERA if madera else (236, 236, 230))
-            L.texto(x, 770, s, 44, mezcla(FONDO, c, p), "black")
+        g = rebote(prog(t, r16 + 1.2, 0.4))
+        L.texto(960, 770, "una peseta cada uno", 52 * g, AMARILLO, "black")
     if t > r17:
         q = sale(prog(t, r17, 0.4))
         txt = "palo de madera" if t < r17 + 1.0 else "→ de plástico"
@@ -172,6 +173,6 @@ EFECTOS = [(2, 0.3, "toque"), (6, 0.2, "toque2"), (8, 0.0, "impacto"), (11, 0.0,
 SILENCIOS = [(18, 0.5)]
 
 CLAVES = {"pegajosas": "naranja", "palo": "amarillo", "tenedor": "cian", "ninos": "cian", "1958": "amarillo",
-          "gol": "cian", "fresa": "naranja", "serie": "amarillo", "mango": "amarillo"}
+          "gol": "cian", "peseta": "naranja", "serie": "amarillo", "mango": "amarillo"}
 
 PLANOS = {7: (1.15, 960, 700), 14: (1.12, 960, 700)}
