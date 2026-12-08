@@ -148,8 +148,40 @@ SHORTS_EN_004 = {
                    salida="From space to the bench, the full story in the video."),
 }
 
-SHORTS = {"001": SHORTS_001, "002": SHORTS_002, "004": SHORTS_004}
-SHORTS_EN = {"001": SHORTS_EN_001, "002": SHORTS_EN_002, "004": SHORTS_EN_004}
+SHORTS_005 = {
+    "etiquetas": dict(bloque="b1", desde=6, hasta=11,
+                      gancho=["Todo a 100 yenes", "por las etiquetas"],
+                      entrada="Esta es la historia de Jirotaque Yano, el japonés que lo puso todo a cien yenes.",
+                      salida="Por qué ese precio deja tanto dinero, en el vídeo completo."),
+    "alreves": dict(bloque="b2", desde=4, hasta=8,
+                    gancho=["Por qué los botes", "son más pequeños"],
+                    entrada="En una tienda normal, el precio es lo que cuesta fabricar más los márgenes.",
+                    salida="Y la letra pequeña de esos precios, en el vídeo completo."),
+    "margen": dict(bloque="b3", desde=1, hasta=5,
+                   gancho=["Qué productos", "pagan las facturas"],
+                   entrada="Las tiendas de todo a un euro esconden un truco en sus estanterías.",
+                   salida="Cuánto margen les deja eso, en el vídeo completo."),
+    "cerebro": dict(bloque="b4", desde=1, hasta=7,
+                    gancho=["El truco del euro", "que apaga tu cerebro"], entrada=None,
+                    salida="Y la otra arma de estas tiendas, en el vídeo completo."),
+}
+
+SHORTS_EN_005 = {
+    "etiquetas": dict(gancho=["Everything 100 yen", "because of price tags"],
+                      entrada="This is Heerotahkeh Yahno, the man who priced everything at a hundred yen.",
+                      salida="Why that single price makes so much money, in the full video."),
+    "alreves": dict(gancho=["Why dollar store", "bottles are smaller"],
+                    entrada="In a normal store, the price is what it costs to make, plus everyone's margin.",
+                    salida="And the fine print on those prices, in the full video."),
+    "margen": dict(gancho=["Which products", "pay the bills"],
+                   entrada="Dollar stores hide a trick on their shelves.",
+                   salida="How much margin that leaves them, in the full video."),
+    "cerebro": dict(gancho=["The dollar trick that", "switches off your brain"], entrada=None,
+                    salida="And these stores' other weapon, in the full video."),
+}
+
+SHORTS = {"001": SHORTS_001, "002": SHORTS_002, "004": SHORTS_004, "005": SHORTS_005}
+SHORTS_EN = {"001": SHORTS_EN_001, "002": SHORTS_EN_002, "004": SHORTS_EN_004, "005": SHORTS_EN_005}
 
 
 def fondo_vertical() -> Image.Image:
@@ -222,7 +254,7 @@ def preparar(nombre: str, simulado: bool, idioma: str = "es", video: str = "001"
         voz, palabras, metodo = V.sintetizar(frases, perfil["voz"][idioma], velocidad, idioma)
     for p in palabras:                       # la línea pasa a ser la del bloque
         p.linea = numeros[p.linea - 1]
-        escrito = mostrar.get(S.normal(p.texto))
+        escrito = mostrar.get(p.texto.rstrip(".,;:?!")) or mostrar.get(S.normal(p.texto))
         if escrito:
             p.texto = escrito + "".join(c for c in p.texto[-2:] if c in ".,;:?!")
     ini = {n: min(q.inicio for q in palabras if q.linea == n) for n in set(numeros)}
