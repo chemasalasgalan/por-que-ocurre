@@ -1,0 +1,21 @@
+{
+  "short": "etiquetas",
+  "duracion_s": 39.62,
+  "menos_de_60_s": true,
+  "alineacion_de_palabras": "reconocedor de voz en 8 de 8 líneas; proporcional en el resto",
+  "escenas": [
+    "ambulante",
+    "etiquetas",
+    "mismo_precio"
+  ],
+  "texto": [
+    "This is Heerotahkeh Yahno, the man who priced everything at a hundred yen.",
+    "In 1972 he opened his first stall, with the goods laid out on a wooden stand.",
+    "And then he ran into a very unglamorous problem: price tags.",
+    "He had loads of different products, and pricing every single one took far too much time.",
+    "So he made a radical decision: everything, one price.",
+    "In 1977 he named his company Dyesoh and put everything at a hundred yen.",
+    "A hundred yen is a single coin. You pay without doing any math.",
+    "Why that single price makes so much money, in the full video."
+  ]
+}
