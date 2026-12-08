@@ -61,3 +61,9 @@ Al terminar una sesión, apunta lo aprendido en «Aprendido con datos propios»,
 - **Afirmaciones:** «Verificado» solo si la fuente se ha abierto y dice eso mismo. Si las fuentes discrepan, se usa una fórmula que valga para todas. Nada de «el primero» o «ninguno» sin una fuente sólida.
 - **Créditos de planos reales:** cada plano lleva `credito` y `credito_en`; `producir.py` usa el del idioma.
 - **Shorts:** se enlazan al vídeo largo con «Vídeo relacionado» solo cuando el largo ya es público.
+
+## Coordinación con el chat 0
+
+- **Buzón de órdenes:** `docs/ORDENES.md`. Léelo al empezar, antes de cada paso largo y cada vez que Chema escribe; las órdenes «Pendiente» van por prioridad. Marca el estado y responde en la tabla.
+- **Ahora mismo:** al empezar un bloque de trabajo, escribe en la sección «Ahora mismo» de `docs/ESTADO.md` qué haces y desde cuándo, e intégralo en `main`; vacíala al terminar. Es lo que mira el chat 0 para no pisarte.
+- **Al cerrar:** `docs/ESTADO.md`, `docs/DECISIONES.md` y `docs/ERRORES.md` al día, y lo aprendido en el manual de la línea del plan maestro.

@@ -2,6 +2,9 @@
 
 Actualizado: 2026-12-08
 
+## Ahora mismo
+- En curso: nada anotado. (El chat del proyecto pone aquí qué hace y desde cuándo al empezar cada bloque de trabajo, y lo vacía al terminar; el chat 0 lo lee para saber qué pasa sin interrumpir.)
+
 ## Objetivo
 Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?» por vídeo. Monetizan con el Programa de Socios de YouTube (anuncios) y, más adelante, patrocinios.
 
