@@ -298,5 +298,5 @@ PLANOS_REALES = [
      "credito": "Vídeo: USDA, Lance Cheung (dominio público)",
      "credito_en": "Footage: USDA, Lance Cheung (public domain)"},
     {"linea": 13, "dura": 4.0, "archivo": "Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse,_4k,_60fps.480p.webm",
-     "desde": 20.0, "credito": "Vídeo: Jonathan Fielding (CC BY)", "credito_en": "Footage: Jonathan Fielding (CC BY)"},
+     "desde": 777.0, "credito": "Vídeo: Jonathan Fielding (CC BY)", "credito_en": "Footage: Jonathan Fielding (CC BY)"},
 ]
