@@ -3,7 +3,7 @@
 Actualizado: 2026-12-08
 
 ## Ahora mismo
-- En curso: nada anotado. (El chat del proyecto pone aquí qué hace y desde cuándo al empezar cada bloque de trabajo, y lo vacía al terminar; el chat 0 lo lee para saber qué pasa sin interrumpir.)
+- En curso desde el 8 dic, 15:40 (hora de Madrid): montaje final del 005 en ES y EN, con las correcciones del verificador (#49), y sus 8 Shorts. Después, la subida a YouTube programada: ES el 27 dic a las 17:00 y EN el 28 dic a las 15:00.
 
 ## Objetivo
 Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?» por vídeo. Monetizan con el Programa de Socios de YouTube (anuncios) y, más adelante, patrocinios.
