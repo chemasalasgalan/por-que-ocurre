@@ -1,0 +1,33 @@
+{
+  "idioma": "es",
+  "textos_sin_traducir": [],
+  "duracion_s": 520.3,
+  "duracion_min": 8.67,
+  "bloques": {
+    "apertura": 53.73,
+    "b1": 97.5,
+    "b2": 112.5,
+    "b3": 98.3,
+    "b4": 73.1,
+    "b5": 85.17
+  },
+  "subtitulos": 416,
+  "alineacion_de_palabras": {
+    "apertura": "reconocedor de voz en 12 de 12 líneas; proporcional en el resto",
+    "b1": "reconocedor de voz en 19 de 19 líneas; proporcional en el resto",
+    "b2": "reconocedor de voz en 20 de 20 líneas; proporcional en el resto",
+    "b3": "reconocedor de voz en 19 de 19 líneas; proporcional en el resto",
+    "b4": "reconocedor de voz en 13 de 13 líneas; proporcional en el resto",
+    "b5": "reconocedor de voz en 14 de 14 líneas; proporcional en el resto"
+  },
+  "escenas": 41,
+  "escenas_de_mas_de_25_s": {
+    "b2/impulso": 27.08
+  },
+  "musica": "una sola pista continua para todo el vídeo",
+  "silencios_marcados": 6,
+  "version_de_revision_kbps": {
+    "video": 1336,
+    "audio": 112
+  }
+}
