@@ -168,6 +168,6 @@ CLAVES = {"radio": "cian", "chupa": "naranja", "chups": "naranja", "chupar": "na
 PLANOS = {14: (1.12, 960, 700), 18: (1.15, 1380, 700)}
 
 PLANOS_REALES = [
-    {"linea": 15, "dura": 4.0, "archivo": "Supermarket_Grocery_Products_(13083756734).webm", "desde": 133.0,
+    {"linea": 15, "dura": 4.0, "archivo": "Supermarket_Grocery_Products_(13083756734).webm", "desde": 124.0,
      "credito": "Vídeo: USDA, Lance Cheung (dominio público)"},
 ]
