@@ -32,6 +32,16 @@ VIDEOS = {
         "textos": {"en": "pqo.video.textos_002_en"},
         "miniatura": "recursos/miniaturas/002-principal.jpg",
     },
+    "004": {
+        "carpeta": "004-chupa-chups",
+        "bloques": {b: (f"{b}.txt", f"pqo.video.escenas_004_{b}")
+                    for b in ("apertura", "b1", "b2", "b3", "b4", "b5")},
+        "capitulos": {"apertura": "Un logotipo de Dalí en la caja del súper", "b1": "Manos pegajosas y un palo",
+                      "b2": "Un nombre de radio y el truco de la caja", "b3": "Dalí y dónde poner el logotipo",
+                      "b4": "Del espacio al banquillo del Barça", "b5": "Por qué un caramelo necesitaba a Dalí"},
+        "textos": {"en": "pqo.video.textos_004_en"},
+        "miniatura": "recursos/miniaturas/004-principal.jpg",
+    },
 }
 
 
