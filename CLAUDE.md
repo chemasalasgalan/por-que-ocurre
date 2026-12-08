@@ -64,6 +64,7 @@ Al terminar una sesión, apunta lo aprendido en «Aprendido con datos propios»,
 
 ## Coordinación con el chat 0
 
+- **Discrepar con criterio (orden de Chema, 8 dic 2026):** cuando Chema proponga una idea y no sea la más adecuada o haya una mejor, dilo antes de ejecutarla: el motivo, con datos si los hay, y de una a tres alternativas con una recomendación clara. Si después de oírlo mantiene su idea, se hace la suya y se apunta en `docs/DECISIONES.md`.
 - **Buzón de órdenes:** `docs/ORDENES.md`. Léelo al empezar, antes de cada paso largo y cada vez que Chema escribe; las órdenes «Pendiente» van por prioridad. Marca el estado y responde en la tabla.
 - **Ahora mismo:** al empezar un bloque de trabajo, escribe en la sección «Ahora mismo» de `docs/ESTADO.md` qué haces y desde cuándo, e intégralo en `main`; vacíala al terminar. Es lo que mira el chat 0 para no pisarte.
 - **Al cerrar:** `docs/ESTADO.md`, `docs/DECISIONES.md` y `docs/ERRORES.md` al día, y lo aprendido en el manual de la línea del plan maestro.
