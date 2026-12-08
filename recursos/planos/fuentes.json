@@ -1,10 +1,30 @@
 [
- {"archivo": "Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
+ {
+  "archivo": "Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
   "pagina": "https://commons.wikimedia.org/wiki/File:Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
-  "autor": "NASA, tripulación de la Expedición 29 de la ISS", "licencia": "Dominio público (NASA)"},
- {"archivo": "Thermite.webm",
+  "autor": "NASA, tripulación de la Expedición 29 de la ISS",
+  "licencia": "Dominio público (NASA)"
+ },
+ {
+  "archivo": "Thermite.webm",
   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Thermite.webm",
   "pagina": "https://commons.wikimedia.org/wiki/File:Thermite.webm",
-  "autor": "Bilovitskiy", "licencia": "CC BY 4.0"}
+  "autor": "Bilovitskiy",
+  "licencia": "CC BY 4.0"
+ },
+ {
+  "archivo": "Supermarket_Grocery_Products_(13083756734).webm",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Supermarket_Grocery_Products_%2813083756734%29.webm",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Supermarket_Grocery_Products_(13083756734).webm",
+  "autor": "USDA, Lance Cheung",
+  "licencia": "Dominio público (obra del Gobierno de EE. UU.)"
+ },
+ {
+  "archivo": "Sts-71-mir-dock-2.ogv",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Sts-71-mir-dock-2.ogv",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sts-71-mir-dock-2.ogv",
+  "autor": "NASA, misión STS-71",
+  "licencia": "Dominio público (NASA)"
+ }
 ]
