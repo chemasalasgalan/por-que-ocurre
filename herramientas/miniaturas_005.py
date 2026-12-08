@@ -77,14 +77,18 @@ def c(T):
     return L
 
 
-def main(salida: str = "recursos/miniaturas") -> int:
+def main(salida: str = "recursos/miniaturas", idioma: str | None = None) -> int:
+    """Sin idioma, genera los dos (uso local); el flujo de montaje pasa `out <idioma>`."""
     out = RAIZ / salida
     out.mkdir(parents=True, exist_ok=True)
-    for idioma, T in TEXTOS.items():
-        prefijo = "miniatura-005" if idioma == "es" else f"miniatura-005-{idioma}"
+    for id_, T in TEXTOS.items():
+        if idioma and id_ != idioma:
+            continue
+        prefijo = "miniatura-005" if id_ == "es" else f"miniatura-005-{id_}"
         for nombre, f in (("a", a), ("b", b), ("c", c)):
             f(T).imagen().resize((1280, 720), Image.LANCZOS).save(out / f"{prefijo}-{nombre}.jpg", quality=93)
-    shutil.copyfile(out / "miniatura-005-a.jpg", out / "005-principal.jpg")
+    if (out / "miniatura-005-a.jpg").exists():
+        shutil.copyfile(out / "miniatura-005-a.jpg", out / "005-principal.jpg")
     return 0
 
 
