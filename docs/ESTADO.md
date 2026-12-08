@@ -30,5 +30,9 @@ Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?
 - Nivel inicial (solo ingresos de fans, sin anuncios): 500 suscriptores, 3 subidas en 90 días y 3.000 h o 3 millones de Shorts. No cambia.
 - Consecuencia: los vídeos largos de 10–20 min son la vía más rápida hacia las horas; los Shorts sirven para atraer suscriptores, no para sumar horas.
 
+## Ritmo de publicación (decidido el 8 dic)
+- Un largo por semana por canal (domingo ES, lunes EN) sin saltarse ninguna, hasta tener la retención del 001, 002 y 003.
+- Desde enero, dos por semana por canal (miércoles y domingo) si el 002 y el 003 cumplen los umbrales del Manual YouTube. Requisito: 3 guiones por delante, aprobados en lote semanal.
+
 ## Preguntas abiertas
-- ¿Ritmo de publicación: un largo por semana por canal? (propuesta: domingos ES, lunes EN)
+- Ninguna sobre el ritmo.
