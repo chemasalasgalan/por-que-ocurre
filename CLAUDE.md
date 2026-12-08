@@ -1,6 +1,6 @@
 # CLAUDE.md: Por Qué Ocurre / Why It Happens
 
-Este repositorio produce los vídeos de **Por Qué Ocurre** (español) y **Why It Happens** (inglés). Pertenece al **Proyecto 1** (canales de YouTube y redes sociales) de la cartera JAS Tech. Lee esto antes de tocar nada.
+Este repositorio produce los vídeos de **Por Qué Ocurre** (español) y **Why It Happens** (inglés). Pertenece al **Proyecto 1** (canales de YouTube y redes sociales) de la cartera JAS Tech. Lee esto y `docs/ESTADO.md` antes de tocar nada.
 
 ## Objetivo y reglas de negocio
 
@@ -49,6 +49,7 @@ Al terminar una sesión, apunta lo aprendido en «Aprendido con datos propios»,
 3. Para la versión inglesa, crea `en/` y `textos_NNN_en.py`. Debe estar adaptada, no traducida palabra por palabra.
 4. Ejecuta `pytest -q`. Los tests comprueban el recuento de líneas, que todos los textos estén traducidos y el formato de las cifras.
 5. Lanza **Montaje completo** con `video=NNN` y el idioma. Después lanza **Shorts**, que son 4 por idioma.
+6. Antes de subir nada a YouTube, pasa el agente **verificador** de jas-tech (fuentes de `afirmaciones.md`, créditos de los planos reales, políticas de YouTube) y no subas si su veredicto es «no listo».
 
 ## Reglas de producción aprendidas
 
