@@ -11,6 +11,7 @@ Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?
 - Vídeo 003 (Sagrada Familia): guion en borrador en `guiones/003-sagrada-familia/` (~12 min), pendiente de aprobación.
 
 ## Pendientes
+- [ ] **9 dic (prioridad, aprobado por Chema el 8 dic):** en YouTube Studio, curva de retención del Short del 001 «Vas a 1.600 km/h…» (240 visualizaciones, 39 % visto): en qué segundo se van. Con eso, rehacer el gancho de los 4 Shorts del 002 en los dos idiomas (`shorts.py`, flujo Shorts) y sustituir los programados antes de que salga el primero (ES rana 14 dic 17:00; EN 15 dic 15:00), con las mismas fechas. Anotar el dato y la regla nueva en el Manual YouTube (Claude)
 - [ ] Aprobar o pedir cambios en el guion 003 (Chema)
 - [ ] 9 dic: primera lectura de datos del 001 frente a los umbrales del manual (Claude)
 - [ ] 13 dic tras el estreno: prueba A/B de miniaturas, comentario fijado y «Vídeo relacionado» en los Shorts del 002 ES; 14 dic lo mismo en EN (Claude; aviso programado)
