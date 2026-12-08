@@ -1,0 +1,17 @@
+{
+  "short": "tabaco",
+  "duracion_s": 32.0,
+  "menos_de_60_s": true,
+  "alineacion_de_palabras": "reconocedor de voz en 6 de 6 líneas; proporcional en el resto",
+  "escenas": [
+    "futbol"
+  ],
+  "texto": [
+    "Un entrenador cambió el cigarrillo por un caramelo con palo.",
+    "También le echó una mano el fútbol.",
+    "En febrero de 1991, Johan Cráif, entrenador del Barça, fue operado del corazón por culpa del tabaco.",
+    "Dejó de fumar, y en el banquillo empezaron a verlo con un Chupa Chups en la boca en lugar de un cigarrillo.",
+    "Aquellas imágenes dieron la vuelta al mundo y presentaron el caramelo como una alternativa al tabaco.",
+    "Del espacio al banquillo, la historia completa en el vídeo."
+  ]
+}
