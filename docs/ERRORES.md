@@ -2,6 +2,11 @@
 
 | Fecha | Incidente | Causa | Regla nueva |
 | --- | --- | --- | --- |
+| 2026-12-08 | La unión del 005 falló en el último paso | `miniaturas_005.py` no aceptaba el idioma que le pasa el montaje (`out <idioma>`) | Cada `miniaturas_NNN.py` acepta `(salida, idioma)`; probarlo con `python herramientas/miniaturas_NNN.py /tmp/x es` antes de montar |
+| 2026-12-08 | La «Prueba de entorno» fallaba en cada push desde las 03:06 | El borrador del 003 (10,2 min, mínimo 18) entró en main; nadie miró el CI rojo | Un guion parado lleva `estado: aparcado` (avisa sin fallar). Mirar el CI tras cada merge |
+| 2026-12-08 | El Short «margen» del 005 empezaba con ~9 s de escena vacía | La escena dibujaba las estanterías desde la línea 2, y el Short añade una frase de entrada | Revisar la hoja de cada Short: el primer fotograma ya tiene que enseñar algo. Las escenas donde empieza un Short dibujan desde el segundo 0 |
+| 2026-12-08 | El verificador dio «no listo» al 005: cita atribuida a Yano que era narración del periodista, y «cien tiendas» de Action desfasado (142) | Paráfrasis tratada como cita; cifra que cambia cada semana | En pantalla solo van comillas si es cita literal comprobada. Cifras que crecen: «más de N» |
+| 2026-12-08 | El agente `jas-tech:verificador` no carga («could not be loaded from its plugin») | Fallo del plugin en esta sesión | Lanzar un agente general con las instrucciones del verificador y decírselo a Chema |
 | 2026-12-08 | Actions dejó de arrancar los trabajos | Pagos fallidos o límite de gasto de GitHub en un repositorio privado | Vigilar los minutos; con el repositorio público, Actions es gratis. Cambiar la visibilidad solo lo puede hacer Chema |
 | 2026-12-08 | El verificador encontró afirmaciones marcadas «Verificado» sin haber abierto la fuente | Se fiaba de que la fuente citada lo decía | «Verificado» solo con la fuente abierta (regla en CLAUDE.md) |
 | 2026-12-08 | El 004 se subió sin pasar el verificador | La regla se añadió a CLAUDE.md desde otra sesión mientras se subía | Leer CLAUDE.md justo antes de subir; si ya está subido, verificar mientras siga privado y corregir antes del estreno |
