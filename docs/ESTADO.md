@@ -31,8 +31,8 @@ Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?
 - Consecuencia: los vídeos largos de 10–20 min son la vía más rápida hacia las horas; los Shorts sirven para atraer suscriptores, no para sumar horas.
 
 ## Ritmo de publicación (decidido el 8 dic)
-- Un largo por semana por canal (domingo ES, lunes EN) sin saltarse ninguna, hasta tener la retención del 001, 002 y 003.
-- Desde enero, dos por semana por canal (miércoles y domingo) si el 002 y el 003 cumplen los umbrales del Manual YouTube. Requisito: 3 guiones por delante, aprobados en lote semanal.
+- Un largo por semana por canal (domingo ES, lunes EN) sin saltarse ninguna, hasta tener la retención del 001, 002 y 004 (el 003 pasó al final de la cola).
+- Desde enero, dos por semana por canal (miércoles y domingo) si el 002 y el 004 cumplen los umbrales del Manual YouTube. Requisito: 3 guiones por delante, aprobados en lote semanal.
 
 ## Preguntas abiertas
 - Ninguna sobre el ritmo.
