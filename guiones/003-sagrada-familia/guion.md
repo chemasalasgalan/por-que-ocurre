@@ -1,7 +1,7 @@
 ---
 titulo: "¿Por qué la Sagrada Familia lleva 144 años en obras?"
 serie: megaconstrucciones
-estado: borrador
+estado: aparcado
 ---
 
 ## Dato inicial

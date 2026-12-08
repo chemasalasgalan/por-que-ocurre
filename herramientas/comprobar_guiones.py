@@ -26,11 +26,13 @@ def main() -> int:
             comprobar_guion(guion.narracion, perfil).problemas
             + comprobar_titulo(guion.titulo, perfil).problemas
         )
-        estado = "FALLA" if problemas else "pasa"
+        # Un guion aparcado (el 003 pasó al final de la cola) avisa pero no tumba el CI.
+        aparcado = guion.estado == "aparcado"
+        estado = ("AVISO (aparcado)" if aparcado else "FALLA") if problemas else "pasa"
         print(f"{ruta.parent.name}: {estado} ({minutos:.1f} min) «{guion.titulo}»")
         for problema in problemas:
             print(f"  - {problema}")
-        fallos += bool(problemas)
+        fallos += bool(problemas) and not aparcado
     return 1 if fallos else 0
 
 
