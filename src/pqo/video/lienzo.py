@@ -183,6 +183,8 @@ class Lienzo:
     def texto(self, x, y, s, tam, color=BLANCO, peso="extrabold", ancla="mm", literal=False):
         if not literal:
             s = traducir(s)
+        if tam * self.zoom < 8:  # un texto que aún está creciendo desde 0 dejaría una mota de 6 px
+            return
         px, py = self._p(x, y)
         self.textos.append((px, py, s, int(round(self._s(tam))), color, peso, ancla))
 

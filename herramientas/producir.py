@@ -149,7 +149,8 @@ def main():
     # Palabras que se escriben distinto de como se le dictan a la voz (p. ej. «Fucó» → «Foucault»).
     from pqo.video.subtitulos import normal as _normal
     for p in palabras:
-        escrito = mostrar.get(_normal(p.texto))
+        # primero la palabra exacta (distingue «Dólar», la cadena, de «dólar», la moneda); luego la normalizada
+        escrito = mostrar.get(p.texto.rstrip(".,;:?!")) or mostrar.get(_normal(p.texto))
         if escrito:
             p.texto = escrito + "".join(c for c in p.texto[-2:] if c in ".,;:?!")
     grupos = agrupar(palabras)
