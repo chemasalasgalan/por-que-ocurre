@@ -22,7 +22,7 @@ from pqo.video.escenas_005_apertura import (ORO, PLATA, ROSA, cesta, etiqueta, m
 from pqo.video.lienzo import AMARILLO, BLANCO, CIAN, FONDO, GRIS, NARANJA, ROJO, VERDE, Lienzo, mezcla  # noqa: E402
 
 TEXTOS = {
-    "es": {"a1": "18", "a2": "cént.", "moneda": "1 €", "b1": "×4", "b2": "que un", "b3": "súper", "b4": "4,5",
+    "es": {"a1": "18", "a2": "cént.", "moneda": "1 $", "b1": "×4", "b2": "que un", "b3": "súper", "b4": "4,5",
            "c1": "el", "c2": "TRUCO", "c3": "100 yenes"},
     "en": {"a1": "18¢", "a2": "", "moneda": "$1", "b1": "4×", "b2": "a super-", "b3": "market", "b4": "4.5",
            "c1": "the", "c2": "TRICK", "c3": "100 yen"},
