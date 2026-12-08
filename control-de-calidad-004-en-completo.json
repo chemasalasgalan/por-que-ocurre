@@ -1,15 +1,15 @@
 {
   "idioma": "en",
   "textos_sin_traducir": [],
-  "duracion_s": 495.83,
-  "duracion_min": 8.26,
+  "duracion_s": 496.3,
+  "duracion_min": 8.27,
   "bloques": {
-    "apertura": 51.53,
-    "b1": 94.13,
-    "b2": 104.97,
-    "b3": 92.33,
-    "b4": 67.6,
-    "b5": 85.27
+    "apertura": 51.6,
+    "b1": 94.23,
+    "b2": 105.0,
+    "b3": 92.37,
+    "b4": 67.73,
+    "b5": 85.37
   },
   "subtitulos": 407,
   "alineacion_de_palabras": {
@@ -25,7 +25,7 @@
   "musica": "una sola pista continua para todo el vídeo",
   "silencios_marcados": 6,
   "version_de_revision_kbps": {
-    "video": 1407,
+    "video": 1406,
     "audio": 112
   }
 }
