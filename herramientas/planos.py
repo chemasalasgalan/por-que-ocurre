@@ -34,12 +34,15 @@ def descargar(url: str, destino: Path, intentos: int = 6) -> bool:
 
 
 def usados(video: str) -> set[str]:
-    """Archivos de planos reales que usa un vídeo del registro."""
-    import importlib
+    """Archivos de planos reales que usa un vídeo del registro (se leen del código, sin importarlo)."""
+    import re
     sys.path.insert(0, str(RAIZ / "src"))
     from pqo.video.videos import VIDEOS
-    return {p["archivo"] for _, modulo in VIDEOS[video]["bloques"].values()
-            for p in getattr(importlib.import_module(modulo), "PLANOS_REALES", [])}
+    res = set()
+    for _, modulo in VIDEOS[video]["bloques"].values():
+        fuente = (RAIZ / "src" / Path(*modulo.split("."))).with_suffix(".py").read_text(encoding="utf-8")
+        res |= set(re.findall(r'"archivo":\s*"([^"]+)"', fuente))
+    return res
 
 
 def main() -> int:
