@@ -180,7 +180,7 @@ def tesoro(L, t, dur, ctx):
 
 
 def action(L, t, dur, ctx):
-    """11-13: al extremo: Action, de origen neerlandés, 100 tiendas en España, unos 150 productos nuevos cada semana;
+    """11-13: al extremo: Action, de origen neerlandés, más de 100 tiendas en España, unos 150 productos nuevos cada semana;
     más de dos tercios de lo que vende cuesta menos de 2 €."""
     r12, r13 = ctx.rel(12), ctx.rel(13)
     if t < r12:
@@ -192,7 +192,7 @@ def action(L, t, dur, ctx):
         p = sale(prog(t, r12, 0.4))
         tienda(L, 480, 400, 0.85 * rebote(prog(t, r12, 0.45)), "Action", (30, 90, 170), semilla=5)
         L.texto(480, 680, "origen neerlandés", 40, mezcla(FONDO, GRIS, p), "extrabold")
-        L.texto(480, 750, "100 tiendas en España", 46, mezcla(FONDO, BLANCO, p), "black")
+        L.texto(480, 750, "más de 100 tiendas en España", 46, mezcla(FONDO, BLANCO, p), "black")
         q = sale(prog(t, r12 + 2.2, 0.4))
         L.caja(1380, 560, 820, 30, relleno=(70, 80, 96), radio=14)
         for i in range(7):
