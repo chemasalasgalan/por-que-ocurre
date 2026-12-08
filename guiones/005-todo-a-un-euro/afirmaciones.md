@@ -27,7 +27,7 @@
 | Daiso abre tiendas en antiguos salones de pachinko | Wikipedia (Daiso, versión de 2021 en Wayback) | Verificado (texto leído en búsqueda) |
 | Caso de Stanford: tienda a la que se va por el gusto de descubrir | https://www.gsb.stanford.edu/index%2ephp/node/445211 | Verificado (texto leído en búsqueda) |
 | Action: 100 tiendas en España, unos 150 productos nuevos por semana, más de dos tercios por debajo de 2 € | https://www.directoalpaladar.com/consumidores/este-rival-mercadona-carrefour-aldi-se-amplia-tres-nuevas-tiendas-que-acaba-abrir-espana-que-suman-100 | Verificado (texto leído en búsqueda) |
-| Action es de origen neerlandés | Wikipedia (Action) | Pendiente de abrir antes de montar |
+| Action es de origen neerlandés | https://company.action.com/this-is-action/history (primera tienda en Enkhuizen, Países Bajos, 1993) y Wikipedia «Action (store)» | Verificado (texto leído en búsqueda, 8 dic) |
 | Precio único que apaga la comparación; compras pequeñas y frecuentes | Tedium; Umbrex (Dollar Tree: compras frecuentes de conveniencia) | Explicación del canal apoyada en fuentes secundarias |
 | Dollar Tree: 35 años a 1 $; noviembre de 2021, 1,25 $; transporte, distribución y sueldos; ~90 % de clientes seguirían igual o más | https://www.npr.org/2021/11/23/1058409703/passing-the-buck-dollar-tree-raises-prices-to-1-25 ; https://fortune.com/2021/11/24/dollar-tree-raised-prices-not-about-inflation/ ; https://www.wral.com/why-dollar-tree-is-ditching-1-forever/20008976/ | Verificado (texto leído en búsqueda) |
 | Poundland: 2 £ y 5 £ en 2017; 2019, de 50 p a 5 £ en todas las tiendas | https://www.retailgazette.co.uk/blog/2019/11/poundland-rolls-simple-pricing-offer-nationwide/ ; https://www.retail-week.com/general-merchandise/poundland-to-move-from-single-to-simple-pricing-at-all-stores/7033280.article | Verificado (texto leído en búsqueda) |
@@ -35,7 +35,7 @@
 | 100 pesetas ≈ 60 céntimos | Tipo fijo: 1 € = 166,386 pesetas → 0,601 € | Cálculo propio |
 | El negocio sigue creciendo | Dollarama: ventas +13,1 % en el año fiscal 2026; Action: 100 tiendas en España | Verificado |
 
-Pendiente antes de montar: abrir Wikipedia (Action) y elegir 3 o 4 planos reales de Wikimedia Commons (dominio público o CC BY).
+Planos reales elegidos (8 dic, #45): supermercado de USDA / Lance Cheung (dominio público) en b2 l10 y b4 l2, y portacontenedores entrando en puerto de Jonathan Fielding (CC BY) en b2 l13. Créditos en pantalla y en la descripción.
 
 ## Solo en la versión inglesa (b5, líneas 10-12)
 
