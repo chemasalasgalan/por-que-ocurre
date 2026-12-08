@@ -59,8 +59,11 @@ def main() -> int:
         print(f"{f['archivo']}: {destino.stat().st_size / 1e6:.1f} MB · {f['licencia']} · {f['autor']}")
         if hojas:
             hojas.mkdir(parents=True, exist_ok=True)
+            dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                        "default=nw=1:nk=1", str(destino)], capture_output=True, text=True).stdout or 42)
+            fps = min(1.0, 42 / max(dur, 1))  # 42 viñetas que cubren todo el plano
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(destino), "-vf",
-                            "fps=1,scale=384:-1,drawtext=text='%{pts\\:hms}':x=8:y=8:fontcolor=yellow:fontsize=22,tile=6x7",
+                            f"fps={fps:.4f},scale=384:-1,drawtext=text='%{{pts\\:hms}}':x=8:y=8:fontcolor=yellow:fontsize=22,tile=6x7",
                             "-frames:v", "1", str(hojas / f"hoja-plano-{destino.stem}.jpg")], check=True)
     return 0
 
