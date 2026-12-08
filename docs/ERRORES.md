@@ -2,6 +2,8 @@
 
 | Fecha | Incidente | Causa | Regla nueva |
 | --- | --- | --- | --- |
+| 2026-12-08 | Actions dejó de arrancar los trabajos | Pagos fallidos o límite de gasto de GitHub en un repositorio privado | Vigilar los minutos; con el repositorio público, Actions es gratis. Cambiar la visibilidad solo lo puede hacer Chema |
+| 2026-12-08 | El verificador encontró afirmaciones marcadas «Verificado» sin haber abierto la fuente | Se fiaba de que la fuente citada lo decía | «Verificado» solo con la fuente abierta (regla en CLAUDE.md) |
 | 2026-12-08 | El 004 se subió sin pasar el verificador | La regla se añadió a CLAUDE.md desde otra sesión mientras se subía | Leer CLAUDE.md justo antes de subir; si ya está subido, verificar mientras siga privado y corregir antes del estreno |
 | 2026-12-08 | `file_upload` falla dentro de `browser_batch` | Limitación de la herramienta | Llamarlo suelto, un trozo por llamada |
 | 2026-12-08 | Al navegar a la URL de subida se perdían las funciones JS de ayuda | La página se recarga | Abrir subidas con «Crear» → «Subir vídeos»; los ayudantes y `window.__trozos` sobreviven |
