@@ -4,6 +4,7 @@ Actualizado: 2026-12-08
 
 ## Ahora mismo
 - En curso desde el 8 dic, 18:50 (hora de Madrid): Shorts del 005 (el de «cerebro» se colgó instalando paquetes y se ha relanzado) y su subida programada, uno al día desde el 28 dic.
+- Miniaturas (8 dic, decisión de Chema): todos los vídeos llevan la miniatura fotorrealista que él genera en ChatGPT (mismo hombre y estilo que el 001), no las dibujadas. Puestas en ES en 001, 002, 004 y 005 con prueba A/B de 3 variantes de su imagen (`recursos/miniaturas/foto-NNN-{a,b,c}.jpg`: original, más contraste con viñeta, marco amarillo). Faltan las versiones en inglés para Why It Happens (las genera Chema). Studio ya deja montar la prueba A/B en vídeos programados.
 
 ## Objetivo
 Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?» por vídeo. Monetizan con el Programa de Socios de YouTube (anuncios) y, más adelante, patrocinios.
