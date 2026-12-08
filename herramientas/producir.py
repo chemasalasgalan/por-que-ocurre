@@ -60,6 +60,7 @@ def preparar_reales(E, lineas_ini, tmp: Path):
         carpeta.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(p.get("desde", 0)), "-t", str(p["dura"] + 0.5),
                         "-i", str(fuente), "-an", "-vf",
+                        (p["recorte"] + "," if p.get("recorte") else "") +  # p. ej. quedarse con media pantalla
                         "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,"
                         "eq=brightness=-0.05:saturation=1.08", "-q:v", "3", str(carpeta / "%05d.jpg")], check=True)
         ini = lineas_ini[p["linea"]] + p.get("retraso", 0.0)

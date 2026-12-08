@@ -265,6 +265,6 @@ CLAVES = {"logotipo": "amarillo", "flor": "amarillo", "amarilla": "amarillo", "d
 PLANOS = {9: (1.12, 900, 700)}
 
 PLANOS_REALES = [
-    {"linea": 1, "dura": 3.6, "archivo": "Supermarket_Grocery_Products_(13083756734).webm", "desde": 128.0,
+    {"linea": 1, "dura": 3.6, "archivo": "Supermarket_Grocery_Products_(13083756734).webm", "desde": 4.2,
      "credito": "Vídeo: USDA, Lance Cheung (dominio público)"},
 ]

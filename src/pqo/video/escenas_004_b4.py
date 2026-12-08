@@ -140,6 +140,6 @@ CLAVES = {"paises": "amarillo", "espacio": "cian", "mir": "cian", "orbita": "cia
 PLANOS = {10: (1.15, 960, 700)}
 
 PLANOS_REALES = [
-    {"linea": 6, "dura": 4.0, "archivo": "Sts-71-mir-dock-2.ogv", "desde": 2.0,
+    {"linea": 6, "dura": 4.0, "archivo": "Sts-71-mir-dock-2.ogv", "desde": 2.0, "recorte": "crop=iw/2:ih:0:0",
      "credito": "Vídeo: NASA, misión STS-71 (dominio público)"},
 ]
