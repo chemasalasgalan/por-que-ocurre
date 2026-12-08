@@ -166,15 +166,17 @@ def mismo_precio(L, t, dur, ctx):
 
 
 def minimo(L, t, dur, ctx):
-    """12: para él, 100 yenes era lo mínimo con lo que una economía y una empresa pueden sostenerse."""
+    """12: para él, 100 yenes era lo mínimo con lo que una economía y una empresa pueden sostenerse.
+
+    Es su idea parafraseada, no una cita literal: va sin comillas (verificador, 8 dic)."""
     a = sale(prog(t, 0.05, 0.4))
     adulto(L, 400, 360, 1.0 * a, mezcla(PANEL, CIAN, 0.6))
     L.texto(400, 760, "Hirotake Yano", 40, mezcla(FONDO, GRIS, a), "black", literal=True)
     g = rebote(prog(t, 0.6, 0.45))
     L.caja(1180, 400, 1060 * g, 330 * g, relleno=PANEL, borde=AMARILLO, grosor=5, radio=40)
-    L.texto(1180, 330, "«100 yenes es lo mínimo", 50 * g, BLANCO, "black")
+    L.texto(1180, 330, "100 yenes es lo mínimo", 50 * g, BLANCO, "black")
     L.texto(1180, 400, "para que una economía", 50 * g, BLANCO, "black")
-    L.texto(1180, 470, "y una empresa se sostengan»", 50 * g, BLANCO, "black")
+    L.texto(1180, 470, "y una empresa se sostengan", 50 * g, BLANCO, "black")
     q = sale(prog(t, 2.5, 0.5))
     moneda(L, 1180, 670, 70 * q, "100", PLATA, sakura=True, tam=36)
 

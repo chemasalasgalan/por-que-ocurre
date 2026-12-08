@@ -13,12 +13,12 @@ from __future__ import annotations
 TEXTOS = {
     # --- con números («#» es cada cifra; el inglés las recoloca) --------------------
     "# años": "# years", "# cadenas de un dólar (EE. UU.)": "# US dollar store chains", "# cént.": "#¢",
-    "# céntimos": "# cents", "# de cada # clientes": "# out of # shoppers", "# tiendas en España": "# stores in Spain",
+    "# céntimos": "# cents", "# de cada # clientes": "# out of # shoppers", "# tiendas en España": "# stores in Spain", "más de # tiendas en España": "over # stores in Spain",
     "# yenes": "# yen",
     "más de #/#": "over #/#", "noviembre de #": "November #", "supermercado · España · #": "supermarket · Spain · #",
     "todo a # dólar": "everything $#", "todo a # yenes": "everything # yen", "todo a # €": "everything $#", "# €": "$#",
     "~# meses": "~# months", "≈ # productos": "≈ # products", "≈ # tiendas": "≈ # stores",
-    "«# yenes es lo mínimo": "“# yen is the minimum", "≈ # nuevas al mes": "≈ # new ones a month",
+    "# yenes es lo mínimo": "# yen is the minimum", "≈ # nuevas al mes": "≈ # new ones a month",
     # --- sin números -------------------------------------------------------------
     "Dollarama · último trimestre": "Dollarama · latest quarter", "a la venta": "for sale",
     "+ margen de la tienda": "+ the store's margin", "+ margen del fabricante": "+ the maker's margin",
@@ -62,7 +62,7 @@ TEXTOS = {
     "lo que se queda de cada venta": "what it keeps from each sale", "luz": "electricity", "margen": "margin",
     "margen alto": "high margins", "margen de la tienda": "the store's margin", "margen del fabricante": "the maker's margin",
     "mejores productos, que se vendían más": "better things that sold better", "mucho más margen": "a much bigger margin",
-    "más baja el precio»": "the lower the price”", "más pequeño": "make it smaller", "nace la cadena": "the chain is born",
+    "más baja el precio": "the lower the price", "más pequeño": "make it smaller", "nace la cadena": "the chain is born",
     "nadie compara": "nobody compares", "negocio de pescado": "fish business", "no es otra tienda": "it isn't another store",
     "no se mueve": "can't move", "no se piensa": "no second thought",
     "nunca sabes qué vas a encontrar": "you never know what you'll find", "o no se vende": "or don't sell it",
@@ -87,7 +87,7 @@ TEXTOS = {
     "todo, al mismo precio": "everything, one price", "transporte": "freight",
     "un enemigo muy peligroso": "a very dangerous enemy", "un precio único ahorra trabajo": "a single price saves work",
     "una sola moneda": "a single coin", "venta ambulante": "street seller", "vuelves la semana que viene": "you come back next week",
-    "y una empresa se sostengan»": "and a business can survive on”", "«cuanto más grande el pedido,": "“the bigger the order,",
+    "y una empresa se sostengan": "and a business can survive on", "cuanto más grande el pedido,": "the bigger the order,", "la lógica de Daiso": "Daiso's logic",
     "«total, es solo un euro»": "“eh, it's only a dollar”", "¿Cuánto debería costar esto?": "How much should this cost?",
     "¿Cómo ganan dinero?": "How do they make money?", "¿De dónde sale la mercancía?": "Where do the goods come from?",
     "¿Por qué el logo de": "Why did Salvador Dalí", "¿Por qué?": "Why?", "¿Sale demasiado caro?": "Too expensive to make?",

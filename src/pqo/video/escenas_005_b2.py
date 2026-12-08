@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 
 from .escenas_001 import globo, visto
-from .escenas_004_apertura import adulto, titulo
+from .escenas_004_apertura import titulo
 from .escenas_004_b1 import fabrica
 from .escenas_005_apertura import (MADERA, ORO, PANEL, PAPEL, ROSA, SURTIDO, TIPOS, cruz, dinero, etiqueta, local, lupa,
                                    producto, tienda)
@@ -232,13 +232,14 @@ def pedido(L, t, dur, ctx):
             L.caja(x, 720 - alto * p / 2, 140, alto * p, relleno=mezcla(ROJO, VERDE, i / 2), radio=12)
         L.texto(960, 770, "…menos cuesta cada unidad", 48, mezcla(FONDO, VERDE, sale(prog(t, 2.8, 0.4))), "black")
         return
+    # La frase es la lógica de Daiso contada por Tokyo Weekender, no palabras de Yano: sin comillas.
     a = sale(prog(t, r15, 0.4))
-    adulto(L, 400, 360, 1.0 * a, (60, 110, 140))
-    L.texto(400, 760, "Hirotake Yano", 40, mezcla(FONDO, GRIS, a), "black", literal=True)
+    tienda(L, 370, 400, 0.85 * rebote(prog(t, r15, 0.45)), "Daiso", (200, 50, 90))
+    L.texto(370, 700, "la lógica de Daiso", 40, mezcla(FONDO, GRIS, a), "black")
     g = rebote(prog(t, r15 + 0.4, 0.45))
     L.caja(1180, 360, 1040 * g, 260 * g, relleno=PANEL, borde=AMARILLO, grosor=5, radio=40)
-    L.texto(1180, 320, "«cuanto más grande el pedido,", 46 * g, BLANCO, "black")
-    L.texto(1180, 400, "más baja el precio»", 46 * g, BLANCO, "black")
+    L.texto(1180, 320, "cuanto más grande el pedido,", 46 * g, BLANCO, "black")
+    L.texto(1180, 400, "más baja el precio", 46 * g, BLANCO, "black")
     q = rebote(prog(t, r15 + 3.5, 0.45))
     L.caja(1180, 620, 760 * q, 100 * q, relleno=VERDE, radio=34)
     L.texto(1180, 620, "→ mejor calidad", 52 * q, FONDO, "black")
@@ -284,7 +285,7 @@ EFECTOS = [(2, 0.1, "toque"), (3, 1.4, "toque"), (3, 2.8, "toque2"), (4, 0.4, "i
 
 SILENCIOS = [(4, 0.4), (19, 0.3)]
 
-MOSTRAR = {"larri": "Larry", "rosi": "Rossy", "dolarama": "Dollarama"}
+MOSTRAR = {"larri": "Larry", "rosi": "Rossy", "dolarama": "Dollarama", "daiso": "Daiso"}
 
 CLAVES = {"clave": "amarillo", "suma": "amarillo", "margen": "naranja", "reves": "cian", "precio": "amarillo",
           "pequenos": "amarillo", "pequena": "amarillo", "gramos": "cian", "mililitros": "cian",
