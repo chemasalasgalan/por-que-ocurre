@@ -1,14 +1,14 @@
 {
   "idioma": "es",
   "textos_sin_traducir": [],
-  "duracion_s": 550.8,
+  "duracion_s": 550.73,
   "duracion_min": 9.18,
   "bloques": {
     "apertura": 64.17,
     "b1": 104.33,
-    "b2": 99.2,
-    "b3": 89.33,
-    "b4": 88.13,
+    "b2": 99.13,
+    "b3": 89.3,
+    "b4": 88.17,
     "b5": 105.63
   },
   "subtitulos": 441,
