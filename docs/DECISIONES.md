@@ -1,0 +1,10 @@
+# Decisiones
+
+| Fecha | Decisión | Motivo | Quién |
+| --- | --- | --- | --- |
+| 2026-12-08 | Claude sube los vídeos largos sin intervención de Chema («hazlo todo tú») | Reducir su trabajo manual | Chema |
+| 2026-12-07 | Subir el 002 en los dos canales y programar: ES dom 13 dic 17:00, EN lun 14 dic 15:00, un Short al día después | Rutina de publicación | Chema |
+| 2026-12-07 | Guion 002 con lo más interesante al principio | Retención | Chema |
+| 2026-12-07 | Tema del 002: imanes | Referencia con 662.000 visitas en canal pequeño | Chema |
+| 2026-12-07 | Higgsfield aparcado por coste | Sin gastos hasta que la retención lo justifique | Chema |
+| 2026-12-07 | Integración en main autorizada para docs y CLAUDE.md | Autonomía | Chema |
