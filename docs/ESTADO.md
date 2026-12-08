@@ -8,7 +8,7 @@ Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?
 ## Estado actual
 - Vídeo 001 (la Tierra gira) publicado el 6 dic (ES) y el 7 dic (EN). ES: 55 visualizaciones; Short «Vas a 1.600 km/h…» con 240 visualizaciones y 39 % visto. Canal ES: 5 suscriptores (8 dic).
 - Vídeo 002 (imanes) subido y programado: ES DDrK5-cETVY el 13 dic 17:00; EN 3ZWrSm5TC4w el 14 dic 15:00. Shorts ES del 14 al 17 dic (17:00) y EN del 15 al 18 dic (15:00).
-- Vídeo 004 (Chupa Chups y Dalí): producido en ES y EN (~8,5 min), con 3 miniaturas y 4 Shorts por idioma. Subida y programación: ES dom 20 dic 17:00, EN lun 21 dic 15:00; Shorts ES 21–24 dic 17:00 y EN 22–25 dic 15:00.
+- Vídeo 004 (Chupa Chups y Dalí) subido y programado (8 dic): ES veVx-Q_sqfY el dom 20 dic 17:00, lista «Historias de marcas»; EN xT7wo0wZVcU el lun 21 dic 15:00, lista «Brand Stories». Shorts ES 21–24 dic 17:00 (dali, arriba, caja, tabaco) y EN 22–25 dic 15:00, todos con enlace al largo en la descripción. Verificador pasado después de subir (sigue privado): ver su veredicto en ERRORES/DECISIONES.
 - Vídeo 003 (Sagrada Familia): guion guardado; pasa al final de la cola por decisión de Chema.
 - Cola: 005 colado por monetización, «¿Cómo ganan dinero las tiendas de todo a un euro?»; reserva: «¿Por qué existe la inflación?».
 
@@ -17,6 +17,7 @@ Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?
 - [ ] 9 dic: primera lectura de datos del 001 frente a los umbrales del manual (Claude)
 - [ ] 13 dic tras el estreno: prueba A/B de miniaturas, comentario fijado y «Vídeo relacionado» en los Shorts del 002 ES; 14 dic lo mismo en EN (Claude; aviso programado)
 - [ ] Producir el 005 (tiendas de todo a un euro) para el 27 dic (Claude, sin preguntar)
+- [ ] 20 dic tras el estreno del 004 ES: prueba A/B con miniaturas b y c, comentario fijado (publicacion.txt) y «Vídeo relacionado» en sus 4 Shorts; 21 dic lo mismo en EN (Claude; aviso programado)
 - [ ] Tras cada estreno: prueba A/B, comentario fijado y «Vídeo relacionado» en los Shorts (Claude)
 
 ## Próximos pasos

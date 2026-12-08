@@ -2,6 +2,12 @@
 
 | Fecha | Incidente | Causa | Regla nueva |
 | --- | --- | --- | --- |
+| 2026-12-08 | El 004 se subió sin pasar el verificador | La regla se añadió a CLAUDE.md desde otra sesión mientras se subía | Leer CLAUDE.md justo antes de subir; si ya está subido, verificar mientras siga privado y corregir antes del estreno |
+| 2026-12-08 | `file_upload` falla dentro de `browser_batch` | Limitación de la herramienta | Llamarlo suelto, un trozo por llamada |
+| 2026-12-08 | Al navegar a la URL de subida se perdían las funciones JS de ayuda | La página se recarga | Abrir subidas con «Crear» → «Subir vídeos»; los ayudantes y `window.__trozos` sobreviven |
+| 2026-12-08 | El botón de configuración avanzada no se encontraba por texto | Su texto visible es «Mostrar más» | Usar `#toggle-button` |
+| 2026-12-08 | La categoría no cambiaba con clic por JS | El desplegable necesita un clic real | `find` + clic en «Educación»; idioma sí funciona por JS |
+| 2026-12-08 | Al programar salía «Aún estamos comprobando tu contenido» | Comprobación de derechos en curso | Pulsar «Entendido»: el vídeo queda programado igual |
 | 2026-12-08 | Wikimedia devolvió 429 al bajar planos | Muchas descargas seguidas | `planos.py` reintenta y, con `--video`, solo baja los planos de ese vídeo |
 | 2026-12-08 | Falló la publicación de Shorts en `entregas` | Dos flujos empujaron a la vez | El push reintenta hasta 5 veces con rebase |
 | 2026-12-08 | El plano de la Mir venía en pantalla partida | Vídeo original con dos vistas | `PLANOS_REALES` admite «recorte» (filtro de ffmpeg) |
