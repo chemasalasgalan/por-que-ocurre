@@ -47,7 +47,7 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install "kokoro>=0.9.4" soundfile numpy scipy pillow PyYAML pytest faster-whisper
       - name: Planos reales
-        run: python herramientas/planos.py
+        run: python herramientas/planos.py --video "${{ inputs.video }}"
       - name: Producir
         run: |
           I="${{ inputs.idioma || 'es' }}"; SUF=""; [ "$I" != "es" ] && SUF="-$I"

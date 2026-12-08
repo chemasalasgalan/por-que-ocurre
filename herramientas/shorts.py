@@ -114,8 +114,42 @@ SHORTS_EN_002 = {
                    salida="How the Earth's dynamo works, in the full video."),
 }
 
-SHORTS = {"001": SHORTS_001, "002": SHORTS_002}
-SHORTS_EN = {"001": SHORTS_EN_001, "002": SHORTS_EN_002}
+SHORTS_004 = {
+    "dali": dict(bloque="b3", desde=2, hasta=7,
+                 gancho=["Dalí dibujó", "un logo de caramelos"],
+                 entrada="El pintor de los relojes blandos diseñó el logotipo de un caramelo.",
+                 salida="Por qué un caramelo necesitaba a Dalí, en el vídeo completo."),
+    "arriba": dict(bloque="b3", desde=10, hasta=14,
+                   gancho=["El truco de Dalí", "para vender caramelos"],
+                   entrada="El mejor consejo de Dalí no fue el dibujo.",
+                   salida="La historia completa del caramelo con palo, en el vídeo."),
+    "caja": dict(bloque="b2", desde=7, hasta=13,
+                 gancho=["Por qué los caramelos", "están junto a la caja"],
+                 entrada="Los caramelos junto a la caja no están ahí por casualidad.",
+                 salida="Quién inventó este truco, en el vídeo completo."),
+    "tabaco": dict(bloque="b4", desde=8, hasta=11,
+                   gancho=["El caramelo que", "sustituyó al tabaco"],
+                   entrada="Un entrenador cambió el cigarrillo por un caramelo con palo.",
+                   salida="Del espacio al banquillo, la historia completa en el vídeo."),
+}
+
+SHORTS_EN_004 = {
+    "dali": dict(gancho=["Dalí designed", "a candy logo"],
+                 entrada="The melting clocks painter designed a lollipop logo.",
+                 salida="Why a lollipop needed Dalí, in the full video."),
+    "arriba": dict(gancho=["Dalí's trick", "to sell candy"],
+                   entrada="Dalí's best advice wasn't the drawing.",
+                   salida="The full story of the lollipop, in the video."),
+    "caja": dict(gancho=["Why candy sits", "next to the checkout"],
+                 entrada="The candy by the checkout isn't there by accident.",
+                 salida="Who came up with this trick, in the full video."),
+    "tabaco": dict(gancho=["The lollipop that", "replaced cigarettes"],
+                   entrada="A football coach swapped his cigarette for a lollipop.",
+                   salida="From space to the bench, the full story in the video."),
+}
+
+SHORTS = {"001": SHORTS_001, "002": SHORTS_002, "004": SHORTS_004}
+SHORTS_EN = {"001": SHORTS_EN_001, "002": SHORTS_EN_002, "004": SHORTS_EN_004}
 
 
 def fondo_vertical() -> Image.Image:

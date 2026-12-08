@@ -4,6 +4,11 @@ name: Planos reales
 # para elegir qué segundos se usan. No usa claves ni servicios de pago.
 on:
   workflow_dispatch:
+    inputs:
+      video:
+        description: "Vídeo (vacío: todos los planos)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -18,7 +23,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg
-          python herramientas/planos.py --hojas out
+          V="${{ inputs.video }}"
+          python herramientas/planos.py --hojas out ${V:+--video "$V"}
           ls -la out recursos/planos
       - name: Publicar en la rama entregas
         env:
