@@ -1,0 +1,22 @@
+{
+  "short": "cerebro",
+  "duracion_s": 38.24,
+  "menos_de_60_s": true,
+  "alineacion_de_palabras": "reconocedor de voz en 8 de 8 líneas; proporcional en el resto",
+  "escenas": [
+    "apaga",
+    "super_vs",
+    "lo_quieres",
+    "vuelve"
+  ],
+  "texto": [
+    "Un precio único hace algo curioso con nuestro cerebro: apaga la comparación.",
+    "En el supermercado miras etiquetas, comparas marcas y haces cuentas.",
+    "En una tienda de todo a un euro, ya sabes lo que cuesta todo antes de entrar.",
+    "Así que dejas de preguntarte cuánto cuesta, y empiezas a preguntarte si lo quieres.",
+    "Y casi todo, a un euro, parece que merece la pena.",
+    "A estas cadenas les interesa que vuelvas mucho, aunque cada vez gastes poco.",
+    "Entras a por algo que necesitas, y sales con dos cosas que no tenías pensadas.",
+    "Y la otra arma de estas tiendas, en el vídeo completo."
+  ]
+}
