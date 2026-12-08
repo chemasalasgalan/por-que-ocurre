@@ -283,4 +283,8 @@ CLAVES = {"cerebro": "cian", "comparacion": "cian", "quieres": "amarillo", "euro
 
 PLANOS = {7: (1.1, 960, 700)}
 
-PLANOS_REALES = []
+PLANOS_REALES = [
+    {"linea": 2, "dura": 4.0, "archivo": "Supermarket_Grocery_Products_(13083756734).webm", "desde": 3.5,
+     "credito": "Vídeo: USDA, Lance Cheung (dominio público)",
+     "credito_en": "Footage: USDA, Lance Cheung (public domain)"},
+]
