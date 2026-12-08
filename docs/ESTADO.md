@@ -3,7 +3,7 @@
 Actualizado: 2026-12-08
 
 ## Ahora mismo
-- En curso desde el 8 dic, 15:40 (hora de Madrid): montaje final del 005 en ES y EN, con las correcciones del verificador (#49), y sus 8 Shorts. Después, la subida a YouTube programada: ES el 27 dic a las 17:00 y EN el 28 dic a las 15:00.
+- En curso desde el 8 dic, 18:50 (hora de Madrid): Shorts del 005 (el de «cerebro» se colgó instalando paquetes y se ha relanzado) y su subida programada, uno al día desde el 28 dic.
 
 ## Objetivo
 Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?» por vídeo. Monetizan con el Programa de Socios de YouTube (anuncios) y, más adelante, patrocinios.
@@ -17,7 +17,7 @@ Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?
 
 ## Pendientes
 - [x] 8 dic: el repositorio es público desde ese día (Actions gratis, con runners de 4 núcleos: el montaje completo baja de ~55 a ~22 min).
-- [ ] 005 (tiendas de todo a un euro): guion, escenas, miniaturas y Shorts en main (#44). Planos reales en la rama `planos-005` (supermercado USDA y portacontenedores, CC BY). Falta elegir el segundo del portacontenedores, montar, verificar y subir. Estreno: 27 dic (ES) y 28 dic (EN).
+- [x] 005 (tiendas de todo a un euro): verificador «no listo» → corregido (#49), miniatura A en dólares (#50) y subido el 8 dic. ES MGouL4dFOLM el dom 27 dic a las 17:00 («Historias de marcas»); EN qS0Oer_CnRs el lun 28 dic a las 15:00 («Brand Stories»). Pantalla final al 004 de cada idioma. Faltan los 4 Shorts por idioma.
 - [ ] **9 dic (prioridad, aprobado por Chema el 8 dic):** en YouTube Studio, curva de retención del Short del 001 «Vas a 1.600 km/h…» (240 visualizaciones, 39 % visto): en qué segundo se van. Con eso, rehacer el gancho de los 4 Shorts del 002 en los dos idiomas (`shorts.py`, flujo Shorts) y sustituir los programados antes de que salga el primero (ES rana 14 dic 17:00; EN 15 dic 15:00), con las mismas fechas. Anotar el dato y la regla nueva en el Manual YouTube (Claude)
 - [ ] 9 dic: primera lectura de datos del 001 frente a los umbrales del manual (Claude)
 - [ ] 13 dic tras el estreno: prueba A/B de miniaturas, comentario fijado y «Vídeo relacionado» en los Shorts del 002 ES; 14 dic lo mismo en EN (Claude; aviso programado)
