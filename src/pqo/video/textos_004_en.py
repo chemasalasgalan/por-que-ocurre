@@ -8,7 +8,7 @@ from __future__ import annotations
 TEXTOS = {
     # --- con números -------------------------------------------------------
     "# · San Petersburgo": "# · Saint Petersburg", "#.ª generación": "generation #", "< # hora": "< # hour",
-    "febrero de #": "February #", "más de # países": "over # countries",
+    "febrero de #": "February #", "en # años": "in # years", "más de # países": "over # countries",
     # --- sin números -------------------------------------------------------
     "Bernat hizo lo contrario": "Bernat did the opposite", "Compra por impulso": "Impulse buying",
     "El truco: dónde estaba el caramelo": "The trick: where the candy was", "España": "Spain",
@@ -37,7 +37,8 @@ TEXTOS = {
     "millones de euros (aprox.)": "million euros (approx.)", "naranja": "orange", "no se gasta nunca?": "never runs out?",
     "pagando…": "paying…", "palo de madera": "wooden stick", "países": "countries", "pegajosas": "hands",
     "pensado para…": "designed for…", "principios de los años sesenta": "the early sixties",
-    "puntos de venta en España": "shops in Spain", "rojo y negro: no llamaba la atención": "red and black: it didn't stand out",
+    "puntos de venta en España": "shops in Spain", "puntos de venta": "shops",
+    "una peseta cada uno": "one peseta each", "la norma de los tenderos": "the shopkeepers' rule", "rojo y negro: no llamaba la atención": "red and black: it didn't stand out",
     "se pierde": "it gets lost", "se puede compartir": "you can share it",
     "se puede guardar un momento": "you can put it down for a bit", "se ve desde lejos": "visible from far away",
     "sin tiempo para pensarlo": "no time to think", "un caramelo con palo": "a lollipop",
@@ -57,10 +58,10 @@ CLAVES = {
                  "choopa": "naranja", "choops": "naranja", "million": "amarillo", "sticky": "naranja",
                  "genius": "cian", "lollipop": "naranja"},
     "b1": {"sticky": "naranja", "stick": "amarillo", "fork": "cian", "kids": "cian", "1958": "amarillo",
-           "gol": "cian", "strawberry": "naranja", "handle": "amarillo", "scale": "amarillo"},
+           "gol": "cian", "peseta": "naranja", "handle": "amarillo", "scale": "amarillo"},
     "b2": {"radio": "cian", "choopa": "naranja", "choops": "naranja", "chupar": "naranja", "round": "amarillo",
            "register": "amarillo", "checkout": "amarillo", "kids": "cian", "child's": "cian", "impulse": "amarillo",
-           "wrapper": "amarillo", "1964": "amarillo", "1967": "amarillo"},
+           "wrapper": "amarillo", "five": "amarillo", "1967": "amarillo"},
     "b3": {"dali": "amarillo", "1969": "amarillo", "daisy": "amarillo", "top": "amarillo", "yellow": "amarillo",
            "red": "naranja", "dollars": "cian", "flower": "amarillo", "fortune": "cian", "sell": "naranja"},
     "b4": {"countries": "amarillo", "space": "cian", "mir": "cian", "orbit": "cian", "football": "naranja",

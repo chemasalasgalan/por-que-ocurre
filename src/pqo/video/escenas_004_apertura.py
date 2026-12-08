@@ -168,7 +168,7 @@ def titulo(L: Lienzo, t, texto, y=130, tam=74, color=BLANCO, ini=0.0):
 
 # --- escenas ---------------------------------------------------------------
 def junto_caja(L, t, dur, ctx):
-    """1-2: el logotipo que ves junto a la caja; una flor amarilla con letras rojas."""
+    """1-2: el logotipo que ves junto a la caja: una margarita genérica y un garabato rojo, nunca letras ni el logo real."""
     caja_registradora(L, 560, 560, 1.0, 0.5 + 0.5 * math.sin(ctx.T * 3))
     r2 = ctx.rel(2)
     # expositor con piruletas al lado de la caja
@@ -266,5 +266,6 @@ PLANOS = {9: (1.12, 900, 700)}
 
 PLANOS_REALES = [
     {"linea": 1, "dura": 3.6, "archivo": "Supermarket_Grocery_Products_(13083756734).webm", "desde": 4.2,
-     "credito": "Vídeo: USDA, Lance Cheung (dominio público)"},
+     "credito": "Vídeo: USDA, Lance Cheung (dominio público)",
+     "credito_en": "Footage: USDA, Lance Cheung (public domain)"},
 ]

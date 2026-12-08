@@ -98,8 +98,8 @@ def altura(L, t, dur, ctx):
 
 
 def impulso(L, t, dur, ctx):
-    """12-15: la compra por impulso: barato, visible, al alcance; nadie dice que no; hoy, todos los súper."""
-    r13, r14, r15 = ctx.rel(13), ctx.rel(14), ctx.rel(15)
+    """12-13: la compra por impulso: barato, visible, al alcance; nadie dice que no."""
+    r13 = ctx.rel(13)
     titulo(L, t, "Compra por impulso", 140, 72, AMARILLO)
     cosas = [("barato", AMARILLO), ("visible", CIAN), ("al alcance", NARANJA), ("al pagar", VERDE)]
     for i, (s, c) in enumerate(cosas):
@@ -110,22 +110,31 @@ def impulso(L, t, dur, ctx):
     if t > r13:
         q = sale(prog(t, r13, 0.4))
         L.texto(960, 610, "sin tiempo para pensarlo", 50, mezcla(FONDO, BLANCO, q), "black")
-    if t > r14:
-        q = sale(prog(t, r14, 0.4))
-        L.texto(960, 700, "de los primeros en hacerlo con un dulce para niños", 40, mezcla(FONDO, GRIS, q), "extrabold")
+
+
+def norma(L, t, dur, ctx):
+    """14-15: no inventó la idea, pero la hizo norma con los tenderos; hoy, la zona de caja de todos los súper."""
+    r15 = ctx.rel(15)
+    a = sale(prog(t, 0.05, 0.4))
+    caja_registradora(L, 560, 470, 1.1 * a)
+    g = rebote(prog(t, 0.5, 0.45))
+    for i in range(3):
+        piruleta(L, 820 + i * 80, 430 - 20 * i, 0.7 * g)
+    L.caja(1420, 430, 660 * a, 110 * a, relleno=PANEL, borde=CIAN, grosor=4, radio=30)
+    L.texto(1420, 430, "la norma de los tenderos", 44 * a, CIAN, "black")
     if t > r15:
-        g = rebote(prog(t, r15, 0.4))
-        L.caja(960, 770, 900 * g, 90 * g, relleno=PANEL, borde=AMARILLO, grosor=4, radio=30)
-        L.texto(960, 770, "hoy: la zona de caja", 46 * g, AMARILLO, "black")
+        q = rebote(prog(t, r15, 0.4))
+        L.caja(960, 760, 900 * q, 90 * q, relleno=PANEL, borde=AMARILLO, grosor=4, radio=30)
+        L.texto(960, 760, "hoy: la zona de caja", 46 * q, AMARILLO, "black")
 
 
 def espana(L, t, dur, ctx):
-    """16-18: 1964, 300.000 puntos de venta; 1959, las patentes; 1967, la gran fábrica."""
+    """16-18: en cinco años, 300.000 puntos de venta; 1959, las patentes; 1967, la gran fábrica."""
     r17, r18 = ctx.rel(17), ctx.rel(18)
     a = sale(prog(t, 0.05, 0.4))
-    L.texto(520, 220, "1964", 90, mezcla(FONDO, AMARILLO, a), "black", literal=True)
+    L.texto(520, 220, "en 5 años", 80, mezcla(FONDO, AMARILLO, a), "black")
     contador(L, 520, 420, 300_000 * sale(prog(t, 0.3, 1.4)), 110, BLANCO)
-    L.texto(520, 520, "puntos de venta en España", 40, mezcla(FONDO, GRIS, a), "extrabold")
+    L.texto(520, 520, "puntos de venta", 40, mezcla(FONDO, GRIS, a), "extrabold")
     if t > r17:
         p = sale(prog(t, r17, 0.4))
         L.caja(1380, 300, 640 * p, 150 * p, relleno=PANEL, radio=30)
@@ -154,7 +163,7 @@ def envoltorio(L, t, dur, ctx):
 
 
 ESCENAS = [(1, agencia, "impacto"), (3, jingle, "barrido"), (7, mostrador, "barrido"), (10, altura, "barrido"),
-           (12, impulso, "barrido"), (16, espana, "barrido"), (19, envoltorio, "silbido")]
+           (12, impulso, "barrido"), (14, norma, "barrido"), (16, espana, "barrido"), (19, envoltorio, "silbido")]
 
 EFECTOS = [(2, 0.2, "toque"), (6, 0.1, "impacto"), (9, 0.1, "impacto"), (15, 0.2, "toque2"), (17, 0.1, "toque"),
            (18, 0.2, "toque"), (20, 0.1, "impacto")]
@@ -163,11 +172,12 @@ SILENCIOS = [(20, 0.4)]
 
 CLAVES = {"radio": "cian", "chupa": "naranja", "chups": "naranja", "chupar": "naranja", "redondo": "amarillo",
           "caja": "amarillo", "registradora": "amarillo", "ninos": "cian", "nino": "cian", "impulso": "amarillo",
-          "envoltorio": "amarillo", "1964": "amarillo", "1967": "amarillo"}
+          "envoltorio": "amarillo", "cinco": "amarillo", "1967": "amarillo"}
 
-PLANOS = {14: (1.12, 960, 700), 18: (1.15, 1380, 700)}
+PLANOS = {18: (1.15, 1380, 700)}
 
 PLANOS_REALES = [
     {"linea": 15, "dura": 4.0, "archivo": "Supermarket_Grocery_Products_(13083756734).webm", "desde": 124.0,
-     "credito": "Vídeo: USDA, Lance Cheung (dominio público)"},
+     "credito": "Vídeo: USDA, Lance Cheung (dominio público)",
+     "credito_en": "Footage: USDA, Lance Cheung (public domain)"},
 ]
