@@ -39,7 +39,7 @@ jobs:
       - name: Pruebas
         run: pytest -q
       - name: Planos reales
-        run: python herramientas/planos.py
+        run: python herramientas/planos.py --video "${{ inputs.video }}"
       - name: Producir
         run: |
           python herramientas/producir.py --video "${{ inputs.video }}" --bloque "${{ inputs.bloque }}" --salida out
