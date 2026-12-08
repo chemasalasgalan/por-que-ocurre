@@ -1,37 +1,39 @@
 [
- {
-  "archivo": "Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
-  "autor": "NASA, tripulación de la Expedición 29 de la ISS",
-  "licencia": "Dominio público (NASA)"
- },
- {
-  "archivo": "Thermite.webm",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Thermite.webm",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Thermite.webm",
-  "autor": "Bilovitskiy",
-  "licencia": "CC BY 4.0"
- },
- {
-  "archivo": "Supermarket_Grocery_Products_(13083756734).webm",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Supermarket_Grocery_Products_%2813083756734%29.webm",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Supermarket_Grocery_Products_(13083756734).webm",
-  "autor": "USDA, Lance Cheung",
-  "licencia": "Dominio público (obra del Gobierno de EE. UU.)"
- },
- {
-  "archivo": "Sts-71-mir-dock-2.ogv",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Sts-71-mir-dock-2.ogv",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Sts-71-mir-dock-2.ogv",
-  "autor": "NASA, misión STS-71",
-  "licencia": "Dominio público (NASA)"
- },
- {
-  "archivo": "Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse,_4k,_60fps.480p.webm",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse%2C_4k%2C_60fps.webm/Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse%2C_4k%2C_60fps.webm.480p.vp9.webm",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse,_4k,_60fps.webm",
-  "autor": "Jonathan Fielding",
-  "licencia": "CC BY 3.0 (Creative Commons Attribution, vía YouTube)"
- }
+  {
+    "archivo": "Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv",
+    "autor": "NASA, tripulación de la Expedición 29 de la ISS",
+    "licencia": "Dominio público (NASA)"
+  },
+  {
+    "archivo": "Thermite.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Thermite.webm",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Thermite.webm",
+    "autor": "Bilovitskiy",
+    "licencia": "CC BY 4.0"
+  },
+  {
+    "archivo": "Supermarket_Grocery_Products_(13083756734).webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Supermarket_Grocery_Products_%2813083756734%29.webm",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Supermarket_Grocery_Products_(13083756734).webm",
+    "autor": "USDA, Lance Cheung",
+    "licencia": "Dominio público (obra del Gobierno de EE. UU.)",
+    "no_usar_antes_de": 5.0,
+    "nota": "Los primeros 4,5 s son la cartela con el logotipo de USDA: no usar."
+  },
+  {
+    "archivo": "Sts-71-mir-dock-2.ogv",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Sts-71-mir-dock-2.ogv",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Sts-71-mir-dock-2.ogv",
+    "autor": "NASA, misión STS-71",
+    "licencia": "Dominio público (NASA)"
+  },
+  {
+    "archivo": "Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse,_4k,_60fps.480p.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse%2C_4k%2C_60fps.webm/Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse%2C_4k%2C_60fps.webm.480p.vp9.webm",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse,_4k,_60fps.webm",
+    "autor": "Jonathan Fielding",
+    "licencia": "CC BY 3.0 (Creative Commons Attribution, vía YouTube)"
+  }
 ]
