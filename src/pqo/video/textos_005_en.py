@@ -16,7 +16,7 @@ TEXTOS = {
     "# céntimos": "# cents", "# de cada # clientes": "# out of # shoppers", "# tiendas en España": "# stores in Spain",
     "# yenes": "# yen",
     "más de #/#": "over #/#", "noviembre de #": "November #", "supermercado · España · #": "supermarket · Spain · #",
-    "todo a # dólar": "everything $#", "todo a # yenes": "everything # yen", "todo a # €": "everything $#",
+    "todo a # dólar": "everything $#", "todo a # yenes": "everything # yen", "todo a # €": "everything $#", "# €": "$#",
     "~# meses": "~# months", "≈ # productos": "≈ # products", "≈ # tiendas": "≈ # stores",
     "«# yenes es lo mínimo": "“# yen is the minimum", "≈ # nuevas al mes": "≈ # new ones a month",
     # --- sin números -------------------------------------------------------------

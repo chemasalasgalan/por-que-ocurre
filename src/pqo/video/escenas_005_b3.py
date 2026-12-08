@@ -64,17 +64,22 @@ def pieza(L, x, y, w, h, color, texto, e=1.0, hueco=False):
 
 # --- escenas ---------------------------------------------------------------
 def dos_baldas(L, t, dur, ctx):
-    """1-3: no todo deja el mismo dinero: básicos que te hacen entrar y caprichos con mucho más margen."""
+    """1-3: no todo deja el mismo dinero: básicos que te hacen entrar y caprichos con mucho más margen.
+
+    Las dos baldas, vacías y con el mismo precio, están desde el primer segundo: es el arranque
+    del Short «margen» y no puede empezar con la pantalla vacía."""
     r2, r3 = ctx.rel(2), ctx.rel(3)
     titulo(L, t, "No todo deja el mismo dinero", 120, 64, BLANCO)
+    for i, (x, r, tipos) in enumerate(((540, r2, BASICOS), (1380, r3, CAPRICHOS))):
+        llenar = sale(prog(t, r, 1.4)) if t > r else 0.0
+        estanteria(L, x, 470, 640, 400, rebote(prog(t, 0.05 + 0.2 * i, 0.45)), 2, i, llenar, *tipos)
+        etiqueta(L, x, 212, "1 €", 46, AMARILLO, sale(prog(t, 0.45 + 0.2 * i, 0.4)), literal=False)
     if t > r2:
         p = sale(prog(t, r2, 0.4))
-        estanteria(L, 540, 470, 640, 400, 1.0, 2, 0, sale(prog(t, r2, 1.4)), *BASICOS)
         L.texto(540, 720, "te hacen entrar", 50, mezcla(FONDO, CIAN, p), "black")
         L.texto(540, 770, "limpieza · papel · comida", 34, mezcla(FONDO, GRIS, p), "extrabold")
     if t > r3:
         p = sale(prog(t, r3, 0.4))
-        estanteria(L, 1380, 470, 640, 400, 1.0, 2, 1, sale(prog(t, r3, 1.4)), *CAPRICHOS)
         L.texto(1380, 720, "mucho más margen", 50, mezcla(FONDO, AMARILLO, p), "black")
         L.texto(1380, 770, "fiesta · temporada · regalo", 34, mezcla(FONDO, GRIS, p), "extrabold")
 
