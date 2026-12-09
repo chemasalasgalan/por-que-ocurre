@@ -2,6 +2,8 @@
 
 | Fecha | Incidente | Causa | Regla nueva |
 | --- | --- | --- | --- |
+| 2026-12-09 | La pantalla final importada de un vídeo apuntaba al vídeo que se iba a borrar | «Importar de un vídeo» copia el vídeo concreto | Al sustituir un vídeo, revisar pantalla final y descripción de los que lo enlazan antes de borrar el viejo |
+| 2026-12-09 | Un rótulo con el logo de la USDA salía en el primer segundo del 004 y hacia el 5:46 del 005 | El plano del supermercado empieza con 4,5 s de cartela y `desde` caía dentro | `fuentes.json` lleva `no_usar_antes_de` y `tests/test_planos_reales.py` falla si un `desde` queda por debajo; al usar un plano real, mirar sus primeros fotogramas |
 | 2026-12-08 | La unión del 005 falló en el último paso | `miniaturas_005.py` no aceptaba el idioma que le pasa el montaje (`out <idioma>`) | Cada `miniaturas_NNN.py` acepta `(salida, idioma)`; probarlo con `python herramientas/miniaturas_NNN.py /tmp/x es` antes de montar |
 | 2026-12-08 | La «Prueba de entorno» fallaba en cada push desde las 03:06 | El borrador del 003 (10,2 min, mínimo 18) entró en main; nadie miró el CI rojo | Un guion parado lleva `estado: aparcado` (avisa sin fallar). Mirar el CI tras cada merge |
 | 2026-12-08 | El Short «margen» del 005 empezaba con ~9 s de escena vacía | La escena dibujaba las estanterías desde la línea 2, y el Short añade una frase de entrada | Revisar la hoja de cada Short: el primer fotograma ya tiene que enseñar algo. Las escenas donde empieza un Short dibujan desde el segundo 0 |
