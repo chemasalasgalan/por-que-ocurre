@@ -3,6 +3,7 @@
 Actualizado: 2026-12-09
 
 ## Ahora mismo
+- Regla nueva de Shorts (9 dic, con la curva del 001): gancho entero desde el fotograma 0, el dato en la primera frase, cada frase añade algo, nada de repetir el gancho y menos de 35 s.
 - Nada en curso (cierre del 9 dic). Todo lo producido hasta el 005 está subido y programado en los dos canales.
 - Miniaturas (8 dic, decisión de Chema): todos los vídeos llevan la miniatura fotorrealista que él genera en ChatGPT (mismo hombre y estilo que el 001), no las dibujadas, con prueba A/B de 3 variantes de su imagen (`recursos/miniaturas/foto-NNN-{a,b,c}.jpg` y `foto-NNN-en-{a,b,c}.jpg`: original, más contraste con viñeta, marco amarillo). Las versiones en inglés las hace Claude en el ChatGPT de Chema desde Chrome. Studio deja montar la prueba A/B en vídeos programados.
 
@@ -20,7 +21,8 @@ Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?
 ## Pendientes
 - [x] 8 dic: el repositorio es público desde ese día (Actions gratis, con runners de 4 núcleos: el montaje completo baja de ~55 a ~22 min).
 - [x] 005 (tiendas de todo a un euro): verificado, subido y programado con sus 8 Shorts (9 dic).
-- [ ] **9 dic (prioridad, aprobado por Chema el 8 dic):** en YouTube Studio, curva de retención del Short del 001 «Vas a 1.600 km/h…» (240 visualizaciones, 39 % visto): en qué segundo se van. Con eso, rehacer el gancho de los 4 Shorts del 002 en los dos idiomas (`shorts.py`, flujo Shorts) y sustituir los programados antes de que salga el primero (ES rana 14 dic 17:00; EN 15 dic 15:00), con las mismas fechas. Anotar el dato y la regla nueva en el Manual YouTube (Claude)
+- [x] 9 dic: orden N.º 1 hecha. Shorts del 002 rehechos (#52) y sustituidos con las mismas fechas: ES TGVzDbF3v9I (14), A3PvZ9hHaz8 (15), sDwloW4jIHM (16), sbYzQrWePd4 (17) a las 17:00; EN QCSY9Z1x2bw (15), rfeRKtcUTWo (16), Gq8N0srwZtI (17), CQttfn_kE2A (18) a las 15:00. Los 8 antiguos, en privado.
+- [ ] Antes del 21 dic: volver a montar y sustituir los 8 Shorts del 004 con la regla nueva (gancho desde el fotograma 0, sin rodeos, menos de 35 s); después, los 8 del 005 antes del 28 dic (Claude)
 - [ ] 9 dic: primera lectura de datos del 001 frente a los umbrales del manual (Claude)
 - [ ] 13 dic tras el estreno: prueba A/B de miniaturas, comentario fijado y «Vídeo relacionado» en los Shorts del 002 ES; 14 dic lo mismo en EN (Claude; aviso programado)
 - [ ] 27 dic tras el estreno del 005 ES: comentario fijado y «Vídeo relacionado» en sus 4 Shorts; 28 dic lo mismo en EN (Claude; aviso programado)
