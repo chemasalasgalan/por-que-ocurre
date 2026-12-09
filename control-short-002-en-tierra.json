@@ -1,21 +1,18 @@
 {
   "short": "tierra",
-  "duracion_s": 36.7,
+  "duracion_s": 27.58,
   "menos_de_60_s": true,
-  "alineacion_de_palabras": "reconocedor de voz en 8 de 9 líneas; proporcional en el resto",
+  "alineacion_de_palabras": "reconocedor de voz en 5 de 6 líneas; proporcional en el resto",
   "escenas": [
     "imposible",
     "dinamo"
   ],
   "texto": [
-    "The Earth is a magnet. But not like the one on your fridge.",
-    "The center of the Earth is mostly iron, yes.",
+    "The Earth is a magnet, but no magnet could survive at its center.",
     "But its outer core is liquid iron at somewhere between four thousand five hundred and five thousand five hundred degrees.",
-    "Far above iron's Curie temperature of 770 degrees.",
     "At that temperature, no piece of iron can keep its domains lined up.",
     "A permanent magnet at the center of the Earth would lose its magnetism instantly.",
     "So where does the Earth's magnetic field come from?",
-    "From motion.",
-    "How the Earth's dynamo works, in the full video."
+    "The answer, in the full video."
   ]
 }
