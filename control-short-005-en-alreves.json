@@ -1,19 +1,18 @@
 {
   "short": "alreves",
-  "duracion_s": 33.2,
+  "duracion_s": 27.94,
   "menos_de_60_s": true,
-  "alineacion_de_palabras": "reconocedor de voz en 7 de 7 líneas; proporcional en el resto",
+  "alineacion_de_palabras": "reconocedor de voz en 6 de 6 líneas; proporcional en el resto",
   "escenas": [
     "al_reves",
     "encoger"
   ],
   "texto": [
-    "In a normal store, the price is what it costs to make, plus everyone's margin.",
+    "At the dollar store, the bottles are smaller on purpose.",
     "In a single-price store, the math runs backwards.",
     "The price is fixed before anything else, and everything has to fit underneath it.",
     "If a product is too expensive to make, there are two options: make it smaller, or don't sell it.",
     "That's why these stores have smaller bottles and packs with fewer units than the supermarket.",
-    "Some manufacturers even make those sizes specially for them.",
     "And the fine print on those prices, in the full video."
   ]
 }
