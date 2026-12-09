@@ -80,38 +80,41 @@ SHORTS_EN_001 = {
 }
 
 
+# Regla del 9 dic (curva del Short «cafe» del 001: aguanta hasta el segundo 4 y pierde 65 puntos entre el 4 y
+# el 17, mientras repite la idea del gancho): el dato sorprendente va en la primera frase, cada frase añade algo
+# nuevo, nada de rodeos ni de repetir el gancho, y el Short se queda por debajo de unos 35 s.
 SHORTS_002 = {
-    "rana": dict(bloque="b3", desde=11, hasta=14,
-                 gancho=["Un imán hizo", "flotar a una rana"],
-                 entrada="Esta rana está flotando de verdad, dentro de un imán.",
+    "rana": dict(bloque="b3", desde=11, hasta=14, saltar=[12],
+                 gancho=["Esta rana flota", "dentro de un imán"],
+                 entrada="Esta rana está viva, y está flotando dentro de un imán.",
                  salida="Por qué el agua huye de los imanes, en el vídeo completo."),
-    "gadolinio": dict(bloque="b4", desde=14, hasta=17,
+    "gadolinio": dict(bloque="b4", desde=14, hasta=16,
                       gancho=["Un metal que es imán", "solo en invierno"],
-                      entrada="Hay un metal que deja de ser magnético en un día templado.",
+                      entrada="Este metal es un imán en invierno, y en verano no.",
                       salida="Qué acaba de verdad con un imán, en el vídeo completo."),
-    "nevera": dict(bloque="b4", desde=29, hasta=36,
-                   gancho=["Tu imán de nevera", "esconde un truco"],
-                   entrada="Dale la vuelta a un imán de nevera y verás que no se sujeta.",
+    "nevera": dict(bloque="b4", desde=30, hasta=33,
+                   gancho=["Tu imán de nevera", "solo pega por un lado"],
+                   entrada="Dale la vuelta a un imán de nevera: no se pega. ¿Por qué?",
                    salida="De dónde saca un imán su fuerza, en el vídeo completo."),
-    "tierra": dict(bloque="b6", desde=7, hasta=13,
+    "tierra": dict(bloque="b6", desde=8, hasta=12, saltar=[9],
                    gancho=["El centro de la Tierra", "no puede ser un imán"],
-                   entrada="La Tierra es un imán. Pero no como el de tu nevera.",
-                   salida="Cómo funciona la dinamo de la Tierra, en el vídeo completo."),
+                   entrada="La Tierra es un imán, pero en su centro ningún imán sobreviviría.",
+                   salida="La respuesta, en el vídeo completo."),
 }
 
 SHORTS_EN_002 = {
-    "rana": dict(gancho=["A magnet made", "a frog float"],
-                 entrada="This frog is really floating, inside a magnet.",
+    "rana": dict(gancho=["This frog floats", "inside a magnet"],
+                 entrada="This frog is alive, and it's floating inside a magnet.",
                  salida="Why water runs away from magnets, in the full video."),
     "gadolinio": dict(gancho=["A metal that's a magnet", "only in winter"],
-                      entrada="There's a metal that stops being magnetic on a mild day.",
+                      entrada="This metal is a magnet in winter, and in summer it isn't.",
                       salida="What really finishes off a magnet, in the full video."),
-    "nevera": dict(gancho=["Your fridge magnet", "hides a trick"],
-                   entrada="Flip a fridge magnet over and it won't hold.",
+    "nevera": dict(gancho=["Your fridge magnet", "only sticks on one side"],
+                   entrada="Flip a fridge magnet over: it won't stick. Why?",
                    salida="Where a magnet gets its strength, in the full video."),
     "tierra": dict(gancho=["The Earth's center", "can't be a magnet"],
-                   entrada="The Earth is a magnet. But not like the one on your fridge.",
-                   salida="How the Earth's dynamo works, in the full video."),
+                   entrada="The Earth is a magnet, but no magnet could survive at its center.",
+                   salida="The answer, in the full video."),
 }
 
 SHORTS_004 = {
@@ -242,7 +245,8 @@ def preparar(nombre: str, simulado: bool, idioma: str = "es", video: str = "001"
         LZ.TRADUCCION.update(T.TEXTOS)
         claves, mostrar = T.CLAVES[cfg["bloque"]], T.MOSTRAR
     todas = [l.strip() for l in (guiones / archivo).read_text(encoding="utf-8").splitlines() if l.strip()]
-    tramo = list(range(cfg["desde"], cfg["hasta"] + 1))
+    saltar = set(cfg.get("saltar", []))      # líneas del tramo que no se dicen (rodeos)
+    tramo = [n for n in range(cfg["desde"], cfg["hasta"] + 1) if n not in saltar]
     # lo que se dice, en orden; los números de línea del bloque se conservan para que las escenas encajen
     frases = ([cfg["entrada"]] if cfg["entrada"] else []) + [todas[n - 1] for n in tramo] + [cfg["salida"]]
     numeros = ([0] if cfg["entrada"] else []) + tramo + [10_000]
@@ -269,7 +273,7 @@ def preparar(nombre: str, simulado: bool, idioma: str = "es", video: str = "001"
     previas = [e for e in E.ESCENAS if e[0] <= cfg["desde"]]
     escenas = [{"linea": previas[-1][0], "f": previas[-1][1], "fx": previas[-1][2], "ini": 0.0}]
     for linea, f, fx in E.ESCENAS:
-        if cfg["desde"] < linea <= cfg["hasta"]:
+        if cfg["desde"] < linea <= cfg["hasta"] and linea not in saltar:
             escenas.append({"linea": linea, "f": f, "fx": fx, "ini": momento(linea) - 0.12})
     for j, e in enumerate(escenas):
         e["fin"] = escenas[j + 1]["ini"] if j + 1 < len(escenas) else dur
@@ -308,10 +312,11 @@ def fotograma(T, P):
 
     # gancho fijo arriba
     texto_centrado(d, 150, MARCA[P.idioma], 40, mezcla(FONDO, CIAN, 0.9), "extrabold", sombra=False)
-    g = rebote(prog(T, 0.0, 0.45))
+    # entero desde el fotograma 0: es lo que se ve en el feed al decidir si quedarse (el 64 % pasaba de largo)
+    g = 1 + 0.08 * (1 - sale(prog(T, 0.0, 0.35)))
     l1, l2 = P.cfg["gancho"]
-    texto_centrado(d, 300, l1, 96 * max(g, 0.05), BLANCO)
-    texto_centrado(d, 420, l2, 96 * max(g, 0.05), AMARILLO)
+    texto_centrado(d, 300, l1, 96 * g, BLANCO)
+    texto_centrado(d, 420, l2, 96 * g, AMARILLO)
 
     subtitulos_verticales(d, P.grupos, T, P.claves)
 
