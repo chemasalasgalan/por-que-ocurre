@@ -13,7 +13,7 @@ Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?
 ## Estado actual
 - Vídeo 001 (la Tierra gira) publicado el 6 dic (ES) y el 7 dic (EN). ES: 55 visualizaciones; Short «Vas a 1.600 km/h…» con 240 visualizaciones y 39 % visto. Canal ES: 5 suscriptores (8 dic).
 - Vídeo 002 (imanes) subido y programado: ES DDrK5-cETVY el 13 dic 17:00; EN 3ZWrSm5TC4w el 14 dic 15:00. Shorts ES del 14 al 17 dic (17:00) y EN del 15 al 18 dic (15:00).
-- Vídeo 004 (Chupa Chups y Dalí): vuelto a montar y a subir el 8-9 dic para quitar el rótulo de la USDA que asomaba en el primer segundo. ES P1_vzYcM7aI el dom 20 dic a las 17:00 («Historias de marcas»); EN d0gQt16_zGU el lun 21 dic a las 15:00 («Brand Stories»). Shorts ES del 21 al 24 dic (17:00) y EN del 22 al 25 dic (15:00), ya enlazados a los vídeos nuevos. Borradas las versiones anteriores (2yKiqRbzep8, 9QRgOld2dGA, veVx-Q_sqfY, xT7wo0wZVcU). Siguen en privado, sin borrar, los Shorts «caja» antiguos xxesibaitLw y 3LzNWbQtvVk.
+- Vídeo 004 (Chupa Chups y Dalí): vuelto a montar y a subir el 8-9 dic para quitar el rótulo de la USDA que asomaba en el primer segundo. ES P1_vzYcM7aI el dom 20 dic a las 17:00 («Historias de marcas»); EN d0gQt16_zGU el lun 21 dic a las 15:00 («Brand Stories»). Shorts ES del 21 al 24 dic (17:00) y EN del 22 al 25 dic (15:00), ya enlazados a los vídeos nuevos. Borradas las versiones anteriores (2yKiqRbzep8, 9QRgOld2dGA, veVx-Q_sqfY, xT7wo0wZVcU). 
 - Vídeo 005 (tiendas de todo a un euro): mismo arreglo del rótulo (salía hacia el 5:46). ES 8NtYQFCS3O4 el dom 27 dic a las 17:00; EN 1R10zcJje-4 el lun 28 dic a las 15:00. Pantalla final y descripción apuntan al 004 nuevo de cada idioma. Borradas las versiones anteriores (MGouL4dFOLM, qS0Oer_CnRs). Shorts ES del 28 al 31 dic a las 17:00 (bUbxrkGKV1k, 0mQkYj-11Mk, KetG0hqIE1M, r2vwYihrN_M) y EN del 29 dic al 1 ene a las 15:00 (dJYq11asa5Y, 7F-0rPzFMSM, WpGdzdkjbcs, 6EVOzHSW5Do).
 - Vídeo 003 (Sagrada Familia): guion guardado; pasa al final de la cola por decisión de Chema.
 - Cola: 005 colado por monetización, «¿Cómo ganan dinero las tiendas de todo a un euro?»; reserva: «¿Por qué existe la inflación?».
@@ -21,12 +21,14 @@ Dos canales de divulgación sin cara (ES y EN) que responden un «¿Por qué…?
 ## Pendientes
 - [x] 8 dic: el repositorio es público desde ese día (Actions gratis, con runners de 4 núcleos: el montaje completo baja de ~55 a ~22 min).
 - [x] 005 (tiendas de todo a un euro): verificado, subido y programado con sus 8 Shorts (9 dic).
-- [x] 9 dic: orden N.º 1 hecha. Shorts del 002 rehechos (#52) y sustituidos con las mismas fechas: ES TGVzDbF3v9I (14), A3PvZ9hHaz8 (15), sDwloW4jIHM (16), sbYzQrWePd4 (17) a las 17:00; EN QCSY9Z1x2bw (15), rfeRKtcUTWo (16), Gq8N0srwZtI (17), CQttfn_kE2A (18) a las 15:00. Los 8 antiguos, en privado.
-- [ ] Antes del 21 dic: volver a montar y sustituir los 8 Shorts del 004 con la regla nueva (gancho desde el fotograma 0, sin rodeos, menos de 35 s); después, los 8 del 005 antes del 28 dic (Claude)
-- [ ] 9 dic: primera lectura de datos del 001 frente a los umbrales del manual (Claude)
+- [x] 9 dic: orden N.º 1 hecha. Shorts del 002 rehechos (#52) y sustituidos con las mismas fechas: ES TGVzDbF3v9I (14), A3PvZ9hHaz8 (15), sDwloW4jIHM (16), sbYzQrWePd4 (17) a las 17:00; EN QCSY9Z1x2bw (15), rfeRKtcUTWo (16), Gq8N0srwZtI (17), CQttfn_kE2A (18) a las 15:00.
+- [x] 9 dic: Shorts del 004 rehechos (#53: regla nueva y primera escena ya dibujada en el fotograma 0) y sustituidos con las mismas fechas. ES axMAlCYqLt8 (21), Y8hW3jv1dwU (22), ODYiD41gC3s (23), EWdyCP2Npcc (24) a las 17:00; EN 0DlRDlWskUg (22), 6dMXWHTf4U4 (23), laCCfdCUU2I (24), jnElTH7Pw6s (25) a las 15:00.
+- [x] 9 dic (orden de Chema): borrado todo lo antiguo o sustituido. No queda ningún vídeo en privado en ningún canal; cada canal tiene 4 largos y 16 Shorts.
+- [ ] Antes del 28 dic: rehacer con la regla nueva los 8 Shorts del 005 (Claude)
+- [ ] Vídeo 006: aplazado por Chema el 9 dic; no empezar hasta que lo diga
+- [x] 9 dic, 21:45: datos del 001. ES largo: 86 visualizaciones, 4,1 h, 904 impresiones, CTR 2,1 %, media 3:52 (19 %), +5 suscriptores. EN largo: 15 visualizaciones, 1,1 h. Shorts ES: Everest 910 en 4 h 42 min con 83 % visto; reloj 289; «1.600 km/h» 309. Canal ES 7 suscriptores, EN 2. A mejorar: CTR y retención del largo.
 - [ ] 13 dic tras el estreno: prueba A/B de miniaturas, comentario fijado y «Vídeo relacionado» en los Shorts del 002 ES; 14 dic lo mismo en EN (Claude; aviso programado)
 - [ ] 27 dic tras el estreno del 005 ES: comentario fijado y «Vídeo relacionado» en sus 4 Shorts; 28 dic lo mismo en EN (Claude; aviso programado)
-- [ ] Vídeo 006: siguiente tema del Banco de temas (Claude, sin preguntar)
 - [ ] 20 dic tras el estreno del 004 ES: prueba A/B con miniaturas b y c, comentario fijado (publicacion.txt) y «Vídeo relacionado» en sus 4 Shorts; 21 dic lo mismo en EN (Claude; aviso programado)
 - [ ] Tras cada estreno: prueba A/B, comentario fijado y «Vídeo relacionado» en los Shorts (Claude)
 
