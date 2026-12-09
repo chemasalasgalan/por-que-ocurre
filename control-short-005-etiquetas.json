@@ -1,21 +1,20 @@
 {
   "short": "etiquetas",
-  "duracion_s": 41.5,
+  "duracion_s": 37.14,
   "menos_de_60_s": true,
-  "alineacion_de_palabras": "reconocedor de voz en 8 de 8 líneas; proporcional en el resto",
+  "alineacion_de_palabras": "reconocedor de voz en 7 de 7 líneas; proporcional en el resto",
   "escenas": [
     "ambulante",
     "etiquetas",
     "mismo_precio"
   ],
   "texto": [
-    "Esta es la historia de Jirotaque Yano, el japonés que lo puso todo a cien yenes.",
+    "Un japonés lo puso todo a cien yenes para no escribir etiquetas.",
     "En 1972 abrió su primer puesto, con la mercancía expuesta en una estantería de madera.",
     "Y entonces se encontró con un problema muy poco glamuroso: las etiquetas.",
     "Tenía muchísimos productos distintos, y ponerle a cada uno su precio le robaba demasiado tiempo.",
     "Así que tomó una decisión radical: todo a cien yenes, todo al mismo precio.",
     "En 1977 le puso nombre a su empresa: Daíso.",
-    "Cien yenes son una sola moneda. Pagas sin hacer cuentas.",
     "Por qué ese precio deja tanto dinero, en el vídeo completo."
   ]
 }
