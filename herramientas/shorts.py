@@ -38,6 +38,7 @@ from pqo.video.videos import VIDEOS  # noqa: E402
 
 W, H = 1080, 1920
 ESCENA_Y = 600            # franja de la escena 16:9, 1080 x 608
+ADELANTO = 1.5            # segundos que la primera escena lleva "en marcha" al empezar el Short
 SUB_Y = 1330              # subtítulos: por encima de la zona que tapa la interfaz de Shorts
 IDIOMA = "es"
 MARCA = {"es": "POR QUÉ OCURRE", "en": "WHY IT HAPPENS"}
@@ -117,37 +118,37 @@ SHORTS_EN_002 = {
                    salida="The answer, in the full video."),
 }
 
-SHORTS_004 = {
-    "dali": dict(bloque="b3", desde=2, hasta=7,
-                 gancho=["Dalí dibujó", "un logo de caramelos"],
-                 entrada="El pintor de los relojes blandos diseñó el logotipo de un caramelo.",
+SHORTS_004 = {   # regla del 9 dic: dato en la primera frase, sin rodeos, menos de 35 s
+    "dali": dict(bloque="b3", desde=2, hasta=7, saltar=[4, 5],
+                 gancho=["El logo de Chupa Chups", "lo dibujó Dalí"],
+                 entrada="El logo de Chupa Chups lo dibujó Salvador Dalí.",
                  salida="Por qué un caramelo necesitaba a Dalí, en el vídeo completo."),
-    "arriba": dict(bloque="b3", desde=10, hasta=14,
-                   gancho=["El truco de Dalí", "para vender caramelos"],
-                   entrada="El mejor consejo de Dalí no fue el dibujo.",
+    "arriba": dict(bloque="b3", desde=10, hasta=13,
+                   gancho=["Por qué el logo", "va arriba y no al lado"],
+                   entrada="El mejor consejo de Dalí no fue el dibujo: fue dónde ponerlo.",
                    salida="La historia completa del caramelo con palo, en el vídeo."),
-    "caja": dict(bloque="b2", desde=8, hasta=13,
+    "caja": dict(bloque="b2", desde=8, hasta=11,
                  gancho=["Por qué los caramelos", "están junto a la caja"],
-                 entrada="Los caramelos junto a la caja no están ahí por casualidad.",
+                 entrada="Los caramelos junto a la caja no están ahí por casualidad: alguien lo decidió.",
                  salida="Cómo un caramelo conquistó la caja, en el vídeo completo."),
-    "tabaco": dict(bloque="b4", desde=8, hasta=11,
-                   gancho=["El caramelo que", "sustituyó al tabaco"],
-                   entrada="Un entrenador cambió el cigarrillo por un caramelo con palo.",
+    "tabaco": dict(bloque="b4", desde=9, hasta=11,
+                   gancho=["El entrenador que cambió", "el tabaco por un caramelo"],
+                   entrada="Un entrenador cambió el cigarrillo por un caramelo con palo, y lo vio medio mundo.",
                    salida="Del espacio al banquillo, la historia completa en el vídeo."),
 }
 
 SHORTS_EN_004 = {
-    "dali": dict(gancho=["Dalí designed", "a candy logo"],
-                 entrada="The melting clocks painter designed a lollipop logo.",
-                 salida="Why a lollipop needed Dalí, in the full video."),
-    "arriba": dict(gancho=["Dalí's trick", "to sell candy"],
-                   entrada="Dalí's best advice wasn't the drawing.",
+    "dali": dict(gancho=["The Chupa Chups logo", "was drawn by Dalí"],
+                 entrada="The Choopa Choops logo was drawn by Salvador Dali.",
+                 salida="Why a lollipop needed Dali, in the full video."),
+    "arriba": dict(gancho=["Why the logo", "sits on top"],
+                   entrada="Dali's best advice wasn't the drawing: it was where to put it.",
                    salida="The full story of the lollipop, in the video."),
     "caja": dict(gancho=["Why candy sits", "next to the checkout"],
-                 entrada="The candy by the checkout isn't there by accident.",
+                 entrada="The candy by the checkout isn't there by accident: someone decided it.",
                  salida="How a lollipop took over the checkout, in the full video."),
-    "tabaco": dict(gancho=["The lollipop that", "replaced cigarettes"],
-                   entrada="A football coach swapped his cigarette for a lollipop.",
+    "tabaco": dict(gancho=["The coach who swapped", "cigarettes for a lollipop"],
+                   entrada="A football coach swapped his cigarette for a lollipop, and half the world saw it.",
                    salida="From space to the bench, the full story in the video."),
 }
 
@@ -294,6 +295,8 @@ def fotograma(T, P):
     k = max(i for i, e in enumerate(P.escenas) if e["ini"] <= T + 1e-9)
     e = P.escenas[k]
     t, dur = T - e["ini"], e["fin"] - e["ini"]
+    if k == 0:                               # la primera escena nace ya dibujada: el fotograma 0 no puede ir vacío
+        t, dur = t + ADELANTO, dur + ADELANTO
     zoom = 1 + 0.035 * (t / max(dur, 0.1)) + 0.09 * (1 - sale(prog(t, 0, 0.32)))
     L = Lienzo(zoom=zoom)
     estrellas(L, T)
