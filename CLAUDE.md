@@ -49,6 +49,8 @@ Este repositorio produce los vídeos de **Por Qué Ocurre** (español) y **Why I
 
 Nada llega a un usuario real (Google Play, YouTube, la web en producción, un correo) sin haberlo probado tal como lo va a usar él. Tardar más es aceptable; entregar sin probar, no.
 
+**Pruebas en proporción al riesgo (aclaración de Chema, 10 dic 2026):** los pasos de abajo son para lo que llega a usuarios y puede romperse (versiones de la app, vídeos, cambios de código o de datos de la web, correos). Lo trivial que no puede fallar (documentación, textos internos, ajustes menores) se hace sin pruebas extra y sin preguntar. Los lanzamientos (versión nueva en Google Play, ampliar testers, pasar a producción) llevan siempre el sí de Chema.
+
 1. Pruebas automáticas en verde.
 2. Prueba real del mismo archivo que se entrega: el vídeo y los Shorts exportados se revisan enteros (o un fotograma cada pocos segundos) con audio, subtítulos, textos y créditos antes de subirlos.
 3. Agente **verificador** de jas-tech con veredicto «listo».
