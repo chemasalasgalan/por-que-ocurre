@@ -45,6 +45,17 @@ Este repositorio produce los vídeos de **Por Qué Ocurre** (español) y **Why I
 - Las reglas de producción de escenas, planos reales y guiones están en `.claude/rules/` y se cargan solas al tocar esos archivos.
 - Antes de subir nada a YouTube, pasa el agente **verificador** de jas-tech y no subas si su veredicto es «no listo».
 
+## Cero errores (orden de Chema, 10 dic 2026)
+
+Nada llega a un usuario real (Google Play, YouTube, la web en producción, un correo) sin haberlo probado tal como lo va a usar él. Tardar más es aceptable; entregar sin probar, no.
+
+1. Pruebas automáticas en verde.
+2. Prueba real del mismo archivo que se entrega: el vídeo y los Shorts exportados se revisan enteros (o un fotograma cada pocos segundos) con audio, subtítulos, textos y créditos antes de subirlos.
+3. Agente **verificador** de jas-tech con veredicto «listo».
+4. Evidencia de cada paso en `docs/ESTADO.md` (enlace a la ejecución, captura o salida). Sin evidencia no se dice «hecho» ni «listo».
+
+Si algo no se puede probar, no se entrega: se avisa a Chema de qué falta y qué haría falta para probarlo. Cada fallo que llegue a un usuario se apunta en `docs/ERRORES.md` junto con la prueba automática nueva que lo habría detectado.
+
 ## Coordinación con el chat 0
 
 - Buzón `docs/ORDENES.md`, sección «Ahora mismo» de `docs/ESTADO.md` y cierre: como manda la skill `protocolo-sesion`.
