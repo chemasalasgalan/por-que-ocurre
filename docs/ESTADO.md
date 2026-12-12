@@ -3,6 +3,8 @@
 Actualizado: 2026-12-09
 
 ## Ahora mismo
+- 12 dic: prueba A/B del 002 rehecha en los dos canales con variantes de verdad distintas generadas en el ChatGPT de Chema (B: la rana flotando, «¡FLOTA!» / «IT FLOATS!»; C: imán con clips y zoom de flechitas, «¿DE DÓNDE SACA LA FUERZA?» / «WHERE DOES ITS POWER COME FROM?»). Archivos en recursos/miniaturas/foto-002-*.
+- Revisión del arranque del 002: la promesa de la miniatura («10 años sin pilas») llega a los 10 s, pero la rana, la imagen más llamativa, no aparece hasta el segundo 40 aprox. Regla para el 006 y siguientes: la imagen más fuerte del vídeo en los primeros 5 s.
 - Regla nueva de Shorts (9 dic, con la curva del 001): gancho entero desde el fotograma 0, el dato en la primera frase, cada frase añade algo, nada de repetir el gancho y menos de 35 s.
 - Nada en curso (cierre del 9 dic). Todo lo producido hasta el 005 está subido y programado en los dos canales.
 - Miniaturas (8 dic, decisión de Chema): todos los vídeos llevan la miniatura fotorrealista que él genera en ChatGPT (mismo hombre y estilo que el 001), no las dibujadas, con prueba A/B de 3 variantes de su imagen (`recursos/miniaturas/foto-NNN-{a,b,c}.jpg` y `foto-NNN-en-{a,b,c}.jpg`: original, más contraste con viñeta, marco amarillo). Las versiones en inglés las hace Claude en el ChatGPT de Chema desde Chrome. Studio deja montar la prueba A/B en vídeos programados.
