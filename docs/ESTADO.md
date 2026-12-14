@@ -3,7 +3,8 @@
 Actualizado: 2026-12-09
 
 ## Ahora mismo
-- 13 dic, tras el estreno del 002 ES (DDrK5-cETVY, público): prueba A/B «en curso» (unos 14 días), comentario fijado publicado y «Vídeo relacionado» → DDrK5-cETVY en sus 4 Shorts ES. El 14 dic a las 15:25 salta el aviso para hacer lo mismo en inglés (3ZWrSm5TC4w).
+- 13 dic, tras el estreno del 002 ES (DDrK5-cETVY, público): prueba A/B «en curso» (unos 14 días), comentario fijado publicado y «Vídeo relacionado» → DDrK5-cETVY en sus 4 Shorts ES.
+- 14 dic: lo mismo hecho en inglés (3ZWrSm5TC4w, público): A/B «en curso», comentario fijado y «Vídeo relacionado» en sus 4 Shorts EN. Primer dato del 002 ES a las 22 h: 4 visualizaciones, CTR 20 % (pocas impresiones aún), media 8:20 de 21:29.
 - 12 dic: prueba A/B del 002 rehecha en los dos canales con variantes de verdad distintas generadas en el ChatGPT de Chema (B: la rana flotando, «¡FLOTA!» / «IT FLOATS!»; C: imán con clips y zoom de flechitas, «¿DE DÓNDE SACA LA FUERZA?» / «WHERE DOES ITS POWER COME FROM?»). Archivos en recursos/miniaturas/foto-002-*.
 - Revisión del arranque del 002: la promesa de la miniatura («10 años sin pilas») llega a los 10 s, pero la rana, la imagen más llamativa, no aparece hasta el segundo 40 aprox. Regla para el 006 y siguientes: la imagen más fuerte del vídeo en los primeros 5 s.
 - Regla nueva de Shorts (9 dic, con la curva del 001): gancho entero desde el fotograma 0, el dato en la primera frase, cada frase añade algo, nada de repetir el gancho y menos de 35 s.
