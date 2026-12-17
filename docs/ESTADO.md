@@ -3,6 +3,7 @@
 Actualizado: 2026-12-09
 
 ## Ahora mismo
+- 17 dic, lectura del 002 a 4 días: ES (DDrK5-cETVY) 19 impresiones, CTR 15,8 %, 9 visualizaciones, media 8:29; tráfico: canal 44 %, búsqueda 22 %, Shorts relacionados 22 % (2 visualizaciones). EN (3ZWrSm5TC4w) 29 impresiones, CTR 10,3 %, media 1:37. YouTube casi no prueba los largos. Shorts ES del 002: Tierra 619 (851 en tiempo real, 58 % visto en sus primeras 3,5 h, el mejor arranque del canal), imán-calor 315, rana 230, nevera 172. Shorts EN del 002: rana 61, nevera 20, imán-calor 19.
 - 13 dic, tras el estreno del 002 ES (DDrK5-cETVY, público): prueba A/B «en curso» (unos 14 días), comentario fijado publicado y «Vídeo relacionado» → DDrK5-cETVY en sus 4 Shorts ES.
 - 14 dic: lo mismo hecho en inglés (3ZWrSm5TC4w, público): A/B «en curso», comentario fijado y «Vídeo relacionado» en sus 4 Shorts EN. Primer dato del 002 ES a las 22 h: 4 visualizaciones, CTR 20 % (pocas impresiones aún), media 8:20 de 21:29.
 - 12 dic: prueba A/B del 002 rehecha en los dos canales con variantes de verdad distintas generadas en el ChatGPT de Chema (B: la rana flotando, «¡FLOTA!» / «IT FLOATS!»; C: imán con clips y zoom de flechitas, «¿DE DÓNDE SACA LA FUERZA?» / «WHERE DOES ITS POWER COME FROM?»). Archivos en recursos/miniaturas/foto-002-*.
