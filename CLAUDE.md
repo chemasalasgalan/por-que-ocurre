@@ -2,6 +2,10 @@
 
 Este repositorio produce los vídeos de **Por Qué Ocurre** (español) y **Why It Happens** (inglés). Pertenece al **Proyecto 1** (canales de YouTube y redes sociales) de la cartera JAS Tech. Lee esto y `docs/ESTADO.md` antes de tocar nada.
 
+## Canal de monigotes (nuevo, 19 dic 2026)
+
+Tercer canal del Proyecto 1: historias reales contadas con un monigote propio (Nico, nombre provisional; la bufanda, las gafas y la cartera no cambian nunca). El personaje está en `src/pqo/monigote/personaje.py` y el banco y los guiones en `guiones-monigote/BANCO.md`. Inglés como idioma principal y versión española. Público de 13 años en adelante: nunca se marca como contenido para niños. Mismas reglas de fuentes, verificador y aprobación que los otros canales.
+
 ## Objetivo y reglas de negocio
 
 - **Monetizar es lo principal.** Cada vídeo tiene que ser mejor que el anterior en gancho, retención y empaquetado.
