@@ -1,0 +1,24 @@
+"""El personaje se dibuja sin errores en todas sus poses, caras, sombreros y direcciones."""
+from PIL import Image, ImageDraw
+
+from pqo.monigote.personaje import CARAS, POSES, SOMBREROS, dibujar
+
+
+def test_todas_las_combinaciones_dibujan():
+    img = Image.new("RGB", (600, 600), "white")
+    d = ImageDraw.Draw(img)
+    for pose in POSES:
+        for cara in CARAS:
+            for mira in (1, -1):
+                pts = dibujar(d, 300, 560, 40, pose, cara, mira=mira)
+                assert 0 < pts["cabeza"][1] < 560
+    for s in SOMBREROS:
+        dibujar(d, 300, 560, 40, sombrero=s)
+
+
+def test_pies_en_el_suelo():
+    img = Image.new("RGB", (600, 600), "white")
+    d = ImageDraw.Draw(img)
+    for pose in POSES:
+        pts = dibujar(d, 300, 500, 40, pose)
+        assert abs(max(pts["pierna_i"][1], pts["pierna_d"][1]) - 500) < 10
