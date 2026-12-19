@@ -47,7 +47,7 @@ Fuentes: NPR, 16 nov 2017 (https://www.npr.org/sections/thetwo-way/2017/11/16/56
 
 **Hook:** HIS WAR ENDED / IN 1974
 
-> This soldier kept fighting World War Two until 1974. Hiroo Onoda was sent to Lubang, a small island in the Philippines, at the end of 1944. His orders: never give up. The war ended in 1945. Leaflets told him so; he thought they were tricks. He stayed in the jungle for almost 29 years, and his war cost lives on the island too. In 1974 a young Japanese traveller found him, but Onoda still refused. He would only obey his commander. So his old commander flew to the island and gave the order in person.
+> This soldier kept fighting World War Two until 1974. Hiroo Onoda was sent to Lubang, in the Philippines, in 1944, with one order: never give up. The war ended in 1945. Leaflets said so; he thought they were tricks. He stayed in the jungle for almost 29 years, and his war cost lives on the island too. In 1974 a young traveller found him. Onoda still refused: only his commander could stop him. So his old commander flew in and gave the order in person.
 
 Fuentes: Wikipedia (https://en.wikipedia.org/wiki/Hiroo_Onoda); AP, enero de 2014 (https://news.yahoo.com/japan-39-last-wwii-straggler-dies-91-073541136.html); HistoryNet.
 
