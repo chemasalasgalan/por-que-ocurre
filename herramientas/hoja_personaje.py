@@ -1,6 +1,6 @@
-"""Hoja de personaje de Nico y una maqueta de Short, para revisarlas antes de producir.
+"""Hoja de personaje de La Bufanda Cuenta y una maqueta de Short, para revisarlas antes de producir.
 
-Uso: python3 herramientas/hoja_personaje.py --salida /tmp/nico
+Uso: python3 herramientas/hoja_personaje.py --salida /tmp/bufanda
 """
 from __future__ import annotations
 
@@ -12,7 +12,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
-from pqo.monigote.personaje import CARAS, dibujar  # noqa: E402
+from dataclasses import replace
+from pqo.monigote.personaje import CARAS, POSES, dibujar  # noqa: E402
 
 S = 3
 FUENTE = RAIZ / "recursos" / "fuentes" / "Inter-Black.otf"
@@ -40,8 +41,8 @@ def hoja(salida: Path):
     W, H = 1920, 1080
     img, d = lienzo(W, H, (246, 241, 230))
     d.rectangle([0, 0, W * S, 120 * S], fill=(34, 40, 52))
-    d.text((60 * S, 60 * S), "NICO · hoja de personaje (v1)", font=f(52 * S), fill=(255, 255, 255), anchor="lm")
-    d.text((W * S - 60 * S, 60 * S), "bufanda + gafas + cartera = siempre iguales",
+    d.text((60 * S, 60 * S), "LA BUFANDA CUENTA · personaje (v2)", font=f(52 * S), fill=(255, 255, 255), anchor="lm")
+    d.text((W * S - 60 * S, 60 * S), "la bufanda roja es el sello: siempre igual",
            font=f(30 * S, False), fill=(242, 176, 44), anchor="rm")
     # fila 1: poses
     poses = ["de_pie", "senala", "camina", "corre", "encoge", "piensa", "brazos_arriba"]
@@ -63,7 +64,7 @@ def hoja(salida: Path):
                                     ("soldado", "preocupado"), ("pirata", "risa")]):
         dibujar(d, (1400 + i * 112) * S, 1020 * S, 30 * S, "de_pie", cara, sombrero=s_)
     out = reducir(img)
-    out.save(salida / "nico-hoja.png")
+    out.save(salida / "bufanda-hoja.png")
 
 
 def fondo_via(d, W, H):
@@ -95,18 +96,18 @@ def short(salida: Path):
     W, H = 1080, 1920
     img, d = lienzo(W, H, (0, 0, 0))
     fondo_via(d, W, H)
-    dibujar(d, 540 * S, 1330 * S, 120 * S, "senala", "picaro", sombrero="revisor", mira=-1)
-    texto_borde(d, (540 * S, 1520 * S), "20 SECONDS EARLY", f(92 * S), bw=10 * S)
+    dibujar(d, 600 * S, 1330 * S, 115 * S, replace(POSES["senala"], bufanda=0.7), "picaro", sombrero="revisor", mira=-1)
+    texto_borde(d, (540 * S, 1520 * S), "20 SEGUNDOS ANTES", f(92 * S), bw=10 * S)
     # gancho arriba, como en nuestros Shorts
     d.rounded_rectangle([60 * S, 180 * S, 1020 * S, 420 * S], radius=36 * S, fill=(20, 20, 24))
-    texto_borde(d, (540 * S, 255 * S), "A TRAIN LEFT EARLY.", f(64 * S), relleno=(255, 255, 255), bw=0)
-    texto_borde(d, (540 * S, 345 * S), "JAPAN SAID SORRY.", f(64 * S), relleno=(242, 176, 44), bw=0)
-    reducir(img).save(salida / "nico-short-maqueta.jpg", quality=90)
+    texto_borde(d, (540 * S, 255 * S), "UN TREN SALIÓ ANTES.", f(64 * S), relleno=(255, 255, 255), bw=0)
+    texto_borde(d, (540 * S, 345 * S), "Y JAPÓN PIDIÓ PERDÓN.", f(64 * S), relleno=(242, 176, 44), bw=0)
+    reducir(img).save(salida / "bufanda-short-maqueta.jpg", quality=90)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--salida", default="/tmp/nico")
+    ap.add_argument("--salida", default="/tmp/bufanda")
     a = ap.parse_args()
     out = Path(a.salida)
     out.mkdir(parents=True, exist_ok=True)

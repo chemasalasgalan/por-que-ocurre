@@ -1,4 +1,4 @@
-"""Personaje propio del canal de historias con monigotes.
+"""Personaje propio del canal «La Bufanda Cuenta».
 
 «Nico» (nombre provisional): cabeza redonda con un rizo en lo alto, gafas
 redondas, bufanda mostaza con dos puntas y una cartera de cuero cruzada.
@@ -20,6 +20,10 @@ NEGRO = (24, 24, 28)
 PIEL = (250, 248, 242)
 MOSTAZA = (242, 176, 44)
 MOSTAZA_OSC = (196, 132, 24)
+# la bufanda: rojo tomate con dos rayas crema y flecos (el sello del canal)
+BUFANDA = (228, 62, 44)
+BUFANDA_OSC = (168, 36, 30)
+RAYA = (252, 238, 212)
 CUERO = (138, 86, 48)
 CUERO_OSC = (98, 58, 30)
 
@@ -192,7 +196,8 @@ def dibujar(d: ImageDraw.ImageDraw, x: float, suelo: float, r: float,
            fill=NEGRO, width=int(w * 0.4))
     for (gx, gy) in ojos:
         if cara.ojos == "punto":
-            _elipse(d, gx, gy, r * 0.075, r * 0.1, fill=NEGRO)
+            _elipse(d, gx, gy, r * 0.09, r * 0.115, fill=NEGRO)
+            _elipse(d, gx + r * 0.03, gy - r * 0.04, r * 0.028, r * 0.028, fill=PIEL)
         elif cara.ojos == "grande":
             _elipse(d, gx, gy, r * 0.12, r * 0.15, fill=NEGRO)
             _elipse(d, gx + r * 0.04, gy - r * 0.05, r * 0.035, r * 0.035, fill=PIEL)
@@ -226,26 +231,24 @@ def dibujar(d: ImageDraw.ImageDraw, x: float, suelo: float, r: float,
         d.arc([bx_ - r * 0.18, by_ - r * 0.02, bx_ + r * 0.18, by_ + r * 0.22], 200, 340,
               fill=NEGRO, width=int(w * 0.5))
 
-    # bufanda (encima del cuello) con dos puntas que ondean hacia atrás
+    # bufanda: cuello grueso de dos vueltas, una punta corta delante y una
+    # cola larga que ondea detrás (con viento se estira en horizontal)
     sx, sy = cuello[0], cuello[1] - r * 0.02
-    nudo = [(sx - r * 0.42, sy - r * 0.14), (sx + r * 0.42, sy - r * 0.14),
-            (sx + r * 0.38, sy + r * 0.16), (sx - r * 0.38, sy + r * 0.16)]
-    _poligono(d, nudo, MOSTAZA, NEGRO, w * 0.55)
     on = pose.bufanda
-    for k, lar in ((0, 1.0), (1, 0.8)):
-        base = (sx - r * 0.3 * mira, sy + r * 0.05)
-        ang = (160 - 50 * on - k * 18) * -mira if on else (15 + k * 12) * -mira
-        p1 = _p(*base, ang, r * 0.55 * lar)
-        p2 = _p(*p1, ang + 12 * mira * (1 if k else -1), r * 0.5 * lar)
-        wt = r * 0.2
-        a = math.radians(ang)
-        nx, ny = math.cos(a) * wt, -math.sin(a) * wt
-        pts = [(base[0] - nx, base[1] - ny), (p1[0] - nx * 0.9, p1[1] - ny * 0.9), p2,
-               (p1[0] + nx * 0.9, p1[1] + ny * 0.9), (base[0] + nx, base[1] + ny)]
-        _poligono(d, pts, MOSTAZA if k == 0 else MOSTAZA_OSC, NEGRO, w * 0.5)
-    _poligono(d, nudo, MOSTAZA, NEGRO, w * 0.55)
-    d.line([(sx - r * 0.38, sy + r * 0.01), (sx + r * 0.38, sy + r * 0.01)],
-           fill=MOSTAZA_OSC, width=int(w * 0.35))
+    atras = -mira
+    _cola(d, (sx + r * 0.25 * atras, sy + r * 0.02), atras * (32 + 60 * on),
+          r * (2.6 + 0.4 * on), r * 0.42, r * 0.18, atras * (70 - 40 * on), w)
+    _cola(d, (sx + r * 0.12 * mira, sy + r * 0.12), 6 * mira, r * 1.15, r * 0.38,
+          r * 0.05, mira * 14, w, corta=True)
+    cx0, cx1 = sx - r * 0.66, sx + r * 0.66
+    d.rounded_rectangle([cx0, sy - r * 0.4, cx1, sy + r * 0.28], radius=r * 0.26,
+                        fill=BUFANDA, outline=NEGRO, width=int(w * 0.6))
+    d.arc([cx0 + r * 0.05, sy - r * 0.45, cx1 - r * 0.05, sy + r * 0.02], 20, 160,
+          fill=BUFANDA_OSC, width=int(w * 0.45))
+    for k in range(-4, 5):                       # canalé del punto
+        xk = sx + k * r * 0.15
+        d.line([(xk, sy - r * 0.18), (xk, sy + r * 0.16)], fill=BUFANDA_OSC,
+               width=max(1, int(w * 0.22)))
 
     if sombrero:
         SOMBREROS[sombrero](d, cx, cy, r, w, mira)
@@ -254,6 +257,49 @@ def dibujar(d: ImageDraw.ImageDraw, x: float, suelo: float, r: float,
 
     puntos.update(cabeza=(cx, cy), mano_i=mano_i, mano_d=mano_d, cuello=cuello)
     return puntos
+
+
+def _cola(d, base, ang0, largo, ancho, amp, curva, w, corta=False):
+    """Punta de la bufanda: tira ondulada que se estrecha, con dos rayas y flecos."""
+    n = 28
+    pts, x, y = [], base[0], base[1]
+    paso = largo / n
+    for i in range(n + 1):
+        t = i / n
+        ang = ang0 + curva * t * t
+        if i:
+            x, y = _p(x, y, ang, paso)
+        pts.append((x, y, ang, t))
+    centro = []
+    for x, y, ang, t in pts:
+        a = math.radians(ang)
+        px, py = math.cos(a), -math.sin(a)          # perpendicular a la tira
+        o = amp * math.sin(t * math.tau * 1.15) * t
+        centro.append((x + px * o, y + py * o, px, py, t, ang))
+    def tramo(t0, t1, color):
+        izq, der = [], []
+        for x, y, px, py, t, _ in centro:
+            if t0 - 1e-9 <= t <= t1 + 1e-9:
+                hw = ancho * (1 - 0.18 * t) / 2
+                izq.append((x + px * hw, y + py * hw))
+                der.append((x - px * hw, y - py * hw))
+        if len(izq) > 1:
+            d.polygon(izq + der[::-1], fill=color)
+        return izq, der
+    izq, der = tramo(0, 1, BUFANDA)
+    for t0, t1 in ((0.70, 0.77), (0.84, 0.91)):
+        tramo(t0, t1, RAYA)
+    d.line(izq, fill=NEGRO, width=int(w * 0.55), joint="curve")
+    d.line(der, fill=NEGRO, width=int(w * 0.55), joint="curve")
+    d.line([izq[-1], der[-1]], fill=NEGRO, width=int(w * 0.55))
+    # flecos
+    x, y, px, py, t, ang = centro[-1]
+    hw = ancho * 0.41
+    for k in range(5):
+        f = -1 + k * 0.5
+        bx, by = x + px * hw * f, y + py * hw * f
+        ex, ey = _p(bx, by, ang + f * 8, ancho * 0.38)
+        d.line([(bx, by), (ex, ey)], fill=BUFANDA_OSC, width=max(2, int(w * 0.4)))
 
 
 # --- sombreros de época (la bufanda y las gafas no cambian) ---------------
