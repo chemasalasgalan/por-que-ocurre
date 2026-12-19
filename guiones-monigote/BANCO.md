@@ -1,6 +1,6 @@
-# Canal de monigotes: banco de historias
+# La Bufanda Cuenta: banco de historias
 
-Canal nuevo de historias reales contadas con el personaje propio (Nico, nombre provisional). Inglés como idioma principal y versión española con la misma animación. Lo aprobó Chema el 19 de diciembre de 2026.
+Canal nuevo de historias reales contadas con el personaje propio de la bufanda roja. Inglés como idioma principal y versión española con la misma animación. Lo aprobó Chema el 19 de diciembre de 2026.
 
 Reglas del banco:
 - Solo historias reales con fuente. Si las fuentes discrepan, se usa una fórmula que valga para todas. Lo dudoso se cuenta como dudoso («según varios testigos»).

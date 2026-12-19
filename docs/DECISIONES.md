@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 2026-12-19 | Nombre del canal: «La Bufanda Cuenta»; la bufanda pasa a ser el sello del personaje (roja, enorme, con cola que ondea) | Más icónico y con carisma | Chema |
 | 2026-12-19 | Canal nuevo de historias reales con monigotes y personaje propio: inglés como idioma principal y gemelo en español con la misma animación; nichos «historias reales con giro» y «Tu vida como…»; prueba de 2 semanas (4 Shorts y 1 largo; umbral de 10.000 visualizaciones de media en Shorts); público de 13 años en adelante, no infantil | Formato con muchos canales pequeños que despegan en 2026 y mejor pago en inglés (3,5-7 $ por 1.000 en largos); a Chema le parece más enganchante que Por Qué Ocurre | Chema |
 | 2026-12-19 | El canal de monigotes vive en este repositorio (`src/pqo/monigote/`, `guiones-monigote/`) y reutiliza voz, subtítulos, audio y flujos | Evitar duplicar la cadena de producción | Claude |
 | 2026-12-08 | Ritmo: 1 largo por semana por canal hasta tener 3 lecturas de retención; desde enero, 2 por semana si el 002 y el 004 cumplen los umbrales | Crecer más rápido hacia las 8.000 h sin caer en contenido repetitivo | Chema |
