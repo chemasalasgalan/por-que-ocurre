@@ -157,6 +157,9 @@ def rotulo(L, x, y, s, tam=60, color=AMARILLO, p=1.0, fondo=PANEL, literal=False
     if p <= 0.05:
         return
     w = L.ancho_texto(s, tam, "black", literal) + tam * 1.1
+    # los textos se pintan al final, encima de todo: los que quedan debajo de la placa se quitan
+    (ax, ay), (bx, by) = L._p(x - w * p / 2, y - tam * 0.83 * p), L._p(x + w * p / 2, y + tam * 0.83 * p)
+    L.textos[:] = [q for q in L.textos if not (ax < q[0] < bx and ay < q[1] < by)]
     L.caja(x, y, w * p, tam * 1.65 * p, relleno=fondo, borde=color, grosor=4, radio=tam * 0.4)
     L.texto(x, y, s, tam * p, color, "black", literal=literal)
 

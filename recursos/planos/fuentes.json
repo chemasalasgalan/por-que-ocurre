@@ -41,7 +41,9 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Crew_Earth_Observations_(4K).webm",
   "pagina": "https://commons.wikimedia.org/wiki/File:Crew_Earth_Observations_(4K).webm",
   "autor": "NASA Johnson",
-  "licencia": "Dominio público (NASA)"
+  "licencia": "Dominio público (NASA)",
+  "no_usar_antes_de": 6.4,
+  "nota": "Cartela al principio; no pasar de 59 s (logotipo)."
  },
  {
   "archivo": "International_Space_Station_Captures_Views_of_Hurricane_Lane.webm",

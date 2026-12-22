@@ -211,4 +211,6 @@ CLAVES = {"reloj": "amarillo", "sol": "amarillo", "ano": "amarillo", "luz": "ama
 
 PLANOS = {}
 
-PLANOS_REALES = []
+PLANOS_REALES = [{"linea": 13, "dura": 3.4, "archivo": "Aurora_Borealis_Pass_over_the_United_States_at_Night.ogv", "desde": 12.0,
+                  "credito": "Imagen: NASA / ISS, Expedición 29 (dominio público)",
+                  "credito_en": "Image: NASA / ISS, Expedition 29 (public domain)"}]
