@@ -179,6 +179,16 @@ class Lienzo:
                        (bx - punta * 0.55 * math.sin(ang), by + punta * 0.55 * math.cos(ang)),
                        (bx + punta * 0.55 * math.sin(ang), by - punta * 0.55 * math.cos(ang))], color)
 
+    def pegar(self, img: Image.Image, x, y):
+        """Pega una imagen RGBA centrada en (x, y), con la cámara; queda entre las formas ya dibujadas y las siguientes."""
+        px, py = self._p(x, y)
+        w, h = max(1, int(round(self._s(img.width) * S))), max(1, int(round(self._s(img.height) * S)))
+        g = img.resize((w, h), Image.BILINEAR)
+        ox, oy = int(px * S - w / 2), int(py * S - h / 2)
+        caja = (max(0, -ox), max(0, -oy), min(w, self.capa.width - ox), min(h, self.capa.height - oy))
+        if caja[2] > caja[0] and caja[3] > caja[1]:
+            self.capa.alpha_composite(g.crop(caja).convert("RGBA"), (max(0, ox), max(0, oy)))
+
     # --- texto ----------------------------------------------------------
     def texto(self, x, y, s, tam, color=BLANCO, peso="extrabold", ancla="mm", literal=False):
         if not literal:
