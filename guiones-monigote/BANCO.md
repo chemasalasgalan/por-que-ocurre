@@ -36,7 +36,7 @@ Reglas del banco:
 
 ## Guiones de los 4 Shorts (inglés, unos 30 segundos)
 
-### S1. 20 seconds early (versión publicada)
+### S1. 20 seconds early (publicado el 22 dic 2026: https://youtube.com/shorts/c9B5tnCfA1o)
 
 **Hook (on screen):** A TRAIN LEFT EARLY. / THEY APOLOGIZED.
 
