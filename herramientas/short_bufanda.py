@@ -85,6 +85,12 @@ def tarjeta_cierre(img, d, T, P):
     capa = Image.new("RGBA", img.size, (12, 14, 20, int(205 * k)))
     img.paste(Image.alpha_composite(img.convert("RGBA"), capa).convert("RGB"))
     d = ImageDraw.Draw(img)
+    # panel opaco detrás de la pregunta, para que no se mezcle con los textos de la última escena
+    panel = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(panel).rounded_rectangle([40 * S, 650 * S, 1040 * S, 1290 * S], radius=40 * S,
+                                            fill=(18, 20, 28, int(240 * k)))
+    img.paste(Image.alpha_composite(img.convert("RGBA"), panel).convert("RGB"))
+    d = ImageDraw.Draw(img)
     esc = 0.85 + 0.15 * k
     l1, l2 = P["cierre"]["pantalla"]
     texto(d, 540, 760, l1, 84 * esc, BLANCO, NEGRO, 10)
