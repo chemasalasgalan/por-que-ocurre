@@ -1,7 +1,7 @@
 {
   "short": "s1",
   "idioma": "en",
-  "duracion_s": 34.7,
+  "duracion_s": 29.38,
   "alineacion": "reconocedor de voz en 9 de 9 líneas; proporcional en el resto",
   "escenas": [
     [
@@ -9,35 +9,35 @@
       "salida"
     ],
     [
-      5.0,
+      4.260000000000001,
       "anden"
     ],
     [
-      9.1,
+      7.880000000000001,
       "reloj_previsto"
     ],
     [
-      13.3,
+      11.6,
       "reloj_real"
     ],
     [
-      16.03475,
+      13.652666666666667,
       "nadie"
     ],
     [
-      17.619999999999997,
+      14.9,
       "siguiente"
     ],
     [
-      19.979999999999997,
+      16.9,
       "disculpa"
     ],
     [
-      25.757666666666665,
+      21.9,
       "puertas"
     ],
     [
-      30.34,
+      25.559291666666663,
       "final"
     ]
   ],
