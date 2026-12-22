@@ -3,6 +3,7 @@
 Canal nuevo de historias reales contadas con el personaje propio de la bufanda roja. Inglés como idioma principal y versión española con la misma animación. Lo aprobó Chema el 19 de diciembre de 2026.
 
 Reglas del banco:
+- Junto a cada dato, la fuente que se ha abierto y lo dice; si una fuente no se puede abrir, sus datos no cuentan (lección del 22 dic).
 - Solo historias reales con fuente. Si las fuentes discrepan, se usa una fórmula que valga para todas. Lo dudoso se cuenta como dudoso («según varios testigos»).
 - Gancho en la primera frase y giro al final. Ninguna frase repite el gancho.
 - Público de 13 años en adelante. Sin violencia gráfica.
@@ -12,7 +13,7 @@ Reglas del banco:
 
 | N.º | Historia | Nicho | Estado |
 |---|---|---|---|
-| S1 | El tren que salió 20 segundos antes (Tsukuba Express, 2017) | 1 | Guion v1, verificado |
+| S1 | El tren que salió 20 segundos antes (Tsukuba Express, 2017) | 1 | Publicado en Scarf Tales (22 dic); datos de RNZ |
 | S2 | Hiroo Onoda, el soldado que siguió en guerra hasta 1974 | 1 | Guion v1, verificado |
 | S3 | Violet Jessop: Olympic, Titanic y Britannic | 1 | Guion v1, verificado |
 | S4 | Wojtek, el oso soldado del ejército polaco | 1 | Guion v1, verificado (la parte de la munición se cuenta como testimonio) |
@@ -35,13 +36,13 @@ Reglas del banco:
 
 ## Guiones de los 4 Shorts (inglés, unos 30 segundos)
 
-### S1. 20 seconds early
+### S1. 20 seconds early (versión publicada)
 
-**Hook (on screen):** A TRAIN LEFT EARLY. / JAPAN SAID SORRY.
+**Hook (on screen):** A TRAIN LEFT EARLY. / THEY APOLOGIZED.
 
-> In Japan, a train left twenty seconds early, and the company said sorry. November 2017, the Tsukuba Express, just north of Tokyo. The train was due to leave at 9:44 and 40 seconds. It left at 9:44 and 20. Nobody complained. The next train came four minutes later. But that same day, the company posted a formal apology for the "severe inconvenience". The real problem? The crew had closed the doors without checking the clock. In Japan, twenty seconds early still counts as a mistake.
+> In Japan, a train left twenty seconds early, and the company said sorry. November 2017, the Tsukuba Express, near Tokyo. The train was due to leave at 9:44 and 40 seconds. It left at 9:44 and 20. Nobody complained. But the company still apologized for the inconvenience. The real problem? The crew hadn't properly checked the departure time. For this company, twenty seconds early was still a mistake.
 
-Fuentes: NPR, 16 nov 2017 (https://www.npr.org/sections/thetwo-way/2017/11/16/564558279/after-tokyo-commuter-train-leaves-20-seconds-early-company-apologizes); RNZ, 17 nov 2017 (https://www.rnz.co.nz/news/world/344053/sincere-apologies-for-train-s-20-second-early-departure).
+Fuente abierta y que respalda cada dato: RNZ, 17 nov 2017, con información de la BBC (https://www.rnz.co.nz/news/world/344053/sincere-apologies-for-train-s-20-second-early-departure): 9:44:40 prevista y 9:44:20 real, Tsukuba Express en Minami Nagareyama (al norte de Tokio), ningún cliente se quejó, disculpa por las molestias, el personal no comprobó bien la hora de salida. El verificador (22 dic) quitó lo que solo constaba en NPR, que no se pudo abrir: el siguiente tren 4 minutos después, «that same day», «severe inconvenience» y el cierre de puertas.
 
 ### S2. The war that ended in 1974
 
