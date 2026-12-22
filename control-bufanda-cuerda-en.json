@@ -1,0 +1,61 @@
+{
+  "short": "cuerda",
+  "idioma": "en",
+  "duracion_s": 35.78,
+  "alineacion": "reconocedor de voz en 11 de 11 líneas; proporcional en el resto",
+  "escenas": [
+    [
+      0.0,
+      "gancho"
+    ],
+    [
+      2.76,
+      "cima"
+    ],
+    [
+      8.540000000000001,
+      "pierna"
+    ],
+    [
+      10.860000000000001,
+      "bajada"
+    ],
+    [
+      14.5,
+      "colgado"
+    ],
+    [
+      17.52,
+      "tiron"
+    ],
+    [
+      21.56,
+      "corte"
+    ],
+    [
+      24.551541666666665,
+      "grieta"
+    ],
+    [
+      27.70495833333333,
+      "arrastra"
+    ],
+    [
+      30.72,
+      "final"
+    ]
+  ],
+  "texto": [
+    "This climber cut the rope that was holding his partner.",
+    "Peru, 1985. Joe Simpson and Simon Yates had just climbed a twenty-thousand-foot peak.",
+    "On the way down, Joe fell and broke his leg.",
+    "So Simon lowered him down the mountain, three hundred feet at a time.",
+    "Then Joe went over a cliff and was left hanging in the air.",
+    "Simon couldn't see him or hear him, and he was slowly being pulled down too.",
+    "After more than an hour, he made a choice. He cut the rope.",
+    "Joe fell into a deep crevasse. Simon thought he was dead.",
+    "But Joe survived, and crawled for three days back to camp.",
+    "And Joe has always said he would have done the same.",
+    "What would you have done? Tell me in the comments."
+  ]
+}
