@@ -4,7 +4,7 @@ Este repositorio produce los vídeos de **Por Qué Ocurre** (español) y **Why I
 
 ## La Bufanda Cuenta (canal nuevo, 19 dic 2026)
 
-Tercer canal del Proyecto 1: historias reales contadas con un monigote propio cuyo sello es una bufanda roja enorme (cuello de dos vueltas, rayas crema, flecos y cola larga que ondea); la bufanda, las gafas y la cartera no cambian nunca. El personaje está en `src/pqo/monigote/personaje.py` y el banco y los guiones en `guiones-monigote/BANCO.md`. Inglés como idioma principal y versión española. Público de 13 años en adelante: nunca se marca como contenido para niños. Mismas reglas de fuentes, verificador y aprobación que los otros canales.
+Tercer canal del Proyecto 1: historias reales contadas con un monigote propio cuyo sello es una bufanda roja enorme (cuello de dos vueltas, rayas crema, flecos y cola larga que ondea); la bufanda, las gafas y la cartera no cambian nunca. El personaje está en `src/pqo/monigote/personaje.py` y el banco y los guiones en `guiones-monigote/BANCO.md`. Inglés como idioma principal en **Scarf Tales** (@ScarfTales, el antiguo Why It Happens, reconvertido el 22 dic 2026) y versión española (La Bufanda Cuenta, canal aún por crear). Público de 13 años en adelante: nunca se marca como contenido para niños. Mismas reglas de fuentes, verificador y aprobación que los otros canales.
 
 ## Objetivo y reglas de negocio
 
