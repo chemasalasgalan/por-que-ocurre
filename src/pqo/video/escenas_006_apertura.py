@@ -36,6 +36,11 @@ def mapa(L, x, y, w, k=0.0, marco=True):
     L.pegar(tierra.plano(1440, k).resize((int(w), int(w // 2)), 2).convert("RGBA"), x, y)
 
 
+def credito_mapa(L):
+    """Todas las escenas con el mar sin giro llevan este rótulo (verificador, 22 dic 2026)."""
+    L.texto(960, 860, "recreación propia · según el cálculo de W. Fraczek (Esri)", 32, (196, 206, 220), "semibold")
+
+
 def recorte(L, x, y, w, h, k, lon, lat, ancho_grados):
     """Trozo del mapa centrado en (lon, lat)."""
     img = tierra.plano(1440, k)
@@ -276,6 +281,7 @@ def el_mapa(L, t, dur, ctx):
         rotulo(L, 960, 440, "mira bien este mapa", 74, AMARILLO, rebote(prog(t, 0.5, 0.35)))
     else:
         rotulo(L, 960, 440, "UN CONTINENTE GIGANTE", 76, AMARILLO, rebote(prog(t, r8 + (dur - r8) * 0.6, 0.35)))
+        credito_mapa(L)
 
 
 ESCENAS = [(1, se_para, "impacto"), (2, tu_no, "barrido"), (3, disparado, "silbido"), (4, todo_sale, "barrido"),

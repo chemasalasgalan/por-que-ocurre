@@ -72,7 +72,7 @@ def crece(L, t, dur, ctx):
     if q > 0:
         eiffel(L, 1290, base - 518 * ESC - 220 * (1 - q), 312 * ESC)
         L.linea(1200, base - 518 * ESC, 1400, base - 518 * ESC, (255, 92, 92, 220), 6)
-        rotulo(L, 1560, 480, "una torre Eiffel de más", 46, NARANJA, q)
+        rotulo(L, 1560, 480, "casi una torre Eiffel", 46, NARANJA, q)
 
 
 def suelo_corte(L, sup=300):

@@ -5,7 +5,7 @@ import math
 
 from .escenas_001 import visto
 from .escenas_001_b4 import montana
-from .escenas_006_apertura import PANEL, esfera, figura, mapa, recorte, rotulo
+from .escenas_006_apertura import PANEL, credito_mapa, esfera, figura, mapa, recorte, rotulo
 from .escenas_006_b1 import AGUA, ROCA, casa
 from .lienzo import AMARILLO, BLANCO, CIAN, FONDO, GRIS, NARANJA, ROJO, VERDE, clamp, mezcla, prog, rebote, sale, suave
 
@@ -99,6 +99,7 @@ def condicion(L, t, dur, ctx):
 
 def se_marcha(L, t, dur, ctx):
     """8: el mar se va hacia los polos."""
+    credito_mapa(L)
     k = 0.62 * suave(prog(t, 0.3, dur * 0.95))
     mapa(L, 960, 440, 1240, k)
     for i in range(4):
@@ -120,12 +121,13 @@ def calculo(L, t, dur, ctx):
         mapa(L, 960, 400, 900, 1.0 * suave(q), marco=False)
         x = 510 + 900 * ((ctx.T * 0.6) % 1)
         L.linea(x, 178, x, 622, (94, 214, 255, 150), 6)
-    L.texto(960, 160, "recreación del cálculo de Witold Fraczek (Esri)", 32, BLANCO, "semibold")
+    L.texto(960, 160, "recreación propia del cálculo de Witold Fraczek (Esri)", 32, BLANCO, "semibold")
     rotulo(L, 960, 640, "parece otro planeta", 62, AMARILLO, rebote(prog(t, dur * 0.72, 0.35)))
 
 
 def dos_oceanos(L, t, dur, ctx):
     """10: un océano enorme en el norte y otro en el sur."""
+    credito_mapa(L)
     mapa(L, 960, 440, 1300, 1.0)
     rotulo(L, 960, 200, "océano del norte", 60, CIAN, rebote(prog(t, dur * 0.4, 0.35)))
     rotulo(L, 960, 700, "océano del sur", 60, CIAN, rebote(prog(t, dur * 0.72, 0.35)))
@@ -133,6 +135,7 @@ def dos_oceanos(L, t, dur, ctx):
 
 def norte(L, t, dur, ctx):
     """11: las tierras bajas de Siberia y del norte de Canadá, bajo el agua."""
+    credito_mapa(L)
     for i, (x, s, lon, lat, ini) in enumerate(((500, "Siberia", 95, 60, 0.12), (1420, "norte de Canadá", -100, 60, 0.45))):
         p = sale(prog(t, 0.05 + 0.15 * i, 0.4))
         k = suave(prog(t, dur * ini, dur * 0.35))
@@ -144,6 +147,7 @@ def norte(L, t, dur, ctx):
 
 def continente(L, t, dur, ctx):
     """12-13: sale a la luz el fondo del mar: un continente que da la vuelta al mundo."""
+    credito_mapa(L)
     r13 = ctx.rel(13)
     if t < r13:
         recorte(L, 960, 440, 1500, 640, suave(prog(t, 0.2, r13 * 0.8)), -25, 0, 110)
@@ -156,6 +160,7 @@ def continente(L, t, dur, ctx):
 
 def andando(L, t, dur, ctx):
     """14: en ese mapa podrías rodear la Tierra andando."""
+    credito_mapa(L)
     esfera(L, 960, 1010, 640, -20 - ctx.T * 16, 1.0, inclina=1.52)      # vista desde el polo: el borde es el ecuador
     paso = math.sin(ctx.T * 9)
     figura(L, 960, 270 + 5 * abs(paso), 1.0, 0.04 * paso, ctx.T, NARANJA)
