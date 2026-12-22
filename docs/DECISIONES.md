@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 2026-12-22 | Los largos de Por Qué Ocurre pasan a ser más cortos y ligeros, empezando por el 006, el 007 y el 008; los Shorts llevan miniatura propia; se prueba el 3D en La Bufanda | Los anteriores se le hacían pesados; el 001 se vio 3:52 de 19:50 | Chema |
 | 2026-12-22 | Scarf Tales: Claude produce la tanda de Shorts (Petrov, emús, Torre Eiffel, globos) y los programa en las fechas que vea mejor, siempre con el «listo» del verificador | «Haz los otros y deja programado unos cuantos para cuando tú veas»; vale para esta tanda | Chema |
 | 2026-12-22 | Todo lo antiguo de Why It Happens (ciencia) pasa a privado; en Scarf Tales solo queda lo de la bufanda | Coherencia del canal para quien llega desde los Shorts nuevos; reversible | Chema delegó la decisión, Claude |
 | 2026-12-22 | Voz de Scarf Tales: am_fenrir de Kokoro a velocidad 1,12 (unas 166 palabras por minuto) | Parecida a la de los Shorts de referencia (hombre joven de EE. UU., 160-175 ppm); preferida a 6 mezclas | Chema |
