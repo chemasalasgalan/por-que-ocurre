@@ -1,0 +1,56 @@
+{
+  "short": "onoda",
+  "idioma": "en",
+  "duracion_s": 37.5,
+  "alineacion": "reconocedor de voz en 10 de 10 líneas; proporcional en el resto",
+  "escenas": [
+    [
+      0.0,
+      "gancho"
+    ],
+    [
+      4.083208333333334,
+      "isla"
+    ],
+    [
+      10.8,
+      "panfletos"
+    ],
+    [
+      14.6,
+      "truco"
+    ],
+    [
+      16.0,
+      "anos"
+    ],
+    [
+      21.316625,
+      "viajero"
+    ],
+    [
+      24.76670833333333,
+      "no"
+    ],
+    [
+      27.847124999999995,
+      "comandante"
+    ],
+    [
+      31.419874999999994,
+      "final"
+    ]
+  ],
+  "texto": [
+    "This soldier kept fighting World War Two until 1974.",
+    "In 1944, Hiroo Onoda was sent to a small island in the Philippines. His orders? Never surrender.",
+    "In 1945, the war ended. Leaflets fell from the sky.",
+    "But he thought it was a trick.",
+    "So he stayed in the jungle for almost twenty-nine years. And his war cost lives on the island.",
+    "In 1974, a young traveler finally found him.",
+    "But he still said no. Only his commander could stop him.",
+    "So his old commander flew in, and gave him the order in person.",
+    "And after almost three decades, his war was over.",
+    "Would you have believed the leaflets? Tell me in the comments."
+  ]
+}
