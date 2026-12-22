@@ -9,7 +9,7 @@ on:
         required: true
         default: es
         type: choice
-        options: [es, en]
+        options: [es, en, cuento]
   push:
     branches: [prueba-voz]
     paths:

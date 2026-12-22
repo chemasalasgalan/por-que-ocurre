@@ -29,23 +29,38 @@ TEXTO_EN = (
 )
 # Voces inglesas de Kokoro con mejor nota de calidad: dos femeninas y dos masculinas.
 VOCES_EN = ["af_heart", "af_bella", "am_michael", "am_fenrir", "bm_george"]
+# Narrador de cuentos para Scarf Tales: los Shorts que más funcionan usan un hombre joven
+# estadounidense, ritmo de 160-175 palabras por minuto y tono de narrador cercano.
+TEXTO_CUENTO = (
+    "In Japan, a train left twenty seconds early, and the company said sorry. "
+    "November 2017, the Tsukuba Express, near Tokyo. The train was due to leave at "
+    "9:44 and 40 seconds. It left at 9:44 and 20. Nobody complained. "
+    "But that same day, the company posted a formal apology."
+)
+VOCES_CUENTO = ["am_michael", "am_puck", "am_fenrir", "am_echo", "am_liam", "am_eric", "am_onyx"]
+VELOCIDAD_CUENTO = 1.12
 FRECUENCIA = 24000
 
 
 def main(salida: str = "out/voces", idioma: str = "es") -> int:
     destino = Path(salida)
     destino.mkdir(parents=True, exist_ok=True)
-    texto, voces = (TEXTO, VOCES) if idioma == "es" else (TEXTO_EN, VOCES_EN)
+    velocidad = 1
+    if idioma == "cuento":
+        texto, voces, velocidad = TEXTO_CUENTO, VOCES_CUENTO, VELOCIDAD_CUENTO
+    else:
+        texto, voces = (TEXTO, VOCES) if idioma == "es" else (TEXTO_EN, VOCES_EN)
     pipelines = {}
     generadas = 0
     for voz in voces:
         try:
             # la primera letra de la voz es su idioma: «e» español, «a» y «b» inglés
             pipeline = pipelines.setdefault(voz[0], KPipeline(lang_code=voz[0]))
-            trozos = [np.asarray(audio) for _, _, audio in pipeline(texto, voice=voz, speed=1)]
+            trozos = [np.asarray(audio) for _, _, audio in pipeline(texto, voice=voz, speed=velocidad)]
             audio = np.concatenate(trozos)
             sf.write(destino / f"{voz}.wav", audio, FRECUENCIA)
-            print(f"{voz}: {len(audio) / FRECUENCIA:.1f} s")
+            seg = len(audio) / FRECUENCIA
+            print(f"{voz}: {seg:.1f} s, {len(texto.split()) / seg * 60:.0f} palabras por minuto")
             generadas += 1
         except Exception as error:  # una voz que falla no debe tumbar las demás
             print(f"{voz}: ERROR {error!r}")
