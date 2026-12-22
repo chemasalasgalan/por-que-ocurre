@@ -1,0 +1,41 @@
+name: Miniatura 3D
+
+# Un solo fotograma en 3D a alta calidad, para la miniatura de un Short.
+on:
+  workflow_dispatch:
+    inputs:
+      short:
+        default: "onoda"
+      escena:
+        default: "miniatura"
+      muestras:
+        default: "64"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
+          pip install "bpy==4.2.0" --extra-index-url https://download.blender.org/pypi/
+          python herramientas/blender/render_short.py --short "${{ inputs.short }}" --escena "${{ inputs.escena }}" --muestras "${{ inputs.muestras }}" --salida out | tail -3
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch entregas "$URL" entregas
+          cp out/* entregas/
+          cd entregas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Miniatura 3D ${{ inputs.short }}"
+          for i in 1 2 3 4 5; do git push -q "$URL" entregas && break; git pull -q --rebase "$URL" entregas; sleep $((i * 5)); done
