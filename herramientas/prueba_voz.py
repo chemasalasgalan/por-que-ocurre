@@ -39,6 +39,17 @@ TEXTO_CUENTO = (
 )
 VOCES_CUENTO = ["am_michael", "am_puck", "am_fenrir", "am_echo", "am_liam", "am_eric", "am_onyx"]
 VELOCIDAD_CUENTO = 1.12
+# Variantes de am_fenrir (la elegida por Chema el 22 dic) con el mismo ritmo, unas 165
+# palabras por minuto. Kokoro mezcla voces si se separan por comas: «a,b» es su media.
+VARIANTES_FENRIR = {
+    "fenrir": ("am_fenrir", 1.12),
+    "fenrir-calmado": ("am_fenrir", 1.06),
+    "fenrir-onyx": ("am_fenrir,am_onyx", 1.10),
+    "fenrir-puck": ("am_fenrir,am_puck", 1.12),
+    "fenrir-michael": ("am_fenrir,am_michael", 1.18),
+    "fenrir-echo": ("am_fenrir,am_echo", 1.08),
+    "fenrir-fenrir-puck": ("am_fenrir,am_fenrir,am_puck", 1.12),
+}
 FRECUENCIA = 24000
 
 
@@ -46,6 +57,17 @@ def main(salida: str = "out/voces", idioma: str = "es") -> int:
     destino = Path(salida)
     destino.mkdir(parents=True, exist_ok=True)
     velocidad = 1
+    if idioma == "fenrir":
+        pipeline = KPipeline(lang_code="a")
+        for nombre, (voz, vel) in VARIANTES_FENRIR.items():
+            try:
+                audio = np.concatenate([np.asarray(a) for _, _, a in pipeline(TEXTO_CUENTO, voice=voz, speed=vel)])
+                sf.write(destino / f"{nombre}.wav", audio, FRECUENCIA)
+                seg = len(audio) / FRECUENCIA
+                print(f"{nombre}: {seg:.1f} s, {len(TEXTO_CUENTO.split()) / seg * 60:.0f} palabras por minuto")
+            except Exception as error:
+                print(f"{nombre}: ERROR {error!r}")
+        return 0
     if idioma == "cuento":
         texto, voces, velocidad = TEXTO_CUENTO, VOCES_CUENTO, VELOCIDAD_CUENTO
     else:
