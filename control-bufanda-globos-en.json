@@ -1,0 +1,51 @@
+{
+  "short": "globos",
+  "idioma": "en",
+  "duracion_s": 33.52,
+  "alineacion": "reconocedor de voz en 9 de 9 líneas; proporcional en el resto",
+  "escenas": [
+    [
+      0.0,
+      "gancho"
+    ],
+    [
+      4.340000000000001,
+      "sueno"
+    ],
+    [
+      9.5,
+      "plan"
+    ],
+    [
+      13.568125,
+      "sube"
+    ],
+    [
+      16.18,
+      "avion"
+    ],
+    [
+      20.419999999999998,
+      "pistola"
+    ],
+    [
+      23.18,
+      "cable"
+    ],
+    [
+      26.58375,
+      "final"
+    ]
+  ],
+  "texto": [
+    "This man tied forty-two balloons to a lawn chair. And it worked too well.",
+    "California, 1982. Larry Walters was a truck driver who dreamed of flying.",
+    "His plan? Float away, then pop the balloons with a pellet gun to come down.",
+    "But when the rope let go, he shot up into the sky.",
+    "He reached about sixteen thousand feet. Airline pilots actually saw him.",
+    "He popped a few balloons. And then he dropped the gun.",
+    "On the way down, he got caught in a power line, and the lights went out.",
+    "He survived, and got a fine. And he said he would never do it again.",
+    "What would you have done up there? Tell me in the comments."
+  ]
+}
