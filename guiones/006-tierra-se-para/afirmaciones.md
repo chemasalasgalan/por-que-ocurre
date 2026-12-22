@@ -13,3 +13,4 @@ Fuentes abiertas el 22 dic 2026 (WebFetch) salvo que se indique «búsqueda». P
 | Unos seis meses de día y seis de noche | https://www.scienceabc.com/nature/what-would-happen-if-the-earth-stopped-rotating-spinning (atribuye el efecto del frenazo a la NASA) | Verificado |
 | La Tierra frena por las mareas de la Luna; entre 1,7 y 2,3 ms más de día por siglo; hace 600 M de años, unas 21 h | https://en.wikipedia.org/wiki/Earth%27s_rotation | Verificado; «unas dos milésimas» vale para las dos cifras. Desde 2020 ha girado algo más rápido: el guion dice «a la larga» |
 | No hay nada que pueda frenarla en seco | https://www.scienceabc.com/nature/what-would-happen-if-the-earth-stopped-rotating-spinning (atribuye el efecto del frenazo a la NASA) | Verificado (dice que no va a pararse en ninguna escala de tiempo) |
+| Everest: 8,8 km (8.848,86 m, dato oficial de Nepal y China del 8 dic 2020) | https://en.wikipedia.org/wiki/Mount_Everest | Verificado el 22 dic 2026 |

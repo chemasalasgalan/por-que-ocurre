@@ -149,7 +149,7 @@ def ciclo(L, t, dur, ctx):
             g = (ctx.T * 0.8) % 1
             peli(L, x - 90 + 180 * g, 530 - 40 * math.sin(math.pi * g), 0.5 * p, CINTAS[int(ctx.T * 0.8) % 6])
         L.texto(x, 660, s, 62 * p, BLANCO, "black")
-        if i:
+        if i and p > 0.1:
             L.flecha(x - 400, 370, x - 400 + 160 * p, 370, AMARILLO, 14, 40)
     rotulo(L, 1590, 790, "al momento", 58, VERDE, rebote(prog(u, d * 0.82, 0.35)))
 

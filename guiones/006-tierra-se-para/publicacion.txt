@@ -8,7 +8,7 @@ Títulos alternativos para la prueba de títulos más adelante
 - La Tierra deja de girar y sale un continente gigante
 
 MINIATURAS (prueba A/B con las tres)
-A: «TÚ SIGUES»: un hombre sale disparado de una calle quieta. B: el globo sin giro con el continente ocre. C: el globo con un «STOP».
+A: «LA TIERRA SE PARA / TÚ NO»: un hombre sale disparado de una calle quieta. B: el globo sin giro con el continente ocre. C: el globo con un «STOP».
 
 ETIQUETAS
 qué pasaría si la tierra dejara de girar, la tierra se para, rotación de la tierra, qué pasaría si, supercontinente, ecuador, polos, luna y mareas, duración del día, ciencia explicada, curiosidades, planeta tierra, por qué ocurre
@@ -43,9 +43,15 @@ Vídeo relacionado: La Tierra gira a 1.600 km/h. ¿Por qué no lo notas? (vídeo
 
 El mapa sin giro es una recreación nuestra a partir del relieve real del planeta (ETOPO1, NOAA, dominio público), con la idea del cálculo de Witold Fraczek (Esri): la roca no se mueve y solo cambia de sitio el agua.
 
+Fuentes (consultadas el 22 dic 2026):
+https://en.wikipedia.org/wiki/Earth%27s_rotation
+https://legacy.geog.ucsb.edu/what-would-happen-if-the-earth-stopped-spinning/
+https://www.scienceabc.com/nature/what-would-happen-if-the-earth-stopped-rotating-spinning
+https://www.bom.gov.au/cyclone/history/wa/olivia.shtml
+
 Imágenes reales:
 - La Tierra desde la Estación Espacial: NASA Johnson, «Crew Earth Observations (4K)» (dominio público), y NASA, Expedición 29 (dominio público), vía Wikimedia Commons.
-- Huracán Lane (2018): NASA Goddard Space Flight Center (CC BY 2.0), vía Wikimedia Commons: https://commons.wikimedia.org/wiki/File:International_Space_Station_Captures_Views_of_Hurricane_Lane.webm
+- Huracán Lane (2018): NASA Goddard Space Flight Center (CC BY 2.0), vía Wikimedia Commons: https://commons.wikimedia.org/wiki/File:International_Space_Station_Captures_Views_of_Hurricane_Lane.webm · Licencia: https://creativecommons.org/licenses/by/2.0/ (fragmento recortado y con ajuste de color)
 Animación, voz y música: Por Qué Ocurre.
 
 #ciencia #tierra #curiosidades
