@@ -207,7 +207,7 @@ def vuelta(d, t, dur, T, S, idioma):
     x = -80 + 330 * _suave(t / 0.9)
     nico(d, S, x, 1400, 88, paso(T) if t < 0.9 else "brazos_arriba", "picaro", T, bote=t > 0.9, sombrero="chistera")
     if t > 0.7:
-        _cartel(d, S, 670, 1130, "FOR SALE (AGAIN)", 58 * _pop(t, 0.7))
+        _cartel(d, S, 660, 1130, "FOR SALE (AGAIN)", 46 * _pop(t, 0.7))
 
 
 def final(d, t, dur, T, S, idioma):
