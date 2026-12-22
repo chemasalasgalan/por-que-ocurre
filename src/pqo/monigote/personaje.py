@@ -357,5 +357,16 @@ def _gorro(d, cx, cy, r, w, mira):
     _elipse(d, cx, cy - r * 1.32, r * 0.22, r * 0.22, fill=(245, 245, 240), outline=NEGRO, w=w * 0.5)
 
 
+def _oficial(d, cx, cy, r, w, mira):
+    """Gorra de plato militar, verde con banda roja (sin insignias reales)."""
+    _elipse(d, cx, cy - r * 1.12, r * 1.3, r * 0.36, fill=(92, 104, 70), outline=NEGRO, w=w * 0.6)
+    _poligono(d, [(cx - r * 0.92, cy - r * 0.95), (cx + r * 0.92, cy - r * 0.95),
+                  (cx + r * 0.94, cy - r * 0.6), (cx - r * 0.94, cy - r * 0.6)], (190, 44, 44), NEGRO, w * 0.5)
+    vx = cx + r * 0.55 * mira
+    _poligono(d, [(cx + r * 0.05 * mira, cy - r * 0.64), (vx + r * 0.6 * mira, cy - r * 0.58),
+                  (vx + r * 0.5 * mira, cy - r * 0.44), (cx + r * 0.05 * mira, cy - r * 0.5)], NEGRO, NEGRO, 0)
+    _elipse(d, cx, cy - r * 0.78, r * 0.12, r * 0.12, fill=(230, 180, 60))
+
+
 SOMBREROS = {"samurai": _samurai, "romano": _romano, "revisor": _revisor,
-             "soldado": _soldado, "pirata": _pirata, "gorro": _gorro}
+             "soldado": _soldado, "pirata": _pirata, "gorro": _gorro, "oficial": _oficial}

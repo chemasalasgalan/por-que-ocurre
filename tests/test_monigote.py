@@ -1,4 +1,7 @@
 """El personaje se dibuja sin errores en todas sus poses, caras, sombreros y direcciones."""
+import importlib
+
+import pytest
 from PIL import Image, ImageDraw
 
 from pqo.monigote.personaje import CARAS, POSES, SOMBREROS, dibujar
@@ -35,8 +38,9 @@ def test_short_s1_escenas_existen_y_dibujan():
                 getattr(G, escena)(d, t, 3.5, t, 1, "en")
 
 
-def test_short_cuerda_escenas_existen_y_dibujan():
-    from pqo.monigote import short_cuerda as G
+@pytest.mark.parametrize("nombre", ["short_cuerda", "short_petrov"])
+def test_shorts_escenas_existen_y_dibujan(nombre):
+    G = importlib.import_module(f"pqo.monigote.{nombre}")
     img = Image.new("RGB", (1080, 1920), "white")
     d = ImageDraw.Draw(img)
     for linea, escena in G.GUION["en"]:
@@ -48,11 +52,10 @@ def test_short_cuerda_escenas_existen_y_dibujan():
 
 def test_textos_de_los_shorts_caben_en_pantalla():
     """Ningún texto en pantalla se sale de 0-1080 px, tampoco en el pico de su animación de entrada."""
-    import importlib
     from pqo.monigote.short_s1 import _f
     img = Image.new("RGB", (1080, 1920), "white")
     d = ImageDraw.Draw(img)
-    for nombre in ("short_s1", "short_cuerda"):
+    for nombre in ("short_s1", "short_cuerda", "short_petrov"):
         G = importlib.import_module(f"pqo.monigote.{nombre}")
         fuera = []
 
