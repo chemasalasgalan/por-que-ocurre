@@ -1,0 +1,73 @@
+name: Prueba 3D
+
+# Render en 3D con Blender (Cycles, CPU). Modo «imagen»: 3 fotogramas sueltos. Modo «video»: 180 fotogramas en 6 trozos.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "imagen o video"
+        default: "imagen"
+      muestras:
+        default: "24"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        trozo: ${{ fromJSON(inputs.modo == 'video' && '[0,1,2,3,4,5]' || '[0]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
+          pip install "bpy==4.2.0" --extra-index-url https://download.blender.org/pypi/
+      - name: Render
+        env:
+          MODO: ${{ inputs.modo }}
+          MUESTRAS: ${{ inputs.muestras }}
+          TROZO: ${{ matrix.trozo }}
+        run: |
+          if [ "$MODO" = "video" ]; then D=$((TROZO * 30 + 1)); H=$((D + 29)); P=1; else D=1; H=121; P=60; fi
+          time python herramientas/blender/nico3d.py --desde $D --hasta $H --paso $P --muestras "$MUESTRAS" --salida out | grep -E "Saved|Time|Error" | tail -80
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fotogramas-${{ matrix.trozo }}
+          path: out
+  unir:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: f
+          merge-multiple: true
+      - name: Publicar en la rama entregas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODO: ${{ inputs.modo }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          mkdir out
+          if [ "$MODO" = "video" ]; then
+            ffmpeg -loglevel error -y -framerate 30 -i f/f%04d.png -c:v libx264 -crf 17 -pix_fmt yuv420p out/prueba-3d.mp4
+          else
+            for i in f/*.png; do ffmpeg -loglevel error -y -i "$i" -q:v 3 "out/prueba-3d-$(basename "$i" .png).jpg"; done
+          fi
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch entregas "$URL" entregas
+          cp out/* entregas/
+          cd entregas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Prueba 3D ($MODO), ejecución ${{ github.run_id }}"
+          for i in 1 2 3 4 5; do git push -q "$URL" entregas && break; git pull -q --rebase "$URL" entregas; sleep $((i * 5)); done
