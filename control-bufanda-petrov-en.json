@@ -1,7 +1,7 @@
 {
   "short": "petrov",
   "idioma": "en",
-  "duracion_s": 34.86,
+  "duracion_s": 35.1,
   "alineacion": "reconocedor de voz en 11 de 11 líneas; proporcional en el resto",
   "escenas": [
     [
@@ -25,15 +25,15 @@
       "telefono"
     ],
     [
-      17.764124999999996,
+      17.751791666666662,
       "duda"
     ],
     [
-      21.50895833333333,
+      21.496624999999995,
       "decision"
     ],
     [
-      24.24,
+      24.22,
       "espera"
     ],
     [
@@ -41,7 +41,7 @@
       "sol"
     ],
     [
-      28.65733333333333,
+      28.398291666666662,
       "final"
     ]
   ],
@@ -54,8 +54,8 @@
     "But something felt wrong. Why start a war with only five missiles?",
     "So he called it a false alarm, without knowing for sure.",
     "He waited. No missiles came.",
-    "The satellites had been fooled by sunlight on the clouds.",
-    "And his reward? A reprimand, for his paperwork.",
+    "The system had been fooled by sunlight on the clouds.",
+    "And his reward back then? A reprimand, for his paperwork.",
     "Would you have believed the computer? Tell me in the comments."
   ]
 }
