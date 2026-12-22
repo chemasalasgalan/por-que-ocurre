@@ -348,5 +348,14 @@ def _pirata(d, cx, cy, r, w, mira):
     _elipse(d, cx, cy - r * 1.12, r * 0.14, r * 0.12, fill=PIEL)
 
 
+def _gorro(d, cx, cy, r, w, mira):
+    """Gorro de lana de montaña con pompón."""
+    d.chord([cx - r * 1.02, cy - r * 1.25, cx + r * 1.02, cy + r * 0.05], 180, 360,
+            fill=(60, 120, 200), outline=NEGRO, width=int(w * 0.6))
+    d.rounded_rectangle([cx - r * 1.05, cy - r * 0.72, cx + r * 1.05, cy - r * 0.45], radius=r * 0.1,
+                        fill=(245, 245, 240), outline=NEGRO, width=int(w * 0.5))
+    _elipse(d, cx, cy - r * 1.32, r * 0.22, r * 0.22, fill=(245, 245, 240), outline=NEGRO, w=w * 0.5)
+
+
 SOMBREROS = {"samurai": _samurai, "romano": _romano, "revisor": _revisor,
-             "soldado": _soldado, "pirata": _pirata}
+             "soldado": _soldado, "pirata": _pirata, "gorro": _gorro}
