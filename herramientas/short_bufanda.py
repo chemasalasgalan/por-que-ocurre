@@ -42,9 +42,24 @@ def texto(d, x, y, t, tam, color=BLANCO, borde=NEGRO, grosor=8):
            stroke_fill=borde, anchor="mm")
 
 
-def preparar(nombre, idioma, simulado):
+# Cierre que invita a comentar y a suscribirse (orden de Chema, 22 dic 2026). Cada Short
+# puede traer el suyo en CIERRE; si no, se usa este. La frase hablada se añade al guion.
+CIERRE = {
+    "en": {"voz": "What would you have done? Tell me in the comments.",
+           "pantalla": ("WHAT WOULD YOU", "HAVE DONE?"), "abajo": "SUBSCRIBE FOR MORE STORIES"},
+    "es": {"voz": "¿Y tú qué habrías hecho? Dímelo en los comentarios.",
+           "pantalla": ("¿Y TÚ QUÉ", "HABRÍAS HECHO?"), "abajo": "SUSCRÍBETE PARA MÁS HISTORIAS"},
+}
+
+
+def preparar(nombre, idioma, simulado, con_cierre=None):
     G = importlib.import_module(f"pqo.monigote.short_{nombre}")
-    guion = G.GUION[idioma]
+    guion = list(G.GUION[idioma])
+    if con_cierre is None:
+        con_cierre = getattr(G, "CON_CIERRE", True)
+    cierre = getattr(G, "CIERRE", CIERRE)[idioma] if con_cierre else None
+    if cierre:
+        guion.append((cierre["voz"], None))
     frases = [linea for linea, _ in guion]
     if simulado:
         voz, palabras, metodo = V.simular(frases)
@@ -59,8 +74,25 @@ def preparar(nombre, idioma, simulado):
             escenas.append([0.0 if n == 1 else ini[n] - 0.1, escena])
     SUB.MAX_PALABRAS, SUB.MAX_LETRAS = 3, 16
     grupos = SUB.agrupar(palabras)
+    inicio_cierre = ini[len(frases)] - 0.15 if cierre else None
     return dict(G=G, voz=voz, palabras=palabras, metodo=metodo, dur=dur, escenas=escenas, grupos=grupos,
-                frases=frases, idioma=idioma)
+                frases=frases, idioma=idioma, cierre=cierre, inicio_cierre=inicio_cierre)
+
+
+def tarjeta_cierre(img, d, T, P):
+    """Pregunta grande al final y aviso de suscripción, sobre la última escena oscurecida."""
+    k = min(1.0, max(0.0, (T - P["inicio_cierre"]) / 0.35))
+    capa = Image.new("RGBA", img.size, (12, 14, 20, int(205 * k)))
+    img.paste(Image.alpha_composite(img.convert("RGBA"), capa).convert("RGB"))
+    d = ImageDraw.Draw(img)
+    esc = 0.85 + 0.15 * k
+    l1, l2 = P["cierre"]["pantalla"]
+    texto(d, 540, 760, l1, 84 * esc, BLANCO, NEGRO, 10)
+    texto(d, 540, 870, l2, 84 * esc, MOSTAZA, NEGRO, 10)
+    texto(d, 540, 1000, "↓   ↓   ↓", 64 * esc, BLANCO, NEGRO, 8)
+    d.rounded_rectangle([170 * S, 1150 * S, 910 * S, 1250 * S], radius=50 * S, fill=(214, 52, 52))
+    texto(d, 540, 1200, P["cierre"]["abajo"], 44, BLANCO, NEGRO, 0)
+    return d
 
 
 def subtitulos(d, grupos, t):
@@ -96,7 +128,10 @@ def fotograma(T, P):
     texto(d, 540, 320, l2, 62, MOSTAZA, NEGRO, 0)
     d.rounded_rectangle([90 * S, 425 * S, (90 + 900 * min(1, T / P["dur"])) * S, 433 * S], radius=4 * S,
                         fill=MOSTAZA)
-    subtitulos(d, P["grupos"], T)
+    if P["cierre"] and T >= P["inicio_cierre"]:
+        d = tarjeta_cierre(img, d, T, P)
+    else:
+        subtitulos(d, P["grupos"], T)
     return img.resize((W, H), Image.BILINEAR)
 
 
@@ -107,10 +142,12 @@ def main():
     ap.add_argument("--simulado", action="store_true")
     ap.add_argument("--solo-fotogramas", default=None)
     ap.add_argument("--salida", default="out")
+    ap.add_argument("--sin-cierre", action="store_true")
+    ap.add_argument("--con-cierre", action="store_true")
     a = ap.parse_args()
     out = RAIZ / a.salida
     out.mkdir(parents=True, exist_ok=True)
-    P = preparar(a.short, a.idioma, a.simulado)
+    P = preparar(a.short, a.idioma, a.simulado, False if a.sin_cierre else (True if a.con_cierre else None))
     base = f"bufanda-{a.short}-{a.idioma}"
     if a.solo_fotogramas:
         for s in a.solo_fotogramas.split(","):

@@ -15,6 +15,9 @@ from pathlib import Path
 
 from .personaje import NEGRO, POSES, Pose, dibujar
 
+# publicado el 22 dic 2026 sin el cierre de pregunta; se conserva así para poder rehacerlo igual
+CON_CIERRE = False
+
 GANCHO = {"en": ("A TRAIN LEFT EARLY.", "THEY APOLOGIZED."),
           "es": ("UN TREN SALIÓ ANTES.", "Y PIDIERON PERDÓN.")}
 
