@@ -26,8 +26,8 @@ GUION = {
         ("But something felt wrong. Why start a war with only five missiles?", "duda"),
         ("So he called it a false alarm, without knowing for sure.", "decision"),
         ("He waited. No missiles came.", "espera"),
-        ("The satellites had been fooled by sunlight on the clouds.", "sol"),
-        ("And his reward? A reprimand, for his paperwork.", "final"),
+        ("The system had been fooled by sunlight on the clouds.", "sol"),
+        ("And his reward back then? A reprimand, for his paperwork.", "final"),
     ],
 }
 
