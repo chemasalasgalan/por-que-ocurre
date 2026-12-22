@@ -76,7 +76,7 @@ def se_suelta(L, t, dur, ctx):
     L.caja(960, base - h / 2, w, h, relleno=AGUA, radio=int(20 + 40 * q))
     L.linea(120, base, 1800, base, GRIS, 6)
     a = 1 - prog(t, dur * 0.40, 0.3)
-    for s in (-1, 1):                                             # la «mano» del giro que la sujetaba
+    for s in (-1, 1) if a > 0.03 else ():                          # la «mano» del giro que la sujetaba
         L.flecha(960 + s * 420, 420, 960 + s * 190, 420, mezcla(FONDO, AMARILLO, a), 18, 50)
     L.texto(960, 160, "giro", 80, mezcla(FONDO, AMARILLO, a), "black")
     if q > 0:

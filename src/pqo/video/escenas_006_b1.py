@@ -241,8 +241,8 @@ CLAVES = {"frenazo": "naranja", "autobus": "amarillo", "ecuador": "cian", "seten
 
 PLANOS = {}
 
-PLANOS_REALES = [{"linea": 3, "dura": 3.2, "archivo": "Crew_Earth_Observations_(4K).webm", "desde": 32.0,
+PLANOS_REALES = [{"linea": 3, "dura": 3.2, "archivo": "Crew_Earth_Observations_(4K).webm", "desde": 32.0, "recorte": "crop=iw*0.84:ih*0.84",
                   "credito": "Imagen: NASA Johnson (dominio público)", "credito_en": "Image: NASA Johnson (public domain)"},
-                 {"linea": 7, "retraso": 2.0, "dura": 3.0, "archivo": "International_Space_Station_Captures_Views_of_Hurricane_Lane.webm",
+                 {"linea": 7, "retraso": 1.8, "dura": 2.0, "archivo": "International_Space_Station_Captures_Views_of_Hurricane_Lane.webm",
                   "desde": 30.0, "credito": "Huracán Lane (2018): NASA Goddard, CC BY 2.0",
                   "credito_en": "Hurricane Lane (2018): NASA Goddard, CC BY 2.0"}]
