@@ -1,7 +1,7 @@
 {
   "short": "cuerda",
   "idioma": "en",
-  "duracion_s": 35.78,
+  "duracion_s": 36.58,
   "alineacion": "reconocedor de voz en 11 de 11 líneas; proporcional en el resto",
   "escenas": [
     [
@@ -13,41 +13,41 @@
       "cima"
     ],
     [
-      8.540000000000001,
+      9.360000000000001,
       "pierna"
     ],
     [
-      10.860000000000001,
+      11.68,
       "bajada"
     ],
     [
-      14.5,
+      15.307916666666667,
       "colgado"
     ],
     [
-      17.52,
+      18.34,
       "tiron"
     ],
     [
-      21.56,
+      22.4,
       "corte"
     ],
     [
-      24.551541666666665,
+      25.380333333333333,
       "grieta"
     ],
     [
-      27.70495833333333,
+      28.533666666666665,
       "arrastra"
     ],
     [
-      30.72,
+      31.54,
       "final"
     ]
   ],
   "texto": [
     "This climber cut the rope that was holding his partner.",
-    "Peru, 1985. Joe Simpson and Simon Yates had just climbed a twenty-thousand-foot peak.",
+    "Peru, 1985. Joe Simpson and Simon Yates had just climbed a mountain over twenty thousand feet high.",
     "On the way down, Joe fell and broke his leg.",
     "So Simon lowered him down the mountain, three hundred feet at a time.",
     "Then Joe went over a cliff and was left hanging in the air.",
