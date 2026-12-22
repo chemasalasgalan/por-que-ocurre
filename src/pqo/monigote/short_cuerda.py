@@ -19,7 +19,7 @@ GANCHO = {"en": ("HE CUT THE ROPE.", "HIS PARTNER WAS ON IT."),
 GUION = {
     "en": [
         ("This climber cut the rope that was holding his partner.", "gancho"),
-        ("Peru, 1985. Joe Simpson and Simon Yates had just climbed a twenty-thousand-foot peak.", "cima"),
+        ("Peru, 1985. Joe Simpson and Simon Yates had just climbed a mountain over twenty thousand feet high.", "cima"),
         ("On the way down, Joe fell and broke his leg.", "pierna"),
         ("So Simon lowered him down the mountain, three hundred feet at a time.", "bajada"),
         ("Then Joe went over a cliff and was left hanging in the air.", "colgado"),
@@ -255,7 +255,7 @@ def corte(d, t, dur, T, S, idioma):
     if not cortada:
         _cuerda(d, S, [(0, 900), (1080, 900)], ancho=28)
         kx = 540
-        ky = 640 + 200 * _suave((t - 0.8) / 1.0)
+        ky = 800 + 60 * _suave((t - 0.8) / 1.0)
         d.polygon([((kx - 18) * S, (ky - 220) * S), ((kx + 18) * S, (ky - 220) * S), ((kx + 12) * S, ky * S),
                    ((kx - 30) * S, (ky - 30) * S)], fill=(214, 218, 228), outline=NEGRO, width=5 * S)
         d.rounded_rectangle([(kx - 28) * S, (ky - 330) * S, (kx + 28) * S, (ky - 210) * S], radius=10 * S,
@@ -287,7 +287,7 @@ def arrastra(d, t, dur, T, S, idioma):
     _cielo(d, S, noche=0.3 if dia == 2 else 0.0)
     _picos(d, S, 1000)
     d.rectangle([0, 1000 * S, 1080 * S, 1920 * S], fill=NIEVE)
-    x = 120 + 520 * (t / max(dur, 0.1))
+    x = 100 + 640 * (t / max(dur, 0.1))
     _joe(d, S, x, 1120, 62, cuerpo=95 + 6 * math.sin(T * 6), brazos=(60 + 20 * math.sin(T * 6), 30),
          piernas=((-80, 0), (-100, 0)), rota=True, cara="dolor")
     d.line([(0, 1190 * S), ((x - 60) * S, 1190 * S)], fill=NIEVE_S, width=14 * S)
