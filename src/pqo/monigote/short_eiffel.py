@@ -1,7 +1,7 @@
 """Short «eiffel»: Victor Lustig «vende» la Torre Eiffel (París, 1925).
 
 Fuentes en guiones-monigote/eiffel/publicacion-en.txt. Las fuentes discrepan en si la segunda venta llegó a
-cobrarse: el guion dice que lo intentó otra vez. Tampoco se da la cantidad del soborno. Nico hace de Lustig.
+cobrarse: el guion dice que lo intentó otra vez. Tampoco se dice cuánto pagó ni si fue soborno. Nico hace de Lustig.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ GUION = {
         ("Paris, 1925. Victor Lustig read that the tower cost too much to maintain.", "periodico"),
         ("So he pretended to be a government official.", "disfraz"),
         ("He told a group of scrap dealers that the tower was for sale. And that it was top secret.", "reunion"),
-        ("One of them paid him a bribe to win the deal.", "soborno"),
+        ("One of them believed it, and paid him to win the deal.", "soborno"),
         ("Lustig took the money and ran.", "huida"),
         ("And the buyer was too embarrassed to call the police.", "verguenza"),
         ("So Lustig came back, and tried it again.", "vuelta"),
