@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .personaje import NEGRO, POSES, Pose, dibujar
 
-GANCHO = {"en": ("A TRAIN LEFT EARLY.", "THEY APOLOGISED."),
+GANCHO = {"en": ("A TRAIN LEFT EARLY.", "THEY APOLOGIZED."),
           "es": ("UN TREN SALIÓ ANTES.", "Y PIDIERON PERDÓN.")}
 
 # (línea que se dice, escena que empieza con ella; None = sigue la anterior)
@@ -26,10 +26,9 @@ GUION = {
         ("The train was due to leave at 9:44 and 40 seconds.", "reloj_previsto"),
         ("It left at 9:44 and 20.", "reloj_real"),
         ("Nobody complained.", "nadie"),
-        ("The next train came four minutes later.", "siguiente"),
-        ("But that same day, the company posted a formal apology for the severe inconvenience.", "disculpa"),
-        ("The real problem? The crew had closed the doors without checking the time.", "puertas"),
-        ("In Japan, twenty seconds early still counts as a mistake.", "final"),
+        ("But the company still apologized for the inconvenience.", "disculpa"),
+        ("The real problem? The crew hadn't properly checked the departure time.", "puertas"),
+        ("For this company, twenty seconds early was still a mistake.", "final"),
     ],
 }
 
@@ -40,7 +39,6 @@ EFECTOS = {
     "reloj_previsto": [(0.3, "toque"), (0.8, "toque2"), (1.3, "toque")],
     "reloj_real": [(0.5, "impacto")],
     "nadie": [(0.3, "toque2")],
-    "siguiente": [(0.1, "silbido")],
     "disculpa": [(0.1, "barrido"), (0.75, "impacto")],
     "puertas": [(0.2, "barrido"), (1.0, "impacto")],
     "final": [(1.2, "impacto")],
@@ -210,16 +208,16 @@ def siguiente(d, t, dur, T, S, idioma):
 def disculpa(d, t, dur, T, S, idioma):
     _fondo(d, S)
     y = 1200 - 650 * _suave(t / 0.7)
-    d.rounded_rectangle([250 * S, y * S, 830 * S, (y + 520) * S], radius=20 * S, fill=(255, 252, 240),
+    d.rounded_rectangle([120 * S, y * S, 700 * S, (y + 520) * S], radius=20 * S, fill=(255, 252, 240),
                         outline=NEGRO, width=6 * S)
-    _t(d, S, 540, y + 90, "WE APOLOGISE" if idioma == "en" else "PEDIMOS PERDÓN", 52, NEGRO, 0)
+    _t(d, S, 410, y + 90, "WE APOLOGIZE" if idioma == "en" else "PEDIMOS PERDÓN", 52, NEGRO, 0)
     for k in range(6):
-        d.line([(310 * S, (y + 180 + k * 48) * S), (770 * S, (y + 180 + k * 48) * S)], fill=(190, 190, 190),
+        d.line([(180 * S, (y + 180 + k * 48) * S), (640 * S, (y + 180 + k * 48) * S)], fill=(190, 190, 190),
                width=8 * S)
-    d.ellipse([680 * S, (y + 400) * S, 790 * S, (y + 510) * S], fill=ROJO)
+    d.ellipse([550 * S, (y + 400) * S, 660 * S, (y + 510) * S], fill=ROJO)
     inc = 38 * _suave((t - 0.8) / 0.6)
-    _nico(d, S, 540, 1400, 84, Pose(brazo_i=(-8, 0), brazo_d=(8, 0), inclinacion=inc), "serio", T,
-          mira=1, bote=False)
+    _nico(d, S, 850, 1400, 84, Pose(brazo_i=(-8, 0), brazo_d=(8, 0), inclinacion=inc), "serio", T,
+          mira=-1, bote=False)
 
 
 def puertas(d, t, dur, T, S, idioma):
