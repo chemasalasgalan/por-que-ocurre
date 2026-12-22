@@ -1,0 +1,55 @@
+{
+  "short": "s1",
+  "idioma": "en",
+  "duracion_s": 34.7,
+  "alineacion": "reconocedor de voz en 9 de 9 líneas; proporcional en el resto",
+  "escenas": [
+    [
+      0.0,
+      "salida"
+    ],
+    [
+      5.0,
+      "anden"
+    ],
+    [
+      9.1,
+      "reloj_previsto"
+    ],
+    [
+      13.3,
+      "reloj_real"
+    ],
+    [
+      16.03475,
+      "nadie"
+    ],
+    [
+      17.619999999999997,
+      "siguiente"
+    ],
+    [
+      19.979999999999997,
+      "disculpa"
+    ],
+    [
+      25.757666666666665,
+      "puertas"
+    ],
+    [
+      30.34,
+      "final"
+    ]
+  ],
+  "texto": [
+    "In Japan, a train left twenty seconds early, and the company said sorry.",
+    "November 2017, the Tsukuba Express, near Tokyo.",
+    "The train was due to leave at 9:44 and 40 seconds.",
+    "It left at 9:44 and 20.",
+    "Nobody complained.",
+    "The next train came four minutes later.",
+    "But that same day, the company posted a formal apology for the severe inconvenience.",
+    "The real problem? The crew had closed the doors without checking the time.",
+    "In Japan, twenty seconds early still counts as a mistake."
+  ]
+}
