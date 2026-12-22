@@ -51,5 +51,19 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:International_Space_Station_Captures_Views_of_Hurricane_Lane.webm",
   "autor": "NASA Goddard Space Flight Center",
   "licencia": "CC BY 2.0"
+ },
+ {
+  "archivo": "vortices-canarias.webm",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%A1rm%C3%A1n_Vortices_Form_Downwind_of_the_Canary_Islands_%28CIRA_2024-02-23_-_nolabels%29.webm",
+  "pagina": "https://commons.wikimedia.org/wiki/File:K%C3%A1rm%C3%A1n_Vortices_Form_Downwind_of_the_Canary_Islands_%28CIRA_2024-02-23_-_nolabels%29.webm",
+  "autor": "CSU/CIRA y NOAA (satélite GOES)",
+  "licencia": "Dominio público (NOAA)"
+ },
+ {
+  "archivo": "vortices-guadalupe.webm",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_von_Karman_Vortices_Slithers_off_of_Guadalupe_Island_%28CIRA_2023-04-27_-_nolabels%29.webm",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Beautiful_von_Karman_Vortices_Slithers_off_of_Guadalupe_Island_%28CIRA_2023-04-27_-_nolabels%29.webm",
+  "autor": "CSU/CIRA y NOAA (satélite GOES)",
+  "licencia": "Dominio público (NOAA)"
  }
 ]

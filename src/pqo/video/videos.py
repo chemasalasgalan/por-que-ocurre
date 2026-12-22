@@ -66,6 +66,13 @@ VIDEOS = {
                       "b2": "Blockbuster encuentra la forma de competir", "b3": "El frenazo de 2007"},
         "miniatura": "recursos/miniaturas/007-principal.jpg",
     },
+    "008": {
+        "carpeta": "008-burj-khalifa",
+        "bloques": {b: (f"{b}.txt", f"pqo.video.escenas_008_{b}") for b in ("apertura", "b1", "b2", "b3")},
+        "capitulos": {"apertura": "Una torre que se mueve", "b1": "El truco del columpio",
+                      "b2": "Tres maneras de confundir al viento", "b3": "Por qué creció 300 metros más"},
+        "miniatura": "recursos/miniaturas/008-principal.jpg",
+    },
 }
 
 
