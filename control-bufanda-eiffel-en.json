@@ -1,7 +1,7 @@
 {
   "short": "eiffel",
   "idioma": "en",
-  "duracion_s": 31.16,
+  "duracion_s": 31.1,
   "alineacion": "reconocedor de voz en 10 de 10 líneas; proporcional en el resto",
   "escenas": [
     [
@@ -13,7 +13,7 @@
       "periodico"
     ],
     [
-      9.02,
+      9.021416666666665,
       "disfraz"
     ],
     [
@@ -21,23 +21,23 @@
       "reunion"
     ],
     [
-      16.197208333333332,
+      16.16,
       "soborno"
     ],
     [
-      18.88,
+      18.798416666666665,
       "huida"
     ],
     [
-      20.479999999999997,
+      20.419999999999998,
       "verguenza"
     ],
     [
-      22.919999999999998,
+      22.835166666666666,
       "vuelta"
     ],
     [
-      25.02,
+      24.939999999999998,
       "final"
     ]
   ],
