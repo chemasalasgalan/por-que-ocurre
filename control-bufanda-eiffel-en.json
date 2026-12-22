@@ -1,0 +1,56 @@
+{
+  "short": "eiffel",
+  "idioma": "en",
+  "duracion_s": 30.62,
+  "alineacion": "reconocedor de voz en 10 de 10 líneas; proporcional en el resto",
+  "escenas": [
+    [
+      0.0,
+      "gancho"
+    ],
+    [
+      3.6999999999999997,
+      "periodico"
+    ],
+    [
+      8.98,
+      "disfraz"
+    ],
+    [
+      11.22,
+      "reunion"
+    ],
+    [
+      16.196624999999994,
+      "soborno"
+    ],
+    [
+      18.38,
+      "huida"
+    ],
+    [
+      19.959999999999997,
+      "verguenza"
+    ],
+    [
+      22.363458333333323,
+      "vuelta"
+    ],
+    [
+      24.5,
+      "final"
+    ]
+  ],
+  "texto": [
+    "This man sold the Eiffel Tower. And then he tried to do it again.",
+    "Paris, 1925. Victor Lustig read that the tower cost too much to maintain.",
+    "So he pretended to be a government official.",
+    "He told a group of scrap dealers that the tower was for sale. And that it was top secret.",
+    "One of them paid him a bribe to win the deal.",
+    "Lustig took the money and ran.",
+    "And the buyer was too embarrassed to call the police.",
+    "So Lustig came back, and tried it again.",
+    "This time, somebody did call the police. And he had to escape.",
+    "Would you have fallen for it? Tell me in the comments."
+  ]
+}
