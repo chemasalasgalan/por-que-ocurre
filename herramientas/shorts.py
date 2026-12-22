@@ -184,7 +184,51 @@ SHORTS_EN_005 = {
                     salida="And these stores' other weapon, in the full video."),
 }
 
-SHORTS = {"001": SHORTS_001, "002": SHORTS_002, "004": SHORTS_004, "005": SHORTS_005}
+SHORTS_006 = {
+    "disparado": dict(bloque="apertura", desde=1, hasta=4, gancho=["La Tierra se para", "y tú sales volando"], entrada=None,
+                      salida="Qué pasa después, en el vídeo completo."),
+    "viento": dict(bloque="b1", desde=8, hasta=11, gancho=["Si la Tierra frena,", "esto es lo peor"],
+                   entrada="Si la Tierra frenara de golpe, lo peor no sería salir volando.",
+                   salida="El único sitio sin tirón, en el vídeo completo."),
+    "mapa": dict(bloque="b2", desde=10, hasta=13, gancho=["Sin giro, sale un", "continente gigante"],
+                 entrada="Si la Tierra dejara de girar, este sería el mapa del mundo.",
+                 salida="Por qué pasa esto, en el vídeo completo."),
+    "dia": dict(bloque="b3", desde=8, hasta=10, gancho=["El día no siempre", "duró 24 horas"],
+                entrada="Hace seiscientos millones de años, el día duraba unas veintiuna horas.",
+                salida="Y si se parara del todo, míralo en el vídeo completo."),
+}
+
+SHORTS_007 = {
+    "oferta": dict(bloque="b1", desde=9, hasta=12, gancho=["Netflix por 50 millones:", "dijeron que no"],
+                   entrada="Blócbaster pudo comprar Nétflix por cincuenta millones, y dijo que no.",
+                   salida="Lo que de verdad la hundió, en el vídeo completo."),
+    "recargos": dict(bloque="b1", desde=5, hasta=7, gancho=["Ganaban dinero", "si llegabas tarde"],
+                     entrada="Blócbaster ganaba una fortuna cuando devolvías tarde una película.",
+                     salida="Y eso le salió caro: míralo en el vídeo completo."),
+    "plan": dict(bloque="b2", desde=11, hasta=14, gancho=["El plan que Netflix", "no podía copiar"],
+                 entrada="Blócbaster tuvo un plan que Nétflix no podía copiar.",
+                 salida="Por qué lo abandonó, en el vídeo completo."),
+    "ultimo": dict(bloque="b3", desde=9, hasta=13, saltar=[10, 11], gancho=["De 9.000 videoclubs", "solo queda uno"],
+                   entrada="De más de nueve mil videoclubs, hoy queda uno.",
+                   salida="Cómo se hundieron los demás, en el vídeo completo."),
+}
+
+SHORTS_008 = {
+    "mueve": dict(bloque="apertura", desde=1, hasta=5, gancho=["El edificio más alto", "se mueve 1,5 metros"], entrada=None,
+                  salida="Cómo engañaron al viento, en el vídeo completo."),
+    "remolinos": dict(bloque="b1", desde=5, hasta=8, gancho=["El viento puede", "columpiar una torre"],
+                      entrada="El viento puede columpiar un rascacielos, y no por lo fuerte que sopla.",
+                      salida="El truco para evitarlo, en el vídeo completo."),
+    "escalones": dict(bloque="b2", desde=7, hasta=11, gancho=["Estos escalones", "no son un adorno"],
+                      entrada="Estos escalones están ahí para engañar al viento.",
+                      salida="Y por eso creció trescientos metros más: en el vídeo completo."),
+    "arena": dict(bloque="b3", desde=7, hasta=8, gancho=["El más alto del mundo", "no llega a la roca"],
+                  entrada="Lo lógico es que el edificio más alto del mundo se apoye en roca dura.",
+                  salida="Por qué no lo tumba el viento, en el vídeo completo."),
+}
+
+SHORTS = {"001": SHORTS_001, "002": SHORTS_002, "004": SHORTS_004, "005": SHORTS_005, "006": SHORTS_006,
+          "007": SHORTS_007, "008": SHORTS_008}
 SHORTS_EN = {"001": SHORTS_EN_001, "002": SHORTS_EN_002, "004": SHORTS_EN_004, "005": SHORTS_EN_005}
 
 
