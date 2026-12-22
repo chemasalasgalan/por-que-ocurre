@@ -1,7 +1,7 @@
 {
   "short": "cuerda",
   "idioma": "en",
-  "duracion_s": 36.32,
+  "duracion_s": 36.36,
   "alineacion": "reconocedor de voz en 11 de 11 líneas; proporcional en el resto",
   "escenas": [
     [
@@ -29,19 +29,19 @@
       "tiron"
     ],
     [
-      22.38,
+      22.4,
       "corte"
     ],
     [
-      25.358749999999997,
+      25.378708333333332,
       "grieta"
     ],
     [
-      28.512166666666662,
+      28.532124999999997,
       "arrastra"
     ],
     [
-      31.279999999999998,
+      31.299999999999997,
       "final"
     ]
   ],
