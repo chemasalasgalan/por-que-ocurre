@@ -1,19 +1,19 @@
 {
   "short": "s1",
   "idioma": "en",
-  "duracion_s": 29.38,
-  "alineacion": "reconocedor de voz en 9 de 9 líneas; proporcional en el resto",
+  "duracion_s": 25.04,
+  "alineacion": "reconocedor de voz en 8 de 8 líneas; proporcional en el resto",
   "escenas": [
     [
       0.0,
       "salida"
     ],
     [
-      4.260000000000001,
+      4.28,
       "anden"
     ],
     [
-      7.880000000000001,
+      7.92,
       "reloj_previsto"
     ],
     [
@@ -21,23 +21,19 @@
       "reloj_real"
     ],
     [
-      13.652666666666667,
+      13.657416666666666,
       "nadie"
     ],
     [
-      14.9,
-      "siguiente"
-    ],
-    [
-      16.9,
+      14.881416666666667,
       "disculpa"
     ],
     [
-      21.9,
+      17.84,
       "puertas"
     ],
     [
-      25.559291666666663,
+      21.343124999999997,
       "final"
     ]
   ],
@@ -47,9 +43,8 @@
     "The train was due to leave at 9:44 and 40 seconds.",
     "It left at 9:44 and 20.",
     "Nobody complained.",
-    "The next train came four minutes later.",
-    "But that same day, the company posted a formal apology for the severe inconvenience.",
-    "The real problem? The crew had closed the doors without checking the time.",
-    "In Japan, twenty seconds early still counts as a mistake."
+    "But the company still apologized for the inconvenience.",
+    "The real problem? The crew hadn't properly checked the departure time.",
+    "For this company, twenty seconds early was still a mistake."
   ]
 }
