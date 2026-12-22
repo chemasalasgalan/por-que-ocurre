@@ -1,0 +1,20 @@
+{
+  "short": "oferta",
+  "duracion_s": 25.84,
+  "menos_de_60_s": true,
+  "alineacion_de_palabras": "reconocedor de voz en 6 de 6 líneas; proporcional en el resto",
+  "escenas": [
+    "por_correo",
+    "clientes",
+    "perdidas",
+    "la_comprarias"
+  ],
+  "texto": [
+    "Blócbaster pudo comprar Nétflix por cincuenta millones, y dijo que no.",
+    "Nétflix enviaba deuvedés por correo. Nada de ver películas por internet: un sobre y un cartero.",
+    "Tenía menos de trescientos mil clientes.",
+    "Y ese año perdió cincuenta y siete millones de dólares. Más de lo que pedía por la empresa entera.",
+    "¿Tú la habrías comprado?",
+    "Lo que de verdad la hundió, en el vídeo completo."
+  ]
+}
