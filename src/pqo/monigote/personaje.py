@@ -97,7 +97,7 @@ def _poligono(d, pts, fill, outline=NEGRO, w=0):
 
 def dibujar(d: ImageDraw.ImageDraw, x: float, suelo: float, r: float,
             pose: Pose | str = "de_pie", cara: Cara | str = "normal",
-            sombrero: str | None = None, mira: int = 1) -> dict:
+            sombrero: str | None = None, mira: int = 1, fase: float = 0.0) -> dict:
     """Dibuja a Nico con los pies en `suelo`. `mira` = 1 derecha, -1 izquierda.
 
     Devuelve puntos útiles (cabeza, mano derecha…) para colocar objetos.
@@ -237,9 +237,9 @@ def dibujar(d: ImageDraw.ImageDraw, x: float, suelo: float, r: float,
     on = pose.bufanda
     atras = -mira
     _cola(d, (sx + r * 0.25 * atras, sy + r * 0.02), atras * (32 + 60 * on),
-          r * (2.6 + 0.4 * on), r * 0.42, r * 0.18, atras * (70 - 40 * on), w)
+          r * (2.6 + 0.4 * on), r * 0.42, r * 0.18, atras * (70 - 40 * on), w, fase=fase)
     _cola(d, (sx + r * 0.12 * mira, sy + r * 0.12), 6 * mira, r * 1.15, r * 0.38,
-          r * 0.05, mira * 14, w, corta=True)
+          r * 0.05, mira * 14, w, corta=True, fase=fase * 0.6)
     cx0, cx1 = sx - r * 0.66, sx + r * 0.66
     d.rounded_rectangle([cx0, sy - r * 0.4, cx1, sy + r * 0.28], radius=r * 0.26,
                         fill=BUFANDA, outline=NEGRO, width=int(w * 0.6))
@@ -259,7 +259,7 @@ def dibujar(d: ImageDraw.ImageDraw, x: float, suelo: float, r: float,
     return puntos
 
 
-def _cola(d, base, ang0, largo, ancho, amp, curva, w, corta=False):
+def _cola(d, base, ang0, largo, ancho, amp, curva, w, corta=False, fase=0.0):
     """Punta de la bufanda: tira ondulada que se estrecha, con dos rayas y flecos."""
     n = 28
     pts, x, y = [], base[0], base[1]
@@ -274,7 +274,7 @@ def _cola(d, base, ang0, largo, ancho, amp, curva, w, corta=False):
     for x, y, ang, t in pts:
         a = math.radians(ang)
         px, py = math.cos(a), -math.sin(a)          # perpendicular a la tira
-        o = amp * math.sin(t * math.tau * 1.15) * t
+        o = amp * math.sin(t * math.tau * 1.15 - fase) * t
         centro.append((x + px * o, y + py * o, px, py, t, ang))
     def tramo(t0, t1, color):
         izq, der = [], []
