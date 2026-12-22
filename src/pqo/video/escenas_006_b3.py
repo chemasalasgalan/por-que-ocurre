@@ -61,17 +61,17 @@ def orbita(L, t, dur, ctx):
     for i in range(14):
         b = a - 0.06 * (i + 1)
         L.circulo(960 + 620 * math.cos(b), 430 + 260 * math.sin(b), 7, relleno=(94, 214, 255, max(0, 170 - 12 * i)))
-    rotulo(L, 960, 110, "una vuelta = un año", 66, AMARILLO, rebote(prog(t, dur * 0.55, 0.35)))
+    rotulo(L, 960, 800, "una vuelta = un año", 66, AMARILLO, rebote(prog(t, dur * 0.55, 0.35)))
 
 
 def seis_meses(L, t, dur, ctx):
     """4-5: unos seis meses de luz y unos seis de noche: calor y frío."""
     r5 = ctx.rel(5)
     q = sale(prog(t, 0.05, 0.4))
-    L.caja(480, 440, 960, 1000, relleno=mezcla(FONDO, (250, 180, 80), 0.75 * q), radio=0)
-    L.caja(1440, 440, 960, 1000, relleno=mezcla(FONDO, (20, 34, 78), q), radio=0)
-    sol(L, 480, 250, 100, ctx.T)
-    luna(L, 1440, 250, 95)
+    L.caja(420, 540, 1080, 1300, relleno=mezcla(FONDO, (250, 180, 80), 0.75 * q), radio=0)
+    L.caja(1500, 540, 1080, 1300, relleno=mezcla(FONDO, (20, 34, 78), q), radio=0)
+    sol(L, 200, 260, 95, ctx.T)
+    luna(L, 1730, 260, 85)
     for i in range(24):
         L.circulo(1000 + (i * 191) % 880, 60 + (i * 137) % 420, 3 + i % 3, relleno=BLANCO)
     temblor = 5 * math.sin(ctx.T * 40) if t > r5 else 0
@@ -153,7 +153,7 @@ def milesimas(L, t, dur, ctx):
         L.texto(960, 330, "+0,002 s", 230 * p, AMARILLO, "black")
         rotulo(L, 960, 560, "de día, cada 100 años", 64, BLANCO, rebote(prog(t, r11 * 0.6, 0.35)))
         return
-    L.caja(960, 440, 2300, 1100, relleno=(22, 30, 58), radio=0)      # dormitorio
+    L.caja(960, 540, 2300, 1300, relleno=(22, 30, 58), radio=0)      # dormitorio
     luna(L, 1560, 200, 70)
     L.caja(900, 660, 900, 150, relleno=(110, 76, 54), radio=20)
     L.caja(480, 560, 50, 360, relleno=(110, 76, 54), radio=16)
@@ -188,7 +188,7 @@ def cierre(L, t, dur, ctx):
     """14: enlaza con el 001."""
     a = sale(prog(t, 0.05, 0.4))
     L.caja(660, 420, 860 * a, 500 * a, relleno=PANEL, borde=CIAN, grosor=5, radio=30)
-    esfera(L, 660, 350, 160 * a, -ctx.T * 40)
+    esfera(L, 660, 355, 135 * a, -ctx.T * 40)
     L.texto(660, 570, "La Tierra gira a 1.600 km/h:", 44 * a, BLANCO, "black")
     L.texto(660, 625, "¿por qué no lo notas?", 44 * a, AMARILLO, "black")
     b = rebote(prog(t, 1.4, 0.4))

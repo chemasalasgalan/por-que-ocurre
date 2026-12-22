@@ -93,13 +93,13 @@ def juntos(L, t, dur, ctx):
         if p > 0.05:
             rotulo(L, 330, y, s, 52, c, p)
             L.flecha(1180, y, 1180 + 420 * p, y, c, 16, 46)
-    rotulo(L, 960, 330, "todo a la vez: no notas nada", 50, AMARILLO, rebote(prog(t, dur * 0.6, 0.35)))
+    rotulo(L, 960, 70, "todo a la vez: no notas nada", 50, AMARILLO, rebote(prog(t, dur * 0.6, 0.35)))
 
 
 def continua(L, t, dur, ctx):
     """6: si el suelo se para, todo lo demás continúa."""
     r = dur * 0.4
-    v = max(0.0, t - r)
+    v = max(0.0, t - r) * 0.55
     calle(L, 0, 0.8)
     figura(L, 760 + 900 * v, 606 - 330 * v, 1.15, 0.0 if v == 0 else 1.1 + 0.5 * v, ctx.T, vuela=v > 0)
     coche(L, 300 + 900 * v, 750 - 120 * v, 1.1, -0.35 * v, CIAN)
@@ -107,7 +107,7 @@ def continua(L, t, dur, ctx):
     rotulo(L, 960, 790, "suelo: 0 km/h", 56, ROJO, p)
     if v > 0:
         estelas(L, ctx.T, 0.9, 26)
-        rotulo(L, 960, 150, "todo lo demás continúa", 68, AMARILLO, rebote(prog(v, 0, 0.35)))
+        rotulo(L, 960, 150, "todo lo demás continúa", 68, AMARILLO, rebote(prog(v, 0, 0.2)))
 
 
 def viento(L, t, dur, ctx):
@@ -241,4 +241,8 @@ CLAVES = {"frenazo": "naranja", "autobus": "amarillo", "ecuador": "cian", "seten
 
 PLANOS = {}
 
-PLANOS_REALES = []
+PLANOS_REALES = [{"linea": 3, "dura": 3.2, "archivo": "Crew_Earth_Observations_(4K).webm", "desde": 12.0,
+                  "credito": "Imagen: NASA Johnson (dominio público)", "credito_en": "Image: NASA Johnson (public domain)"},
+                 {"linea": 7, "retraso": 2.0, "dura": 3.0, "archivo": "International_Space_Station_Captures_Views_of_Hurricane_Lane.webm",
+                  "desde": 30.0, "credito": "Huracán Lane (2018): NASA Goddard, CC BY 2.0",
+                  "credito_en": "Hurricane Lane (2018): NASA Goddard, CC BY 2.0"}]

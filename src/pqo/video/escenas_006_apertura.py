@@ -188,7 +188,7 @@ def tu_no(L, t, dur, ctx):
         figura(L, 900, 606, 1.0, 0.0, ctx.T)
         rotulo(L, 960, 150, "el suelo se para", 72, BLANCO, rebote(prog(t, 0.05, 0.3)))
         return
-    v = (t - r)
+    v = (t - r) * 0.62
     for i in range(5):                                         # estela
         u = v - 0.05 * i
         if u > 0:
@@ -208,7 +208,7 @@ def disparado(L, t, dur, ctx):
         for dx, r in ((-60, 34), (0, 52), (62, 38)):
             L.circulo(x + dx, y, r, relleno=(232, 242, 250, 120))
     estelas(L, ctx.T, 1.0, 26)
-    figura(L, 520 + 14 * math.sin(ctx.T * 5), 520 + 18 * math.sin(ctx.T * 3.3), 1.7, 1.25, ctx.T, vuela=True)
+    figura(L, 420 + 14 * math.sin(ctx.T * 5), 520 + 18 * math.sin(ctx.T * 3.3), 1.45, 1.25, ctx.T, vuela=True)
     p = sale(prog(t, 0.3, 1.8))
     L.caja(1330, 380, 860, 330, relleno=PANEL, borde=AMARILLO, grosor=6, radio=40)
     L.texto(1330, 340, "≈ " + miles(round(1270 * p / 10) * 10 if p < 1 else 1270), 170, AMARILLO, "black")

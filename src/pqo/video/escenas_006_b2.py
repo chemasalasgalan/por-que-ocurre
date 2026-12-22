@@ -156,13 +156,13 @@ def continente(L, t, dur, ctx):
 
 def andando(L, t, dur, ctx):
     """14: en ese mapa podrías rodear la Tierra andando."""
-    esfera(L, 960, 1010, 640, -20 - ctx.T * 16, 1.0, inclina=0.0)
+    esfera(L, 960, 1010, 640, -20 - ctx.T * 16, 1.0, inclina=1.52)      # vista desde el polo: el borde es el ecuador
     paso = math.sin(ctx.T * 9)
     figura(L, 960, 270 + 5 * abs(paso), 1.0, 0.04 * paso, ctx.T, NARANJA)
     for i in range(6):                                             # huellas que quedan atrás
         a = -0.13 * (i + 1) - (ctx.T * 0.28 % 0.13)
         L.circulo(960 + 652 * math.sin(a), 1010 - 652 * math.cos(a), 11 - i, relleno=(90, 60, 40, 220 - 30 * i))
-    rotulo(L, 960, 640, "sin mojarte los pies", 66, AMARILLO, rebote(prog(t, dur * 0.6, 0.35)))
+    rotulo(L, 960, 760, "sin mojarte los pies", 66, AMARILLO, rebote(prog(t, dur * 0.6, 0.35)))
 
 
 def casa_hundida(L, t, dur, ctx):
