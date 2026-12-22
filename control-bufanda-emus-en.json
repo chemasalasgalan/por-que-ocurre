@@ -1,0 +1,51 @@
+{
+  "short": "emus",
+  "idioma": "en",
+  "duracion_s": 29.78,
+  "alineacion": "reconocedor de voz en 9 de 9 líneas; proporcional en el resto",
+  "escenas": [
+    [
+      0.0,
+      "gancho"
+    ],
+    [
+      3.9199999999999995,
+      "trigo"
+    ],
+    [
+      8.94,
+      "ejercito"
+    ],
+    [
+      12.88,
+      "atasco"
+    ],
+    [
+      15.88,
+      "camion"
+    ],
+    [
+      18.7,
+      "retirada"
+    ],
+    [
+      20.68,
+      "segunda"
+    ],
+    [
+      23.939999999999998,
+      "final"
+    ]
+  ],
+  "texto": [
+    "Australia once sent machine guns to fight birds. And the birds won.",
+    "It was 1932. Around twenty thousand emus were invading the wheat fields.",
+    "So the army sent three men, two machine guns, and ten thousand bullets.",
+    "In one ambush, the gun jammed, and the emus just ran.",
+    "Then they put a gun on a truck. The emus were faster.",
+    "Within a week, the soldiers were pulled out.",
+    "They came back and tried for weeks. It barely made a difference.",
+    "Even their own commander compared the emus to tanks.",
+    "Who would you have bet on? Tell me in the comments."
+  ]
+}
