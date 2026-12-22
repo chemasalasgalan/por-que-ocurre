@@ -30,6 +30,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install "kokoro>=0.9.4" soundfile numpy scipy pillow PyYAML pytest faster-whisper
+          # misaki (inglés) trae spacy-curated-transformers, que rompe con torch reciente y no hace falta
+          pip uninstall -y spacy-curated-transformers curated-transformers || true
       - name: Pruebas
         run: python -m pytest -q tests/test_monigote.py
       - name: Producir
