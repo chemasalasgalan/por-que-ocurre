@@ -1,12 +1,12 @@
 {
   "idioma": "es",
   "textos_sin_traducir": [],
-  "duracion_s": 234.8,
+  "duracion_s": 234.9,
   "duracion_min": 3.91,
   "bloques": {
     "apertura": 32.67,
     "b1": 68.07,
-    "b2": 70.53,
+    "b2": 70.63,
     "b3": 63.53
   },
   "subtitulos": 207,
@@ -21,7 +21,7 @@
   "musica": "una sola pista continua para todo el vídeo",
   "silencios_marcados": 4,
   "version_de_revision_kbps": {
-    "video": 3097,
+    "video": 3096,
     "audio": 112
   }
 }
