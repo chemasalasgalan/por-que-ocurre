@@ -19,16 +19,26 @@ FPS = 30
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--short", required=True)
-    ap.add_argument("--tiempos", required=True)
+    ap.add_argument("--tiempos")
     ap.add_argument("--salida", default="f")
     ap.add_argument("--segundos")
+    ap.add_argument("--escena", help="renderiza un solo fotograma de esa escena (miniatura)")
     ap.add_argument("--trozo", type=int, default=0)
     ap.add_argument("--trozos", type=int, default=1)
     ap.add_argument("--muestras", type=int, default=16)
     ap.add_argument("--escala", type=int, default=100)
     a = ap.parse_args()
-    P = json.load(open(a.tiempos, encoding="utf-8"))
     G = importlib.import_module(a.short)
+    if a.escena:
+        estudio.nuevo()
+        f = getattr(G, a.escena)()
+        estudio.ajustes(a.muestras, a.escala)
+        f(0.0, 1.0, 0.0)
+        os.makedirs(a.salida, exist_ok=True)
+        bpy.context.scene.render.filepath = os.path.abspath(os.path.join(a.salida, f"{a.short}-{a.escena}.jpg"))
+        bpy.ops.render.render(write_still=True)
+        return
+    P = json.load(open(a.tiempos, encoding="utf-8"))
     # con la tarjeta final encima no hace falta seguir animando: se congela el último fotograma
     hasta = min(P["dur"], P["inicio_cierre"] + 0.5) if P.get("inicio_cierre") else P["dur"]
     total = int(hasta * FPS)

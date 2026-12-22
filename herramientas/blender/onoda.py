@@ -221,6 +221,24 @@ def final():
         cam((0.5 - 0.3 * k, -4.9 - 0.8 * k, 1.8), (0, 0, 1.90))
     return f
 
+def miniatura():
+    """Fotograma único para la miniatura: primer plano del soldado, sorprendido, con panfletos cayendo."""
+    selva(3)
+    luces_selva()
+    n, cam = _onoda(), camara(52)
+    P = mat((252, 246, 226), 0.8)
+    rng = random.Random(11)
+    for x, y, z, e in ((-0.85, -0.9, 2.55, 1.0), (0.80, -0.8, 2.75, 0.9), (-0.95, 0.5, 1.75, 1.0), (1.0, 0.3, 1.9, 1.0), (0.62, -1.3, 1.10, 0.9),
+                       (-0.62, -1.4, 0.95, 0.9)):
+        panfleto(P, (x, y, z), (rng.uniform(-0.6, 0.6), rng.uniform(-0.7, 0.7), rng.uniform(-0.6, 0.6)), 1.2 * e)
+    for x, y, e in ((-1.0, -1.0, 1.0), (1.0, -1.0, 1.0)):
+        planta(rng, (x, y, 0), e, 9)
+
+    def f(t, dur, T):
+        n.poner(0.6, pose("arriba"), (0, 0, 0), 0.05, (-0.02, 0.10, 0.08), "o", 0.18, 0.07, 0.6, 1.35)
+        cam((0.35, -4.3, 1.75), (0, 0, 1.80))
+    return f
+
 
 def _padres(o):
     r = []
