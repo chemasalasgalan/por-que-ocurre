@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 2026-12-22 | Voz de Scarf Tales: am_fenrir de Kokoro a velocidad 1,12 (unas 166 palabras por minuto) | Parecida a la de los Shorts de referencia (hombre joven de EE. UU., 160-175 ppm); preferida a 6 mezclas | Chema |
 | 2026-12-22 | Nombre del canal inglés: «Scarf Tales» (@ScarfTales); lo programado en inglés sin publicar pasa a privado | Reconversión de Why It Happens; empezar limpio con la bufanda | Chema |
 | 2026-12-19 | Why It Happens se reconvierte en la versión inglesa de La Bufanda Cuenta (no se borra) | Sus datos no dan futuro como canal de ciencia en inglés; ya está verificado | Chema |
 | 2026-12-19 | Nombre del canal: «La Bufanda Cuenta»; la bufanda pasa a ser el sello del personaje (roja, enorme, con cola que ondea) | Más icónico y con carisma | Chema |
