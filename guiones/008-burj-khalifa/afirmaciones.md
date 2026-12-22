@@ -11,6 +11,6 @@ Fuentes abiertas el 22 dic 2026 (WebFetch) salvo que se indique «búsqueda». P
 | Más de 40 pruebas de túnel de viento; casi todas las maquetas a 1:500 | https://engineeringjunkies.com/why-does-burj-khalifa-have-that-shape/ ; https://arquiteturadoimpossivel.com/en/obras/burj-khalifa.html | Verificado |
 | Maquetas tan altas como una persona | 829,8 / 500 = 1,66 m | Cálculo propio |
 | Diseño inicial de 518 m; creció 310 m, como la torre Eiffel | https://engineeringjunkies.com/why-does-burj-khalifa-have-that-shape/ (cita a Bill Baker) | Verificado |
-| 192 pilotes, a más de 50 m; aguantan por rozamiento, sin llegar a roca dura | https://en.wikipedia.org/wiki/Burj_Khalifa ; https://arquiteturadoimpossivel.com/en/obras/burj-khalifa.html | Verificado |
+| «Casi doscientos» pilotes (192 o 194 según la fuente) de unos 43 m; aguantan por rozamiento, sin llegar a roca dura | https://en.wikipedia.org/wiki/Burj_Khalifa ; https://arquiteturadoimpossivel.com/en/obras/burj-khalifa.html | Verificado |
 | Limpiar las ventanas: 36 personas, de 3 a 4 meses | https://en.wikipedia.org/wiki/Burj_Khalifa | Verificado |
 | El columpio y el cable que zumba | — | Explicación propia |
