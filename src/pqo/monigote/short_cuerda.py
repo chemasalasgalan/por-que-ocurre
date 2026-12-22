@@ -26,12 +26,12 @@ GUION = {
         ("Simon couldn't see him or hear him, and he was slowly being pulled down too.", "tiron"),
         ("After more than an hour, he made a choice. He cut the rope.", "corte"),
         ("Joe fell into a deep crevasse. Simon thought he was dead.", "grieta"),
-        ("But Joe survived, and crawled for three days back to camp.", "arrastra"),
+        ("But Joe survived, and crawled for days back to camp.", "arrastra"),
         ("And Joe has always said he would have done the same.", "final"),
     ],
 }
 
-MOSTRAR = {"montaña": "SIULA GRANDE", "altura": "6,344 m"}
+MOSTRAR = {"montaña": "SIULA GRANDE", "altura": "20,814 FT"}
 
 EFECTOS = {
     "gancho": [(0.9, "impacto")],
@@ -279,7 +279,6 @@ def grieta(d, t, dur, T, S, idioma):
     if t > 1.0:
         _nico(d, S, 860, 900, 70, "de_pie", "preocupado", T, mira=-1)
         _t(d, S, 640, 760, "JOE?!", 84 * _pop(t, 1.0), (255, 255, 255))
-    _t(d, S, 230, 1100, "200+ FT", 70 * _pop(t, 0.3), AMARILLO)
 
 
 def arrastra(d, t, dur, T, S, idioma):
@@ -294,7 +293,7 @@ def arrastra(d, t, dur, T, S, idioma):
     # tienda del campamento a la derecha
     d.polygon([(860 * S, 1180 * S), (960 * S, 1020 * S), (1060 * S, 1180 * S)], fill=(230, 120, 40), outline=NEGRO,
               width=6 * S)
-    _t(d, S, 540, 600, f"DAY {dia}", 100 * _pop(t % (dur / 3 or 1)), AMARILLO)
+    _t(d, S, 540, 600, "FOR DAYS", 100 * _pop(t), AMARILLO)
     _t(d, S, 540, 710, "5 MILES", 60)
 
 
@@ -304,5 +303,5 @@ def final(d, t, dur, T, S, idioma):
     d.rectangle([0, 1300 * S, 1080 * S, 1920 * S], fill=NIEVE)
     _joe(d, S, 380, 1160, 60, brazos=(-30, 120), piernas=((-15, 0), (15, 0)), cara="sonrie")
     _nico(d, S, 690, 1300, 86, "de_pie", "risa" if t > 0.6 else "normal", T, mira=-1, viento=0.9)
-    _t(d, S, 540, 600, "\u201cI'D HAVE DONE", 74 * _pop(t, 0.6), (255, 255, 255))
-    _t(d, S, 540, 690, "THE SAME.\u201d", 74 * _pop(t, 0.6), AMARILLO)
+    _t(d, S, 540, 600, "JOE SAYS HE'D HAVE", 70 * _pop(t, 0.6), (255, 255, 255))
+    _t(d, S, 540, 690, "DONE THE SAME.", 70 * _pop(t, 0.6), AMARILLO)
