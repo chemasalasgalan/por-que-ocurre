@@ -1,7 +1,7 @@
 {
   "short": "eiffel",
   "idioma": "en",
-  "duracion_s": 30.62,
+  "duracion_s": 31.16,
   "alineacion": "reconocedor de voz en 10 de 10 líneas; proporcional en el resto",
   "escenas": [
     [
@@ -9,11 +9,11 @@
       "gancho"
     ],
     [
-      3.6999999999999997,
+      3.6799999999999997,
       "periodico"
     ],
     [
-      8.98,
+      9.02,
       "disfraz"
     ],
     [
@@ -21,23 +21,23 @@
       "reunion"
     ],
     [
-      16.196624999999994,
+      16.197208333333332,
       "soborno"
     ],
     [
-      18.38,
+      18.88,
       "huida"
     ],
     [
-      19.959999999999997,
+      20.479999999999997,
       "verguenza"
     ],
     [
-      22.363458333333323,
+      22.919999999999998,
       "vuelta"
     ],
     [
-      24.5,
+      25.02,
       "final"
     ]
   ],
@@ -46,7 +46,7 @@
     "Paris, 1925. Victor Lustig read that the tower cost too much to maintain.",
     "So he pretended to be a government official.",
     "He told a group of scrap dealers that the tower was for sale. And that it was top secret.",
-    "One of them paid him a bribe to win the deal.",
+    "One of them believed it, and paid him to win the deal.",
     "Lustig took the money and ran.",
     "And the buyer was too embarrassed to call the police.",
     "So Lustig came back, and tried it again.",
