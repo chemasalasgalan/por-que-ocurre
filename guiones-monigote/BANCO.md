@@ -21,12 +21,14 @@ Reglas del banco:
 
 ## Ideas con pregunta final (22 dic 2026)
 
+Regla nueva (22 dic, tras el verificador del Short «cuerda»): cada cifra se cruza entre todas las fuentes abiertas; si discrepan, no se dice la cifra o se usa una fórmula que valga para todas.
+
 Formato pedido por Chema: la historia engancha en el primer segundo y acaba preguntando al espectador qué habría hecho, con «Subscribe for more stories» (el cierre ya está en `herramientas/short_bufanda.py`). Lo que más funciona en 2026 en canales pequeños (NexLev, Shorts desde junio): historias reales de una decisión sorprendente con giro final, por ejemplo «Why a Climber Cut the Rope Holding His Friend» (1,5 M), «The Guard Who Unhooked His Own Carriage» (1,0 M, canal de 2.000 suscriptores), «Their Wheels Wouldn't Fold Up, So They Kept Flying» (1,8 M), «He Begged to Stay in Prison for 5 More Years!» (7,3 M) o «WOULD YOU OPEN THE DOOR?» (2,3 M).
 
 | N.º | Gancho en pantalla | Historia y giro | Pregunta final | Fuente abierta |
 |---|---|---|---|---|
 | I1 | 5 NUCLEAR MISSILES. / HE DIDN'T REPORT THEM. | 26 sep 1983: el sistema soviético marca 5 misiles de EE. UU.; Petrov lo da por falsa alarma porque un ataque real sería masivo. Era el sol sobre las nubes. No le premiaron ni le castigaron | Would you have reported it? | [Wikipedia](https://en.wikipedia.org/wiki/Stanislav_Petrov) |
-| I2 | HE CUT THE ROPE / HOLDING HIS FRIEND. | Siula Grande, 1985: Simpson se rompe la pierna; Yates, sin poder subirle, corta la cuerda para no caer los dos. Simpson cae a una grieta, sobrevive y se arrastra 3 días y 8 km hasta el campamento | Would you have cut it? | [Touching the Void](https://en.wikipedia.org/wiki/Touching_the_Void_(book)) |
+| I2 | HE CUT THE ROPE / HOLDING HIS FRIEND. | Siula Grande, 1985: Simpson se rompe la pierna; Yates, sin poder subirle, corta la cuerda para no caer los dos. Simpson cae a una grieta, sobrevive y se arrastra durante días unos 8 km hasta el campamento (las fuentes discrepan: 3 o 4 días) | Would you have cut it? | [Touching the Void](https://en.wikipedia.org/wiki/Touching_the_Void_(book)) |
 | I3 | HE SOLD THE EIFFEL TOWER. / THEN TRIED AGAIN. | 1925: Lustig se hace pasar por alto cargo del ministerio y «vende» la torre como chatarra a André Poisson. Vuelve a intentarlo, alguien avisa a la policía y huye a EE. UU. | Would you have fallen for it? | [Wikipedia](https://en.wikipedia.org/wiki/Victor_Lustig) |
 | I4 | AN ARMY WENT TO WAR / AGAINST BIRDS. | Australia, 1932: un mayor, dos soldados y dos ametralladoras contra unos 20.000 emús. Casi 10.000 balas y el problema siguió. El mayor dijo que resistían las balas «con la invulnerabilidad de un tanque» | Who would you have bet on? | [Wikipedia](https://en.wikipedia.org/wiki/Emu_War) |
 | I5 | 42 BALLOONS. / ONE LAWN CHAIR. | 2 jul 1982: Larry Walters sube a unos 4.900 m en una silla de jardín; baja a perdigonazos, se engancha en un cable y deja sin luz un barrio 20 minutos. Multa de 1.500 $. «Un hombre no puede quedarse sentado» | Would you have tried it? | [Wikipedia](https://en.wikipedia.org/wiki/Lawnchair_Larry_flight) |
