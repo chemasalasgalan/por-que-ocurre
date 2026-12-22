@@ -68,7 +68,7 @@ def columpio(L, t, dur, ctx):
         f = (u * w / math.tau) % 1
         g = math.exp(-((min(f, 1 - f)) * 9) ** 2)
         x = 960 + 470 * math.sin(-amp) - 130
-        mano(L, x - 70 + 60 * g, 220 + 470 * math.cos(amp) - 90, 0.9)
+        mano(L, x + 5 + 60 * g, 220 + 470 * math.cos(amp) - 90, 0.9)
         rotulo(L, 960, 110, "empujoncitos en el momento justo", 58, AMARILLO, rebote(prog(u, 0.4, 0.35)))
 
 
@@ -199,6 +199,7 @@ MOSTRAR = {**MOSTRAR}
 CLAVES = {"columpio": "amarillo", "justo": "amarillo", "viento": "cian", "rascacielos": "cian", "remolinos": "cian", "remolino": "cian",
           "izquierda": "cian", "derecha": "naranja", "ritmo": "amarillo", "columpia": "naranja", "cable": "amarillo", "vez": "naranja"}
 PLANOS = {}
-PLANOS_REALES = [{"linea": 5, "retraso": 1.2, "dura": 3.3, "archivo": "vortices-canarias.webm", "desde": 0.0,
+PLANOS_REALES = [{"linea": 5, "retraso": 1.2, "dura": 2.3, "archivo": "vortices-canarias.webm", "desde": 0.9,
+                  "recorte": "crop=iw*0.5:ih*0.5:iw*0.18:ih*0.40,eq=contrast=1.35:brightness=0.10",
                   "credito": "Remolinos de nubes tras las islas Canarias, vistos por satélite: NOAA / CIRA (dominio público)",
                   "credito_en": "Cloud vortices behind the Canary Islands, seen by satellite: NOAA / CIRA (public domain)"}]

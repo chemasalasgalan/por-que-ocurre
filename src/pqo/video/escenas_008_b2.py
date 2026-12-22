@@ -211,6 +211,6 @@ CLAVES = {"cielo": "cian", "griega": "amarillo", "alas": "amarillo", "tripode": 
           "forma": "amarillo", "viento": "cian", "izquierda": "cian", "derecha": "naranja", "bailar": "amarillo", "cuarenta": "amarillo",
           "quinientas": "amarillo", "persona": "cian"}
 PLANOS = {}
-PLANOS_REALES = [{"linea": 12, "dura": 2.6, "archivo": "vortices-guadalupe.webm", "desde": 0.3,
+PLANOS_REALES = [{"linea": 12, "dura": 2.6, "archivo": "vortices-guadalupe.webm", "desde": 0.3, "recorte": "crop=iw*0.88:ih*0.88:0:0",
                   "credito": "Remolinos de nubes tras la isla Guadalupe (México): NOAA / CIRA (dominio público)",
                   "credito_en": "Cloud vortices behind Guadalupe Island (Mexico): NOAA / CIRA (public domain)"}]
