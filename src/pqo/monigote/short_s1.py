@@ -33,6 +33,19 @@ GUION = {
     ],
 }
 
+# efectos de sonido de cada escena: (segundos desde que empieza, nombre en audio.mezclar)
+EFECTOS = {
+    "salida": [(0.4, "silbido"), (1.6, "silbido")],
+    "anden": [(0.15, "toque")],
+    "reloj_previsto": [(0.3, "toque"), (0.8, "toque2"), (1.3, "toque")],
+    "reloj_real": [(0.5, "impacto")],
+    "nadie": [(0.3, "toque2")],
+    "siguiente": [(0.1, "silbido")],
+    "disculpa": [(0.1, "barrido"), (0.75, "impacto")],
+    "puertas": [(0.2, "barrido"), (1.0, "impacto")],
+    "final": [(1.2, "impacto")],
+}
+
 FUENTE = Path(__file__).resolve().parents[3] / "recursos" / "fuentes" / "Inter-Black.otf"
 CIELO_A, CIELO_B = (120, 178, 232), (196, 226, 246)
 ANDEN = (196, 196, 192)
