@@ -27,5 +27,4 @@
 | 2026-12-07 | Rótulos tapados por los subtítulos | Escenas por debajo de y≈860 | Escenas siempre por encima de y≈860 |
 
 | 2026-12-22 | La voz inglesa (Kokoro) falló en Actions: spacy-curated-transformers usa torch.jit.script, que ya no existe | misaki instala esa dependencia y torch se actualizó | Los flujos la desinstalan tras instalar kokoro (PR #60); el flujo «Short Bufanda» pasa las pruebas antes de producir |
-
-| 22 dic 2026 | Short «cuerda»: cifras de una sola fuente que otra contradecía (caída de 200+ ft frente a 50 ft; 3 frente a 4 días) y una cita en estilo directo que la fuente da en indirecto | No se cruzaron las fuentes entre sí | Cada cifra se cruza entre todas las fuentes abiertas; si discrepan, se quita o se usa una fórmula común. Paráfrasis sin comillas |
+| 22 dic 2026 | Short «cuerda»: cifras de una sola fuente que otra contradecía (caída de 200+ ft frente a 50 ft; 3 frente a 4 días) y una cita en estilo directo que la fuente da en indirecto | No se cruzaron las fuentes entre sí | Cada cifra se cruza entre todas las fuentes abiertas; si discrepan, se quita o se usa una fórmula común. Paráfrasis sin comillas. Además, «20,814 FT» se salía por la derecha en el pico de la animación: prueba nueva `test_textos_de_los_shorts_caben_en_pantalla` (PR #69) |
