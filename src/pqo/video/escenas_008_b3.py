@@ -208,7 +208,7 @@ ESCENAS = [(1, crece, "impacto"), (6, pilotes, "barrido"), (8, rozamiento, "barr
            (11, trampa, "silbido"), (13, cierre, "barrido")]
 EFECTOS = [(2, 1.6, "toque"), (4, 0.1, "toque"), (4, 0.9, "toque"), (4, 1.7, "toque2"), (5, 2.0, "impacto"), (7, 0.05, "impacto"),
            (8, 1.6, "toque"), (9, 2.2, "impacto"), (12, 0.2, "impacto")]
-SILENCIOS = [(1, 0.4), (12, 0.4)]
+SILENCIOS = [(12, 0.4)]
 MOSTRAR = {**MOSTRAR}
 CLAVES = {"sorpresa": "amarillo", "quinientos": "amarillo", "dieciocho": "amarillo", "mas": "amarillo", "trescientos": "amarillo",
           "eiffel": "naranja", "roca": "naranja", "pilotes": "amarillo", "rozamiento": "cian", "arena": "amarillo", "alto": "amarillo",
