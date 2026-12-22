@@ -28,7 +28,8 @@ F_NEGRA = RAIZ / "recursos" / "fuentes" / "Inter-Black.otf"
 NEGRO = (20, 20, 24)
 BLANCO = (255, 255, 255)
 MOSTAZA = (242, 176, 44)
-VOCES = {"en": ("am_michael", 1.0), "es": ("em_santa", 0.9)}
+# en: am_fenrir a 1,12 (unas 166 palabras por minuto), elegida por Chema el 22 dic 2026
+VOCES = {"en": ("am_fenrir", 1.12), "es": ("em_santa", 0.9)}
 SUB_Y = 1470
 
 
@@ -117,6 +118,9 @@ def main():
         print(json.dumps({"duracion_s": round(P["dur"], 1), "escenas": P["escenas"]}))
         return 0
     eventos = [(0.05, "impacto")] + [(e[0], "barrido") for e in P["escenas"][1:]]
+    efectos = getattr(P["G"], "EFECTOS", {})
+    for ini, escena in P["escenas"]:          # efectos propios de cada escena, en segundos desde su inicio
+        eventos += [(ini + dt, nombre) for dt, nombre in efectos.get(escena, [])]
     pista = mezclar(P["voz"], P["dur"], eventos, [], con_musica=True)
     wav = out / f"{base}.wav"
     wavfile.write(wav, FS, (pista * 32767).astype(np.int16))
