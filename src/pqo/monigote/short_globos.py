@@ -188,7 +188,7 @@ def cable(d, t, dur, T, S, idioma):
     for x in (120, 960):
         d.rectangle([(x - 14) * S, 900 * S, (x + 14) * S, 1400 * S], fill=(120, 84, 56), outline=NEGRO, width=5 * S)
         d.rectangle([(x - 80) * S, 930 * S, (x + 80) * S, 952 * S], fill=(120, 84, 56), outline=NEGRO, width=5 * S)
-    y = 760 + 330 * _suave(t / 1.6)
+    y = 905 + 185 * _suave(t / 1.6)
     for dy in (0, 26):
         d.line([(120 * S, (930 + dy) * S), (540 * S, (1000 + dy) * S), (960 * S, (930 + dy) * S)], fill=(40, 40, 44), width=6 * S)
     _larry(d, S, 540, y, 0.85, T, "preocupado", arriba=330, n=30)
@@ -212,3 +212,4 @@ def final(d, t, dur, T, S, idioma):
     nico(d, S, 320, 1410, 88, "encoge", "risa" if t < 1.8 else "serio", T)
     if t > 1.8:
         _t(d, S, 540, 600, "NEVER AGAIN.", 104 * _pop(t, 1.8), AMARILLO)
+        _t(d, S, 540, 710, "DON'T TRY THIS!", 74 * _pop(t, 1.8), ROJO)
