@@ -63,7 +63,14 @@ def test_textos_de_los_shorts_caben_en_pantalla():
             x0, _, x1, _ = _f(tam, 1).getbbox(s, stroke_width=int(grosor), anchor="mm")
             if x + x0 < 0 or x + x1 > 1080:
                 fuera.append((_n, s, round(x + x0), round(x + x1)))
+
+        def medir_cartel(d_, S, x, y, s, tam=60, color=None, _n=nombre):
+            w = 30 + len(s) * tam * 0.36
+            if x - w < 0 or x + w > 1080:
+                fuera.append((_n, f"cartel {s}", round(x - w), round(x + w)))
         G._t, original = medir, G._t
+        if hasattr(G, "_cartel"):
+            G._cartel, cartel = medir_cartel, G._cartel
         try:
             for _, escena in G.GUION["en"]:
                 if escena:
@@ -72,4 +79,6 @@ def test_textos_de_los_shorts_caben_en_pantalla():
                         getattr(G, escena)(d, t, 4.0, t, 1, "en")
         finally:
             G._t = original
+            if hasattr(G, "_cartel"):
+                G._cartel = cartel
         assert not fuera, sorted(set(fuera))

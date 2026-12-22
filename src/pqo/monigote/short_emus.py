@@ -21,7 +21,7 @@ GUION = {
         ("In one ambush, the gun jammed, and the emus just ran.", "atasco"),
         ("Then they put a gun on a truck. The emus were faster.", "camion"),
         ("Within a week, the soldiers were pulled out.", "retirada"),
-        ("They came back and tried for weeks. It barely made a difference.", "segunda"),
+        ("They came back and tried for weeks. It didn't solve the problem.", "segunda"),
         ("Even their own commander compared the emus to tanks.", "final"),
     ],
 }
@@ -203,7 +203,7 @@ def retirada(d, t, dur, T, S, idioma):
     x = 480 - 240 * _suave(t / max(dur, 0.1))
     nico(d, S, x, 1390, 84, paso(T), "preocupado", T, mira=-1, viento=1.0, bote=False, sombrero="soldado")
     _emu(d, S, 820, 1390, 1.25, -1, T)
-    _t(d, S, 540, 560, "DAY 6", 80 * _pop(t), BLANCO)
+    _t(d, S, 540, 560, "WITHIN A WEEK", 80 * _pop(t), BLANCO)
     if t > 0.8:
         _t(d, S, 540, 670, "RETREAT!", 116 * _pop(t, 0.8), ROJO)
 
@@ -211,9 +211,9 @@ def retirada(d, t, dur, T, S, idioma):
 def segunda(d, t, dur, T, S, idioma):
     _campo(d, S)
     for k in range(9):
-        _emu(d, S, 130 + 105 * k, 1230 + (k % 2) * 40, 0.62, 1 if k % 2 else -1, T + k)
-    _arma(d, S, 400, 1420, 0.8)
-    nico(d, S, 270, 1440, 60, "manos_cadera", "preocupado", T, sombrero="soldado")
+        _emu(d, S, 130 + 105 * k, 1170 + (k % 2) * 40, 0.62, 1 if k % 2 else -1, T + k)
+    _arma(d, S, 430, 1325, 0.8)
+    nico(d, S, 270, 1395, 66, "manos_cadera", "preocupado", T, sombrero="soldado")
     _t(d, S, 540, 560, "ROUND 2", 96 * _pop(t), BLANCO)
     if t > 2.0:
         _t(d, S, 540, 680, "STILL HERE", 104 * _pop(t, 2.0), AMARILLO)

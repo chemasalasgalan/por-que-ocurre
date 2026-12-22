@@ -19,8 +19,8 @@ GUION = {
         ("This man sold the Eiffel Tower. And then he tried to do it again.", "gancho"),
         ("Paris, 1925. Victor Lustig read that the tower cost too much to maintain.", "periodico"),
         ("So he pretended to be a government official.", "disfraz"),
-        ("He told a group of scrap dealers that the tower was for sale. And that it was top secret.", "reunion"),
-        ("One of them believed it, and paid him to win the deal.", "soborno"),
+        ("He told a scrap dealer that the tower was for sale. And that it was top secret.", "reunion"),
+        ("The dealer believed it, and paid him.", "soborno"),
         ("Lustig took the money and ran.", "huida"),
         ("And the buyer was too embarrassed to call the police.", "verguenza"),
         ("So Lustig came back, and tried it again.", "vuelta"),
@@ -158,9 +158,7 @@ def reunion(d, t, dur, T, S, idioma):
     if t > 1.6:
         _cartel(d, S, 325, 730, "FOR SALE", 70 * _pop(t, 2.0) if t > 2.0 else 70)
     nico(d, S, 190, 1410, 70, "senala", "serio", T, sombrero="chistera")
-    for k, x in enumerate((520, 690, 860, 1000)):
-        figurante(d, S, x, 1410, 52, ropa=((92, 108, 140), (140, 96, 84), (96, 124, 96), (120, 104, 130))[k],
-                  cara="o" if t > 2.0 else "recta")
+    figurante(d, S, 780, 1410, 82, ropa=(92, 108, 140), cara="o" if t > 2.0 else "recta")
     if t > 3.4:
         _t(d, S, 800, 700, "TOP SECRET", 64 * _pop(t, 3.4), ROJO)
 
