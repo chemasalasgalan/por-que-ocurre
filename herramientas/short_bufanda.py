@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import pickle
 import subprocess
 import sys
 from pathlib import Path
@@ -150,10 +151,23 @@ def main():
     ap.add_argument("--salida", default="out")
     ap.add_argument("--sin-cierre", action="store_true")
     ap.add_argument("--con-cierre", action="store_true")
+    ap.add_argument("--guardar", help="carpeta: solo voz y tiempos, para renderizar en 3D")
+    ap.add_argument("--cargar", help="voz.pkl de --guardar")
     a = ap.parse_args()
     out = RAIZ / a.salida
     out.mkdir(parents=True, exist_ok=True)
-    P = preparar(a.short, a.idioma, a.simulado, False if a.sin_cierre else (True if a.con_cierre else None))
+    if a.cargar:                              # voz y tiempos ya hechos (flujo Short 3D): los mismos que usó Blender
+        P = pickle.loads(Path(a.cargar).read_bytes())
+        P["G"] = importlib.import_module(f"pqo.monigote.short_{a.short}")
+    else:
+        P = preparar(a.short, a.idioma, a.simulado, False if a.sin_cierre else (True if a.con_cierre else None))
+    if a.guardar:
+        c = Path(a.guardar)
+        c.mkdir(parents=True, exist_ok=True)
+        (c / "voz.pkl").write_bytes(pickle.dumps({k: v for k, v in P.items() if k != "G"}))
+        (c / "tiempos.json").write_text(json.dumps({"dur": float(P["dur"]), "inicio_cierre": P["inicio_cierre"] and float(P["inicio_cierre"]),
+                                                    "escenas": [[float(x), y] for x, y in P["escenas"]]}), encoding="utf-8")
+        return 0
     base = f"bufanda-{a.short}-{a.idioma}"
     if a.solo_fotogramas:
         for s in a.solo_fotogramas.split(","):

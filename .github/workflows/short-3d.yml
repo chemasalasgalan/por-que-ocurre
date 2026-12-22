@@ -1,0 +1,145 @@
+name: Short 3D
+
+# Short de La Bufanda con escenas en 3D: voz y tiempos -> fotogramas en Blender (en paralelo) -> montaje.
+# modo «prueba»: solo unos fotogramas, para revisar decorados antes del vídeo entero.
+on:
+  workflow_dispatch:
+    inputs:
+      short:
+        default: "onoda"
+      idioma:
+        default: "en"
+      modo:
+        description: "prueba o video"
+        default: "prueba"
+      segundos:
+        description: "segundos de la prueba"
+        default: "0.1,2,4,8,11,13,15,18,21,24,27,30,33"
+      muestras:
+        default: "16"
+
+permissions:
+  contents: write
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    outputs:
+      trozos: ${{ steps.t.outputs.trozos }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
+          pip install numpy scipy pillow PyYAML pytest
+          if [ "${{ inputs.modo }}" = "video" ]; then
+            pip install torch --index-url https://download.pytorch.org/whl/cpu
+            pip install "kokoro>=0.9.4" soundfile faster-whisper
+            pip uninstall -y spacy-curated-transformers curated-transformers || true
+          fi
+      - run: python -m pytest -q tests/test_monigote.py
+      - run: |
+          SIM=$([ "${{ inputs.modo }}" = "video" ] || echo --simulado)
+          python herramientas/short_bufanda.py --short "${{ inputs.short }}" --idioma "${{ inputs.idioma }}" $SIM --guardar voz
+          cat voz/tiempos.json
+      - id: t
+        run: |
+          if [ "${{ inputs.modo }}" = "video" ]; then N=20; else N=4; fi
+          echo "trozos=$(python -c "print(list(range($N)))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voz
+          path: voz
+  render:
+    needs: voz
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        trozo: ${{ fromJSON(needs.voz.outputs.trozos) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voz
+          path: voz
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
+          pip install "bpy==4.2.0" --extra-index-url https://download.blender.org/pypi/
+      - name: Render
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ "${{ inputs.modo }}" = "video" ]; then
+            X="--trozo ${{ matrix.trozo }} --trozos 20"
+          else
+            X="--segundos $(python -c "print(','.join('${{ inputs.segundos }}'.split(',')[${{ matrix.trozo }}::4]))")"
+          fi
+          python herramientas/blender/render_short.py --short "${{ inputs.short }}" --tiempos voz/tiempos.json --salida f --muestras "${{ inputs.muestras }}" $X 2>&1 | grep -vE "^Fra:|^$" | tail -120
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f-${{ matrix.trozo }}
+          path: f
+  montar:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voz
+          path: voz
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: f-*
+          path: f
+          merge-multiple: true
+      - run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install numpy scipy pillow PyYAML
+      - name: Montaje
+        env:
+          FOTOGRAMAS_3D: ${{ github.workspace }}/f
+        run: |
+          B="bufanda-${{ inputs.short }}-${{ inputs.idioma }}"
+          if [ "${{ inputs.modo }}" = "video" ]; then
+            ls f | wc -l
+            python herramientas/short_bufanda.py --short "${{ inputs.short }}" --idioma "${{ inputs.idioma }}" --cargar voz/voz.pkl --salida out
+          else
+            python herramientas/short_bufanda.py --short "${{ inputs.short }}" --idioma "${{ inputs.idioma }}" --cargar voz/voz.pkl --solo-fotogramas "${{ inputs.segundos }}" --salida out
+            pip install pillow && python - <<'PY'
+          from PIL import Image
+          import glob, os
+          fs = sorted(glob.glob("out/*.jpg"))
+          n = (len(fs) + 1) // 2
+          c = Image.new("RGB", (400 * n, 711 * 2))
+          for i, f in enumerate(fs):
+              c.paste(Image.open(f).resize((400, 711)), ((i % n) * 400, (i // n) * 711))
+              os.remove(f)
+          c.save("out/hoja-3d.jpg", quality=90)
+          PY
+          fi
+      - name: Publicar en la rama entregas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch entregas "$URL" entregas
+          cp out/* entregas/
+          cd entregas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Short 3D ${{ inputs.short }} (${{ inputs.modo }}), ejecución ${{ github.run_id }}"
+          for i in 1 2 3 4 5; do git push -q "$URL" entregas && break; git pull -q --rebase "$URL" entregas; sleep $((i * 5)); done
