@@ -19,6 +19,23 @@ Reglas del banco:
 | S4 | Wojtek, el oso soldado del ejército polaco | 1 | Guion v1, verificado (la parte de la munición se cuenta como testimonio) |
 | L1 | Your Life as a Roman Legionary (10-12 min) | 2 | Por investigar |
 
+## Ideas con pregunta final (22 dic 2026)
+
+Formato pedido por Chema: la historia engancha en el primer segundo y acaba preguntando al espectador qué habría hecho, con «Subscribe for more stories» (el cierre ya está en `herramientas/short_bufanda.py`). Lo que más funciona en 2026 en canales pequeños (NexLev, Shorts desde junio): historias reales de una decisión sorprendente con giro final, por ejemplo «Why a Climber Cut the Rope Holding His Friend» (1,5 M), «The Guard Who Unhooked His Own Carriage» (1,0 M, canal de 2.000 suscriptores), «Their Wheels Wouldn't Fold Up, So They Kept Flying» (1,8 M), «He Begged to Stay in Prison for 5 More Years!» (7,3 M) o «WOULD YOU OPEN THE DOOR?» (2,3 M).
+
+| N.º | Gancho en pantalla | Historia y giro | Pregunta final | Fuente abierta |
+|---|---|---|---|---|
+| I1 | 5 NUCLEAR MISSILES. / HE DIDN'T REPORT THEM. | 26 sep 1983: el sistema soviético marca 5 misiles de EE. UU.; Petrov lo da por falsa alarma porque un ataque real sería masivo. Era el sol sobre las nubes. No le premiaron ni le castigaron | Would you have reported it? | [Wikipedia](https://en.wikipedia.org/wiki/Stanislav_Petrov) |
+| I2 | HE CUT THE ROPE / HOLDING HIS FRIEND. | Siula Grande, 1985: Simpson se rompe la pierna; Yates, sin poder subirle, corta la cuerda para no caer los dos. Simpson cae a una grieta, sobrevive y se arrastra 3 días y 8 km hasta el campamento | Would you have cut it? | [Touching the Void](https://en.wikipedia.org/wiki/Touching_the_Void_(book)) |
+| I3 | HE SOLD THE EIFFEL TOWER. / THEN TRIED AGAIN. | 1925: Lustig se hace pasar por alto cargo del ministerio y «vende» la torre como chatarra a André Poisson. Vuelve a intentarlo, alguien avisa a la policía y huye a EE. UU. | Would you have fallen for it? | [Wikipedia](https://en.wikipedia.org/wiki/Victor_Lustig) |
+| I4 | AN ARMY WENT TO WAR / AGAINST BIRDS. | Australia, 1932: un mayor, dos soldados y dos ametralladoras contra unos 20.000 emús. Casi 10.000 balas y el problema siguió. El mayor dijo que resistían las balas «con la invulnerabilidad de un tanque» | Who would you have bet on? | [Wikipedia](https://en.wikipedia.org/wiki/Emu_War) |
+| I5 | 42 BALLOONS. / ONE LAWN CHAIR. | 2 jul 1982: Larry Walters sube a unos 4.900 m en una silla de jardín; baja a perdigonazos, se engancha en un cable y deja sin luz un barrio 20 minutos. Multa de 1.500 $. «Un hombre no puede quedarse sentado» | Would you have tried it? | [Wikipedia](https://en.wikipedia.org/wiki/Lawnchair_Larry_flight) |
+| I6 | HE SAID «WASH YOUR HANDS». / DOCTORS LAUGHED. | Viena, 1847: Semmelweis obliga a lavarse las manos y las muertes de madres bajan a menos del 2 %. Le echan y muere en un manicomio; le dan la razón años después, con Pasteur | Would you have listened to him? | [Wikipedia](https://en.wikipedia.org/wiki/Ignaz_Semmelweis) |
+| I7 | HIS OWNER NEVER CAME BACK. / HE WAITED 9 YEARS. | Hachikō esperó a su dueño en la estación de Shibuya casi a diario durante nueve años y medio tras su muerte en 1925; tiene estatua desde 1934 | Who would wait for you like that? | [Wikipedia](https://en.wikipedia.org/wiki/Hachik%C5%8D) |
+| I8 | HIS WAR ENDED / IN 1974. | Onoda (ya en S2) con pregunta: los panfletos decían que la guerra había acabado y pensó que era un engaño | Would you have believed the leaflets? | Ver S2 |
+
+Monetización: los Shorts traen suscriptores; cada 4 o 5 historias del mismo tipo se juntan en un largo de 10-12 minutos («5 Impossible Choices That Changed History») para cobrar por anuncios. Orden propuesto: I2, I1, I4, I3 (dilema fuerte, emoción o humor, sin violencia gráfica).
+
 ## Siguientes temas (sin verificar)
 
 | Historia | Nicho |
