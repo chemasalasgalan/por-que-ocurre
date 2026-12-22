@@ -22,3 +22,14 @@ def test_pies_en_el_suelo():
     for pose in POSES:
         pts = dibujar(d, 300, 500, 40, pose)
         assert abs(max(pts["pierna_i"][1], pts["pierna_d"][1]) - 500) < 10
+
+
+def test_short_s1_escenas_existen_y_dibujan():
+    from pqo.monigote import short_s1 as G
+    img = Image.new("RGB", (1080, 1920), "white")
+    d = ImageDraw.Draw(img)
+    for linea, escena in G.GUION["en"]:
+        assert len(linea.split()) <= 20
+        if escena:
+            for t in (0.0, 1.0, 3.0):
+                getattr(G, escena)(d, t, 3.5, t, 1, "en")
