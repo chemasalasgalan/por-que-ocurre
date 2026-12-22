@@ -157,7 +157,8 @@ def mezclar(voz: np.ndarray, dur: float, eventos: list[tuple[float, str]], silen
         i, j = int(a * FS), min(n, int(b * FS))
         rampa = int(0.12 * FS)
         ganancia[i:j] = 0.0
-        ganancia[max(0, i - rampa):i] *= np.linspace(1, 0, min(rampa, i))
+        r = max(0, min(rampa, i))              # un silencio en la primera línea no tiene sitio para la rampa
+        ganancia[max(0, i) - r:max(0, i)] *= np.linspace(1, 0, r)
         ganancia[j:j + rampa] *= np.linspace(0, 1, len(ganancia[j:j + rampa]))
     fx = np.zeros(n)
     banco = {"barrido": (barrido(), 0.5), "impacto": (impacto(), 0.8), "toque": (toque(), 0.35),

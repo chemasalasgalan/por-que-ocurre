@@ -19,3 +19,10 @@ def test_bloques_y_escenas():
             for n, _, _ in E.EFECTOS:
                 assert 1 <= n <= len(lineas), (clave, bloque, n)
             assert bloque in v["capitulos"]
+
+
+def test_silencio_en_la_primera_linea_no_rompe_la_mezcla():
+    """El 22 dic 2026 el montaje del 008 falló por un silencio antes de la línea 1."""
+    import numpy as np
+    from pqo.video.audio import FS, mezclar
+    mezclar(np.zeros(FS * 2), 3.0, [], [(-0.4, 0.4), (0.1, 0.4)], con_musica=True)
