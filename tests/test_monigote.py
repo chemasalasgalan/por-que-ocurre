@@ -44,3 +44,29 @@ def test_short_cuerda_escenas_existen_y_dibujan():
         assert escena in G.EFECTOS
         for t in (0.0, 0.5, 1.0, 2.0, 3.0):
             getattr(G, escena)(d, t, 3.5, t, 1, "en")
+
+
+def test_textos_de_los_shorts_caben_en_pantalla():
+    """Ningún texto en pantalla se sale de 0-1080 px, tampoco en el pico de su animación de entrada."""
+    import importlib
+    from pqo.monigote.short_s1 import _f
+    img = Image.new("RGB", (1080, 1920), "white")
+    d = ImageDraw.Draw(img)
+    for nombre in ("short_s1", "short_cuerda"):
+        G = importlib.import_module(f"pqo.monigote.{nombre}")
+        fuera = []
+
+        def medir(d_, S, x, y, s, tam, color=None, grosor=8, _n=nombre):
+            x0, _, x1, _ = _f(tam, 1).getbbox(s, stroke_width=int(grosor), anchor="mm")
+            if x + x0 < 0 or x + x1 > 1080:
+                fuera.append((_n, s, round(x + x0), round(x + x1)))
+        G._t, original = medir, G._t
+        try:
+            for _, escena in G.GUION["en"]:
+                if escena:
+                    for k in range(0, 80):
+                        t = k * 0.05
+                        getattr(G, escena)(d, t, 4.0, t, 1, "en")
+        finally:
+            G._t = original
+        assert not fuera, sorted(set(fuera))

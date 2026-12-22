@@ -184,7 +184,7 @@ def cima(d, t, dur, T, S, idioma):
     _t(d, S, 540, 560, MOSTRAR["montaña"], 76 * _pop(t), AMARILLO)
     _t(d, S, 540, 650, "PERU · 1985", 56)
     if t > 0.6:
-        _t(d, S, 850, 830, MOSTRAR["altura"], 80 * _pop(t, 0.6), (255, 255, 255))
+        _t(d, S, 800, 830, MOSTRAR["altura"], 80 * _pop(t, 0.6), (255, 255, 255))
     _copos(d, S, T, 20)
 
 
