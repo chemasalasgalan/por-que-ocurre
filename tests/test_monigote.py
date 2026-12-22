@@ -38,7 +38,7 @@ def test_short_s1_escenas_existen_y_dibujan():
                 getattr(G, escena)(d, t, 3.5, t, 1, "en")
 
 
-@pytest.mark.parametrize("nombre", ["short_cuerda", "short_petrov"])
+@pytest.mark.parametrize("nombre", ["short_cuerda", "short_petrov", "short_emus", "short_eiffel", "short_globos"])
 def test_shorts_escenas_existen_y_dibujan(nombre):
     G = importlib.import_module(f"pqo.monigote.{nombre}")
     img = Image.new("RGB", (1080, 1920), "white")
@@ -55,7 +55,7 @@ def test_textos_de_los_shorts_caben_en_pantalla():
     from pqo.monigote.short_s1 import _f
     img = Image.new("RGB", (1080, 1920), "white")
     d = ImageDraw.Draw(img)
-    for nombre in ("short_s1", "short_cuerda", "short_petrov"):
+    for nombre in ("short_s1", "short_cuerda", "short_petrov", "short_emus", "short_eiffel", "short_globos"):
         G = importlib.import_module(f"pqo.monigote.{nombre}")
         fuera = []
 

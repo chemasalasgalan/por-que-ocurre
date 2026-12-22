@@ -368,5 +368,13 @@ def _oficial(d, cx, cy, r, w, mira):
     _elipse(d, cx, cy - r * 0.78, r * 0.12, r * 0.12, fill=(230, 180, 60))
 
 
+def _chistera(d, cx, cy, r, w, mira):
+    d.rectangle([cx - r * 0.72, cy - r * 1.95, cx + r * 0.72, cy - r * 0.72], fill=(38, 38, 46), outline=NEGRO,
+                width=int(w * 0.5))
+    d.rectangle([cx - r * 0.72, cy - r * 1.05, cx + r * 0.72, cy - r * 0.78], fill=(150, 40, 60))
+    _elipse(d, cx, cy - r * 0.72, r * 1.2, r * 0.16, fill=(38, 38, 46), outline=NEGRO, w=w * 0.5)
+
+
 SOMBREROS = {"samurai": _samurai, "romano": _romano, "revisor": _revisor,
-             "soldado": _soldado, "pirata": _pirata, "gorro": _gorro, "oficial": _oficial}
+             "soldado": _soldado, "pirata": _pirata, "gorro": _gorro, "oficial": _oficial,
+             "chistera": _chistera}
