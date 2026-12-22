@@ -1,0 +1,33 @@
+name: Relieve de la Tierra
+
+# Descarga ETOPO1 (NOAA, dominio público) y deja la rejilla en `entregas`. Se lanza una sola vez.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  relieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install numpy scipy
+          python herramientas/relieve.py --salida out
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch entregas "$URL" entregas
+          cp out/* entregas/
+          cd entregas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Relieve de la Tierra (ETOPO1, NOAA)"
+          git push -q "$URL" entregas
