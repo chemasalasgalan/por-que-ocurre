@@ -1,0 +1,21 @@
+{
+  "short": "mueve",
+  "duracion_s": 24.06,
+  "menos_de_60_s": true,
+  "alineacion_de_palabras": "reconocedor de voz en 6 de 6 líneas; proporcional en el resto",
+  "escenas": [
+    "se_mueve",
+    "metro_y_medio",
+    "buena_noticia",
+    "el_enemigo",
+    "el_ritmo"
+  ],
+  "texto": [
+    "El Burch Jalifa mide más de ochocientos metros. Y se mueve.",
+    "Ahora mismo, su punta puede balancearse un metro y medio.",
+    "Y eso es una buena noticia.",
+    "Porque a esa altura, lo que amenaza a un edificio no es su peso. Es el viento.",
+    "Y no solo por lo fuerte que sopla, sino por algo mucho más traicionero: el ritmo.",
+    "Cómo engañaron al viento, en el vídeo completo."
+  ]
+}
