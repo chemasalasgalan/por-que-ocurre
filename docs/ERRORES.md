@@ -25,3 +25,5 @@
 | 2026-12-07 | La unión en inglés falló por una muestra de diferencia en la música | Redondeo de la duración | `poner_musica` ajusta la música a la longitud exacta de la pista |
 | 2026-12-07 | `channel_switcher` no cambiaba el canal en Studio | Comportamiento de Studio | Menú de la cuenta → «Cambiar de cuenta» → canal |
 | 2026-12-07 | Rótulos tapados por los subtítulos | Escenas por debajo de y≈860 | Escenas siempre por encima de y≈860 |
+
+| 2026-12-22 | La voz inglesa (Kokoro) falló en Actions: spacy-curated-transformers usa torch.jit.script, que ya no existe | misaki instala esa dependencia y torch se actualizó | Los flujos la desinstalan tras instalar kokoro (PR #60); el flujo «Short Bufanda» pasa las pruebas antes de producir |
