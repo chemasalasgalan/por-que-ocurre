@@ -34,6 +34,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install "kokoro>=0.9.4" soundfile numpy
+          # misaki (inglés) trae spacy-curated-transformers, que rompe con torch reciente y no hace falta
+          pip uninstall -y spacy-curated-transformers curated-transformers || true
       - name: Generar muestras
         run: |
           /usr/bin/time -v python herramientas/prueba_voz.py out/voces "${{ inputs.idioma || 'es' }}" 2> out-tiempo.txt || (cat out-tiempo.txt; exit 1)
