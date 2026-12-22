@@ -134,13 +134,28 @@ class Lienzo:
         return otro
 
     # --- formas ---------------------------------------------------------
+    def _d(self, color, caja):
+        """Dónde dibujar: directamente o, si el color es translúcido, en un recorte que después se mezcla."""
+        if not (isinstance(color, tuple) and len(color) == 4 and color[3] < 255):
+            return self.d, 0, 0, lambda: None
+        x0, y0 = max(0, int(caja[0]) - 2), max(0, int(caja[1]) - 2)
+        x1, y1 = min(self.capa.width, int(caja[2]) + 3), min(self.capa.height, int(caja[3]) + 3)
+        if x1 <= x0 or y1 <= y0 or color[3] <= 0:
+            return None, 0, 0, lambda: None
+        tmp = Image.new("RGBA", (x1 - x0, y1 - y0), color[:3] + (0,))
+        return ImageDraw.Draw(tmp), x0, y0, lambda: self.capa.alpha_composite(tmp, (x0, y0))
+
     def circulo(self, x, y, r, relleno=None, borde=None, grosor=0):
         px, py = self._p(x, y)
         r = self._s(r)
         if r < 0.5:  # un radio que rebota puede quedar un instante por debajo de cero
             return
-        self.d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S],
-                       fill=relleno, outline=borde, width=max(1, int(self._s(grosor) * S)) if borde else 0)
+        caja = [(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S]
+        d, ox, oy, fin = self._d(relleno or borde, caja)
+        if d:
+            d.ellipse([caja[0] - ox, caja[1] - oy, caja[2] - ox, caja[3] - oy],
+                      fill=relleno, outline=borde, width=max(1, int(self._s(grosor) * S)) if borde else 0)
+            fin()
 
     def elipse(self, x, y, rx, ry, relleno=None, borde=None, grosor=0):
         px, py = self._p(x, y)
@@ -153,13 +168,22 @@ class Lienzo:
     def linea(self, x1, y1, x2, y2, color, grosor=4):
         a, b = self._p(x1, y1), self._p(x2, y2)
         w = max(1, int(self._s(grosor) * S))
-        self.d.line([a[0] * S, a[1] * S, b[0] * S, b[1] * S], fill=color, width=w)
         r = w / 2
+        d, ox, oy, fin = self._d(color, [min(a[0], b[0]) * S - r, min(a[1], b[1]) * S - r, max(a[0], b[0]) * S + r, max(a[1], b[1]) * S + r])
+        if not d:
+            return
+        d.line([a[0] * S - ox, a[1] * S - oy, b[0] * S - ox, b[1] * S - oy], fill=color, width=w)
         for q in (a, b):  # extremos redondeados
-            self.d.ellipse([q[0] * S - r, q[1] * S - r, q[0] * S + r, q[1] * S + r], fill=color)
+            d.ellipse([q[0] * S - r - ox, q[1] * S - r - oy, q[0] * S + r - ox, q[1] * S + r - oy], fill=color)
+        fin()
 
     def poligono(self, puntos, relleno):
-        self.d.polygon([(p[0] * S, p[1] * S) for p in (self._p(*q) for q in puntos)], fill=relleno)
+        pts = [(p[0] * S, p[1] * S) for p in (self._p(*q) for q in puntos)]
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        d, ox, oy, fin = self._d(relleno, [min(xs), min(ys), max(xs), max(ys)])
+        if d:
+            d.polygon([(x - ox, y - oy) for x, y in pts], fill=relleno)
+            fin()
 
     def caja(self, x, y, w, h, relleno=None, borde=None, grosor=0, radio=18):
         """Rectángulo redondeado centrado en (x, y)."""
@@ -178,6 +202,16 @@ class Lienzo:
         self.poligono([(x2, y2),
                        (bx - punta * 0.55 * math.sin(ang), by + punta * 0.55 * math.cos(ang)),
                        (bx + punta * 0.55 * math.sin(ang), by - punta * 0.55 * math.cos(ang))], color)
+
+    def pegar(self, img: Image.Image, x, y):
+        """Pega una imagen RGBA centrada en (x, y), con la cámara; queda entre las formas ya dibujadas y las siguientes."""
+        px, py = self._p(x, y)
+        w, h = max(1, int(round(self._s(img.width) * S))), max(1, int(round(self._s(img.height) * S)))
+        g = img.resize((w, h), Image.BILINEAR)
+        ox, oy = int(px * S - w / 2), int(py * S - h / 2)
+        caja = (max(0, -ox), max(0, -oy), min(w, self.capa.width - ox), min(h, self.capa.height - oy))
+        if caja[2] > caja[0] and caja[3] > caja[1]:
+            self.capa.alpha_composite(g.crop(caja).convert("RGBA"), (max(0, ox), max(0, oy)))
 
     # --- texto ----------------------------------------------------------
     def texto(self, x, y, s, tam, color=BLANCO, peso="extrabold", ancla="mm", literal=False):

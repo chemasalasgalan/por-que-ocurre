@@ -285,7 +285,10 @@ class Muneco:
             s.cejas.append(ce)
         if gafas:
             Tubo([(-0.035, -R * 1.045, 0.06), (0, -R * 1.06, 0.075), (0.035, -R * 1.045, 0.06)], 0.013, N, s.cab)
-        s.bocas = {"o": esfera((0, -R * 0.94, -0.15), 0.062, N, s.cab, (1.1, 0.45, 1.0)),
+        abierta = vacio(s.cab, (0, -R * 0.865, -0.205), (0.40, 0, 0))
+        esfera((0, 0, 0), 0.085, mat((92, 22, 30), 0.5), abierta, (1.15, 0.30, 0.95))
+        esfera((0, -0.012, -0.036), 0.055, mat((240, 110, 110), 0.4), abierta, (1.05, 0.32, 0.62))
+        s.bocas = {"o": abierta,
                    "sonrie": Tubo([(-0.11, -R * 0.93, -0.12), (0, -R * 0.93, -0.20), (0.11, -R * 0.93, -0.12)], 0.016, N, s.cab).o,
                    "recta": Tubo([(-0.075, -R * 0.95, -0.15), (0.075, -R * 0.95, -0.15)], 0.016, N, s.cab).o,
                    "triste": Tubo([(-0.09, -R * 0.93, -0.18), (0, -R * 0.96, -0.115), (0.09, -R * 0.93, -0.18)], 0.016, N, s.cab).o}
@@ -333,8 +336,9 @@ class Muneco:
         esfera((0, -0.33, 0.23), 0.27, K2, g, (1.05, 0.85, 0.09), (0.14, 0, 0))
         for x in (-0.24, 0, 0.24):
             caja((x, 0.36 - abs(x) * 0.35, 0.02), (0.23, 0.03, 0.42), K, g, (0.12, 0, -x * 1.5), 0.012)
-        for x, y, a in ((-0.28, -0.12, 0.9), (0.30, 0.0, -0.8), (0.05, 0.15, 0.1)):
-            instancia(malla_hoja(), mat((70, 170, 80), 0.5, 0.3), (x, y, 0.40), (0.5, a, a * 2), (0.34, 0.34, 0.34), g)
+        toro((0, 0.02, 0.275), 0.415, 0.022, mat((74, 60, 40), 0.8), g)
+        for rx, rz, e, c in ((1.15, 2.7, 0.30, (70, 170, 80)), (0.85, 2.2, 0.34, (110, 196, 84)), (1.25, 3.2, 0.26, (46, 140, 70))):
+            instancia(malla_hoja(), mat(c, 0.5, 0.3), (0.27, -0.27, 0.29), (rx, 0, rz + 0.9), (e, e, e), g)
         return g
 
     def _fedora(s):
@@ -361,6 +365,8 @@ class Muneco:
         s.cab.rotation_euler = Euler((cabeza[0], cabeza[1], cabeza[2]), "XYZ")
         for k, v in s.bocas.items():
             v.hide_render = k != boca
+            for h in v.children:
+                h.hide_render = k != boca
         parpadea = 0.12 if (T * 0.42) % 1 > 0.955 else 1.0
         for o in s.ojos:
             o.scale = (abre, abre, abre * parpadea)
@@ -401,7 +407,7 @@ def malla_hoja():
     return _mallas["hoja"]
 
 
-VERDES = ((46, 150, 72), (72, 178, 78), (30, 120, 74), (116, 196, 74), (24, 104, 84))
+VERDES = ((56, 170, 78), (88, 196, 84), (40, 146, 84), (138, 212, 84), (36, 130, 98))
 
 
 def planta(rng, p, tam=1.0, hojas=8, verde=None):
@@ -531,11 +537,34 @@ def selva(semilla=3, claro=2.2, atardecer=False):
 
 
 def luces_selva():
-    b, _ = cielo((120, 206, 236), (206, 240, 200), 0.75)
-    sol = luz("SUN", (-4, -5, 8), 3.6, 0.06, (255, 240, 206))
-    luz("AREA", (3.2, 2.6, 3.2), 260, 2.5, (150, 236, 255), (0, 0, 1.4))
-    luz("AREA", (0.5, -5, 2.6), 90, 3, (255, 246, 230), (0, 0, 1.4))
+    b, _ = cielo((96, 190, 240), (255, 244, 204), 0.85)
+    sol = luz("SUN", (-4, -6, 7), 4.6, 0.05, (255, 238, 208))
+    luz("AREA", (3.0, 2.6, 3.4), 300, 2.2, (255, 236, 190), (0, 0, 1.6))
+    luz("AREA", (1.0, -5, 2.4), 130, 3, (255, 244, 232), (0, 0, 1.7))
     return b, sol
+
+
+def llama(m, p, r, h):
+    """Lengua de fuego: gota de revolución."""
+    n, v, f = 16, [], []
+    for i in range(13):
+        t = i / 12
+        rr = r * math.sin(math.pi * t ** 0.62) * (1 - 0.25 * t) + 0.001
+        for j in range(n):
+            a = 2 * math.pi * j / n
+            v.append((rr * math.cos(a) + 0.10 * h * t * t * math.sin(5 * t), rr * math.sin(a), h * t))
+    for i in range(12):
+        for j in range(n):
+            f.append((i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j))
+    me = bpy.data.meshes.new("llama")
+    me.from_pydata(v, [], f)
+    for q in me.polygons:
+        q.use_smooth = True
+    me.materials.append(m)
+    o = bpy.data.objects.new("llama", me)
+    bpy.context.collection.objects.link(o)
+    o.location = p
+    return o
 
 
 def panfleto(m, p, rot, esc=1.0, padre=None):

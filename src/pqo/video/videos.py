@@ -52,6 +52,20 @@ VIDEOS = {
         "textos": {"en": "pqo.video.textos_005_en"},
         "miniatura": "recursos/miniaturas/005-principal.jpg",
     },
+    "006": {
+        "carpeta": "006-tierra-se-para",
+        "bloques": {b: (f"{b}.txt", f"pqo.video.escenas_006_{b}") for b in ("apertura", "b1", "b2", "b3")},
+        "capitulos": {"apertura": "La Tierra se para. Tú no", "b1": "El frenazo: el viento y el mar",
+                      "b2": "Si frena despacio: el continente que sale del mar", "b3": "Un día que dura un año"},
+        "miniatura": "recursos/miniaturas/006-principal.jpg",
+    },
+    "007": {
+        "carpeta": "007-blockbuster",
+        "bloques": {b: (f"{b}.txt", f"pqo.video.escenas_007_{b}") for b in ("apertura", "b1", "b2", "b3")},
+        "capitulos": {"apertura": "50 millones y un no", "b1": "Por qué decir que no tenía sentido",
+                      "b2": "Blockbuster encuentra la forma de competir", "b3": "El frenazo de 2007"},
+        "miniatura": "recursos/miniaturas/007-principal.jpg",
+    },
 }
 
 

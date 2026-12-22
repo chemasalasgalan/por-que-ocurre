@@ -4,7 +4,7 @@ import random
 
 from mathutils import Vector
 
-from estudio import (Muneco, Tubo, caja, camara, cielo, cono, esfera, luces_selva, luz, malla_hoja, instancia, mat, palmera,
+from estudio import (Muneco, Tubo, caja, camara, cielo, cono, esfera, llama, luces_selva, luz, malla_hoja, instancia, mat, palmera,
                      panfleto, planta, pose, selva, suave, suelo, toro, vacio)
 
 
@@ -25,7 +25,7 @@ def gancho():
         busca = 0.55 * math.sin(t * 2.6) * suave((t - 0.9) / 0.5)
         n.poner(T, pose("aparta"), (0, 0, -0.75 + 0.62 * sube), 0, (0.02, 0, busca), "o", 0.15, 0.05, 0.45, 1.25)
         k = suave(t / max(dur, 0.1))
-        cam((0.45 - 0.35 * k, -4.7 + 0.7 * k, 1.75), (0, 0, 1.55))
+        cam((0.45 - 0.35 * k, -5.3 + 0.7 * k, 1.95), (0, 0, 1.92))
     return f
 
 
@@ -70,10 +70,10 @@ def isla():
 
     def f(t, dur, T):
         k = suave(t / max(dur, 0.1))
-        bote.location = (0.15, -3.2 + 1.7 * k, 0.02 + 0.04 * math.sin(T * 2.4))
+        bote.location = (0.0, -3.2 + 1.7 * k, 0.02 + 0.04 * math.sin(T * 2.4))
         bote.rotation_euler = (0.05 * math.sin(T * 2.1), 0.05 * math.sin(T * 1.7), 0.10 * math.sin(T * 0.8))
         n.poner(T, pose("sentado"), (0, 0.05, 0.08), 0, (0, 0, 0.35 * math.sin(T * 1.2)), "recta", 0.1, 0.0, 0.8, 1.0, 0.62)
-        a = -1.57 + 0.45 * (k - 0.5)
+        a = -1.57 + 0.22 * (k - 0.5)
         cam((8.8 * math.cos(a), 1.0 + 8.8 * math.sin(a), 3.1 + 0.5 * k), (0, 0.4, 0.75))
     return f
 
@@ -93,7 +93,7 @@ def panfletos():
             z = (z0 - v * t * 1.1) % 5.5
             o.location = (x + 0.35 * math.sin(T * 1.6 + fa), y, z + 0.05)
             o.rotation_euler = (0.9 * math.sin(T * 1.9 + fa), 0.7 * math.cos(T * 1.5 + fa), fa + T * 0.7)
-        cam((0.5 * math.sin(t * 0.5) - 0.2, -5.0 + 0.25 * t, 1.0), (0, 0, 1.85))
+        cam((0.5 * math.sin(t * 0.5) - 0.2, -5.6 + 0.2 * t, 1.25), (0, 0, 2.12))
     return f
 
 
@@ -107,7 +107,7 @@ def truco():
         niega = 0.30 * math.sin(t * 9) * suave((t - 0.75) / 0.3)
         n.poner(T, pose("lee"), (0, 0, 0), 0.10, (0.14 - 0.12 * suave((t - 0.6) / 0.3), 0, niega), "recta" if t < 0.7 else "triste", -0.38, -0.02, 0.35, 0.9)
         h.location, h.rotation_euler = (0, -0.68, 1.36), (0.55, 0.03 * math.sin(T * 7), 0)
-        cam((0.55 - 0.15 * t, -3.7 + 0.12 * t, 1.95), (0.02, 0, 1.70))
+        cam((0.55 - 0.15 * t, -4.9 + 0.12 * t, 2.05), (0.02, 0, 1.98))
     return f
 
 
@@ -119,8 +119,9 @@ def anos():
     for a in (0.3, 1.35, 2.4):
         c = cono((0.75, -0.75, 0.10), 0.06, 0.06, 0.62, tr, None, (math.pi / 2, 0, a))
         del c
-    llamas = [cono((0.75, -0.75, 0.3), 0.15 - 0.04 * k, 0.005, 0.52 - 0.12 * k, mat(c, 0.6, emision=e))
-              for k, (c, e) in enumerate((((255, 96, 20), 5), ((255, 170, 40), 8), ((255, 236, 150), 11)))]
+    llamas = [llama(mat(c, 0.6, emision=e), (0.75 + dx, -0.75 + dy, 0.10), r_, h) for c, e, dx, dy, r_, h in (
+        ((255, 84, 16), 3, 0, 0.05, 0.19, 0.62), ((255, 96, 20), 3, -0.13, 0.02, 0.11, 0.38), ((255, 96, 20), 3, 0.13, 0.02, 0.12, 0.42),
+        ((255, 160, 36), 5, 0.01, -0.07, 0.13, 0.44), ((255, 232, 140), 8, 0.0, -0.13, 0.08, 0.27))]
     brasa = luz("POINT", (0.75, -0.85, 0.55), 60, 0.2, (255, 150, 60))
     caja((0, 0.10, 0.14), (0.9, 0.42, 0.28), tr, None, (0, 0, 0.05), 0.10)
     setas = [esfera((x, y, 0.0), 0.10, mat((214, 70, 60), 0.5, 0.3), None, (1, 1, 0.6)) for x, y in ((-0.9, -0.5), (-1.1, -0.2), (-0.75, -0.15))]
@@ -141,7 +142,7 @@ def anos():
         n.poner(T, pose("sentado"), (0, 0, 0), 0.12, (0.10 + 0.05 * math.sin(T * 1.3), 0, 0.30 * math.sin(T * 0.9)), "recta" if t < dur * 0.6 else "triste",
                 0.12, 0, 0.25, 1.0)
         k = suave(t / max(dur, 0.1))
-        cam((-0.9 + 1.5 * k, -4.6, 1.75), (0.18, 0, 0.98))
+        cam((-0.9 + 1.5 * k, -5.0, 1.75), (0.18, 0, 1.38))
     return f
 
 
@@ -150,19 +151,19 @@ def viajero():
     luces_selva()
     n = _onoda()
     v = Muneco(bufanda=False, gafas=False, ropa=(60, 140, 200), pelo=(84, 54, 36), cartera=False, mochila=True)
-    Tubo([(-1.05, -0.35, -0.3), (-1.0, -0.35, 2.2), (-1.15, -0.35, 6)], 0.30, mat((112, 80, 56), 0.9, ruido=0.2))
+    Tubo([(-1.30, -0.35, -0.3), (-1.25, -0.35, 2.2), (-1.4, -0.35, 6)], 0.30, mat((112, 80, 56), 0.9, ruido=0.2))
     cam = camara(44)
 
     def f(t, dur, T):
         asoma = suave(t / 0.6)
-        n.poner(T, pose("pie"), (-1.0 + 0.42 * asoma, 0.35, 0), 0.75, (0, 0.10, 0.10), "o", 0.1, 0.05, 0.3, 1.2)
-        x = 1.75 - 0.95 * suave(t / 1.0)
+        n.poner(T, pose("pie"), (-0.95 + 0.32 * asoma, 0.35, 0), 0.60, (0, 0.10, 0.05), "o", 0.1, 0.05, 0.3, 1.2)
+        x = 1.35 - 0.68 * suave(t / 0.8)
         p = pose("pie", "saluda", (t - 0.4) / 0.4)
         p["md"] = (p["md"][0] + 0.12 * math.sin(T * 9) * suave((t - 0.7) / 0.2), p["md"][1], p["md"][2])
         paso = math.sin(T * 10) * (1 - suave((t - 0.7) / 0.3))
         p["pi"], p["pd"] = (-0.18, 0.16 * paso, 0.07 + 0.05 * max(0, paso)), (0.18, -0.16 * paso, 0.07 + 0.05 * max(0, -paso))
-        v.poner(T, p, (x, -0.10, 0), -0.55, (0, 0.05, -0.15), "sonrie", 0.1, 0.03, 0)
-        cam((0.25 - 0.1 * t, -5.7 + 0.15 * t, 1.75), (0.02, 0, 1.30))
+        v.poner(T, p, (x, -0.10, 0), -0.45, (0, 0.05, -0.05), "sonrie", 0.1, 0.03, 0)
+        cam((0.25 - 0.1 * t, -7.2 + 0.15 * t, 1.95), (0.02, 0, 1.92))
     return f
 
 
@@ -174,7 +175,7 @@ def no():
     def f(t, dur, T):
         niega = 0.42 * math.sin(t * 8) * (1 - suave((t - 1.5) / 0.4))
         n.poner(T, pose("pie", "alto", (t + 0.05) / 0.25), (0, 0, 0), 0.05, (0.04, 0, niega), "triste" if t < 1.5 else "recta", -0.42, -0.02, 0.45, 0.95)
-        cam((-0.45, -4.1 + 0.18 * t, 1.55), (0.02, 0, 1.52))
+        cam((-0.45, -5.2 + 0.12 * t, 1.75), (0.02, 0, 1.96))
     return f
 
 
@@ -191,11 +192,11 @@ def comandante():
     cam = camara(46)
 
     def f(t, dur, T):
-        c.poner(T, pose("lee"), (0.72, -0.10, 0), -0.85, (0.10, 0, 0.05 * math.sin(T * 3)), "recta" if math.sin(T * 14) > 0 else "o", 0.0, 0.0, 0)
+        c.poner(T, pose("lee"), (0.70, -0.10, 0), -0.62, (0.10, 0, 0.05 * math.sin(T * 3)), "recta" if math.sin(T * 14) > 0 else "o", 0.0, 0.0, 0)
         h.location, h.rotation_euler = (0, -0.68, 1.36), (0.55, 0, 0)
-        n.poner(T, pose("pie", "saludo_militar", (t - 0.9) / 0.35), (-0.72, 0.05, 0), 0.75, (0, 0, 0.05), "recta", 0.12, 0.03, 0.35, 1.1)
+        n.poner(T, pose("pie", "saludo_militar", (t - 0.9) / 0.35), (-0.70, 0.05, 0), 0.50, (0, 0, 0.0), "recta", 0.12, 0.03, 0.35, 1.1)
         k = suave(t / max(dur, 0.1))
-        cam((-0.35 + 0.7 * k, -5.5 + 0.4 * k, 1.75), (0, 0, 1.38))
+        cam((-0.35 + 0.7 * k, -7.3 + 0.4 * k, 1.95), (0, 0, 1.92))
     return f
 
 
@@ -217,7 +218,7 @@ def final():
         n.poner(T, pose("gorro_mano"), (0, 0, 0), 0.12, (0.10 - 0.16 * suave(t / 1.2), 0.06, 0.12 * math.sin(T * 0.8)), "sonrie", 0.30, 0.03, 0.75, 1.0)
         g.gorro.location, g.gorro.rotation_euler = (0.12, -0.60, 0.98), (0.35, 0, 0.15)
         k = suave(t / max(dur, 0.1))
-        cam((0.5 - 0.3 * k, -4.2 - 0.9 * k, 1.6), (0, 0, 1.50))
+        cam((0.5 - 0.3 * k, -4.9 - 0.8 * k, 1.8), (0, 0, 1.90))
     return f
 
 

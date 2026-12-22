@@ -1,0 +1,51 @@
+FICHA DE PUBLICACIÓN — VÍDEO 006
+
+TÍTULO
+¿Qué pasaría si la Tierra dejara de girar?
+
+Títulos alternativos para la prueba de títulos más adelante
+- Si la Tierra se para, tú no: qué pasaría de verdad
+- La Tierra deja de girar y sale un continente gigante
+
+MINIATURAS (prueba A/B con las tres)
+A: «TÚ SIGUES»: un hombre sale disparado de una calle quieta. B: el globo sin giro con el continente ocre. C: el globo con un «STOP».
+
+ETIQUETAS
+qué pasaría si la tierra dejara de girar, la tierra se para, rotación de la tierra, qué pasaría si, supercontinente, ecuador, polos, luna y mareas, duración del día, ciencia explicada, curiosidades, planeta tierra, por qué ocurre
+
+AJUSTES
+- Público: «No, no es contenido creado para niños».
+- Contenido alterado: «No» (animación claramente no realista; los planos reales son grabaciones auténticas).
+- Idioma: español. Subtítulos: video-006-completo.srt.
+- Categoría: Educación.
+- Lista: «Ciencia que no notas».
+- Pantalla final: suscripción + vídeo 001 (La Tierra gira a 1.600 km/h: ¿por qué no lo notas?).
+- Estreno: pendiente del sí de Chema (propuesta: domingo 3 ene 2027, 17:00).
+
+COMENTARIO FIJADO
+Si te avisaran 24 horas antes, ¿a qué lugar del mundo te irías? 👇 Ojo: los polos solo valen para la primera parte.
+
+DESCRIPCIÓN
+----------------------------------------
+Si la Tierra se parara de golpe, el suelo se quedaría quieto. Tú, los coches, el mar y el aire, no. Y si frenara muy despacio, el mapa del mundo dejaría de parecerse al que conoces.
+
+En este vídeo:
+- A qué velocidad saldrías disparado desde Madrid.
+- Por qué el viento sería peor que el golpe.
+- El continente gigante que aparecería alrededor del ecuador.
+- Cómo sería un día de un año entero.
+- Por qué la Tierra ya está frenando, y quién tiene la culpa.
+
+CAPÍTULOS
+(se pegan aquí los de capitulos-006.txt tras el montaje final)
+
+Vídeo relacionado: La Tierra gira a 1.600 km/h. ¿Por qué no lo notas? (vídeo 001)
+
+El mapa sin giro es una recreación nuestra a partir del relieve real del planeta (ETOPO1, NOAA, dominio público), con la idea del cálculo de Witold Fraczek (Esri): la roca no se mueve y solo cambia de sitio el agua.
+
+Imágenes reales:
+- La Tierra desde la Estación Espacial: NASA Johnson, «Crew Earth Observations (4K)» (dominio público), y NASA, Expedición 29 (dominio público), vía Wikimedia Commons.
+- Huracán Lane (2018): NASA Goddard Space Flight Center (CC BY 2.0), vía Wikimedia Commons: https://commons.wikimedia.org/wiki/File:International_Space_Station_Captures_Views_of_Hurricane_Lane.webm
+Animación, voz y música: Por Qué Ocurre.
+
+#ciencia #tierra #curiosidades

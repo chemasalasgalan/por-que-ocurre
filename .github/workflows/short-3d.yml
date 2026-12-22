@@ -14,7 +14,7 @@ on:
         default: "prueba"
       segundos:
         description: "segundos de la prueba"
-        default: "0.1,2,4,8,11,13,15,18,21,24,27,30,33"
+        default: "0.1,2,4,8,11,13,15,18,21,24,27,29,33,38"
       muestras:
         default: "16"
 
