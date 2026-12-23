@@ -1,7 +1,7 @@
 // Ayudantes para subir y programar en YouTube Studio desde la propia página.
-// Se cargan en la pestaña de Contenido con:
-//   eval(await fetch('https://raw.githubusercontent.com/chemasalasgalan/por-que-ocurre/<SHA de main>/herramientas/studio.js').then(r=>r.text()))
-//   await iniciar('<SHA de main>', '<SHA de entregas>')
+// Studio no deja cargarlo con eval (Trusted Types): se pega este archivo entero en la consola o en la herramienta
+// de JavaScript, en la pestaña de Contenido, y después:
+//   await iniciar('<SHA de main>', '<SHA de entregas>'); cola(['s007plan', ...])   // y res() para ver cómo va
 // Solo programa lo que está en la ficha JSON (aprobada por Chema) y se para al primer fallo.
 (() => {
   const RAIZ = 'https://raw.githubusercontent.com/chemasalasgalan/por-que-ocurre/';
