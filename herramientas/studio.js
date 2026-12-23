@@ -7,7 +7,8 @@
   const RAIZ = 'https://raw.githubusercontent.com/chemasalasgalan/por-que-ocurre/';
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
   const w = window;
-  w.zz = ms => new Promise(r => setTimeout(r, ms));
+  // MessageChannel rompe la cadena de temporizadores: con el panel oculto, el navegador los frena a uno por minuto.
+  w.zz = ms => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); setTimeout(r, ms); }; c.port2.postMessage(0); });
   w.LOG = {}; w.RES = {}; w.PARO = null;
   w.iniciar = async (main, entregas, ficha = 'guiones/subida-006-008.json') => {
     w.MAIN = main; w.ENT = entregas;
@@ -63,7 +64,7 @@
     if (!(o.idioma == 'en' ? /Inglés|English/ : /Español/).test(idioma)) throw 'idioma ' + idioma;
     return [n, d.querySelectorAll('#tags-container ytcp-chip').length + ' etiquetas', idioma.trim(), d.querySelector('#category')?.innerText.trim()].join(' · ');
   };
-  w.fechar = async id => {
+  const fecharUna = async id => {
     const o = D.find(x => x.id == id), [y, m, dd] = o.fecha.split('-').map(Number), texto = `${dd} ${MESES[m - 1]} ${y}`;
     for (let k = 0; k < 4 && !dl().querySelector('#second-container-expand-button')?.offsetParent; k++) { dl().querySelector('#next-button').click(); await zz(2000); }
     dl().querySelector('#second-container-expand-button')?.click(); await zz(1500);
@@ -76,6 +77,7 @@
     [...document.querySelectorAll('tp-yt-paper-item')].filter(x => x.innerText.trim() == o.hora).forEach(x => x.click()); await zz(800);
     if (dl().querySelector('#datepicker-trigger').innerText.trim() !== texto || ti.value !== o.hora) throw 'fecha ' + dl().querySelector('#datepicker-trigger').innerText + ' ' + ti.value;
   };
+  w.fechar = async id => { let e; for (let k = 0; k < 4; k++) { try { return await fecharUna(id); } catch (x) { e = x; await zz(2500); } } throw e; };
   // Con el borrador ya abierto: rellena, espera las comprobaciones, programa y confirma.
   w.termina = async id => {
     for (let k = 0; k < 20 && !dl()?.querySelector('#title-textarea #textbox'); k++) await zz(1000); await zz(2000);
