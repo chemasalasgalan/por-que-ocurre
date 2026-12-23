@@ -2,6 +2,8 @@
 
 | Fecha | Incidente | Causa | Regla nueva |
 | --- | --- | --- | --- |
+| 23 dic 2026 | Se cortó dos veces la cadena de subidas en Studio (la app del portátil se reinició; después `preview_start` reutilizó la misma pestaña) | Los ayudantes vivían solo en la página | Ayudantes en `herramientas/studio.js`; no abrir otra página mientras suben; lo cortado queda como borrador privado y se retoma con «Editar borrador» y `cola([id], true)` |
+| 23 dic 2026 | Las variantes A/B/C de las miniaturas 006-008 eran la misma imagen con otro color | Se generaron con un filtro | Para la prueba A/B, imágenes de verdad distintas |
 | 22 dic 2026 | Un borrador de Studio (Torre Eiffel) perdió título, descripción, etiquetas e idioma; se vio antes de programarlo | Se salió de la ventana antes de que terminara de guardar | Tras rellenar, esperar a «Guardado como privado» y releer los campos al programar |
 | 2026-12-09 | La pantalla final importada de un vídeo apuntaba al vídeo que se iba a borrar | «Importar de un vídeo» copia el vídeo concreto | Al sustituir un vídeo, revisar pantalla final y descripción de los que lo enlazan antes de borrar el viejo |
 | 2026-12-09 | Un rótulo con el logo de la USDA salía en el primer segundo del 004 y hacia el 5:46 del 005 | El plano del supermercado empieza con 4,5 s de cartela y `desde` caía dentro | `fuentes.json` lleva `no_usar_antes_de` y `tests/test_planos_reales.py` falla si un `desde` queda por debajo; al usar un plano real, mirar sus primeros fotogramas |

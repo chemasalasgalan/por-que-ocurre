@@ -1,0 +1,100 @@
+// Ayudantes para subir y programar en YouTube Studio desde la propia página.
+// Se cargan en la pestaña de Contenido con:
+//   eval(await fetch('https://raw.githubusercontent.com/chemasalasgalan/por-que-ocurre/<SHA de main>/herramientas/studio.js').then(r=>r.text()))
+//   await iniciar('<SHA de main>', '<SHA de entregas>')
+// Solo programa lo que está en la ficha JSON (aprobada por Chema) y se para al primer fallo.
+(() => {
+  const RAIZ = 'https://raw.githubusercontent.com/chemasalasgalan/por-que-ocurre/';
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
+  const w = window;
+  w.zz = ms => new Promise(r => setTimeout(r, ms));
+  w.LOG = {}; w.RES = {}; w.PARO = null;
+  w.iniciar = async (main, entregas, ficha = 'guiones/subida-006-008.json') => {
+    w.MAIN = main; w.ENT = entregas;
+    w.D = await fetch(`${RAIZ}${main}/${ficha}`).then(r => r.json());
+    return D.length;
+  };
+  w.dl = () => document.querySelector('ytcp-uploads-dialog');
+  w.pie = () => dl()?.querySelector('ytcp-video-upload-progress,.progress-label')?.innerText.replace(/\s+/g, ' ') || '';
+  w.compartir = () => document.querySelector('ytcp-video-share-dialog')?.innerText.replace(/\s+/g, ' ') || '';
+  const poner = async (el, t) => {
+    el.focus(); getSelection().selectAllChildren(el);
+    document.execCommand('insertText', false, t); await zz(400); return el.innerText.trim();
+  };
+  const archivo = (input, blob, nombre, type) => {
+    const dt = new DataTransfer(); dt.items.add(new File([blob], nombre, { type }));
+    input.files = dt.files; input.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  w.subir = async id => {
+    const o = D.find(x => x.id == id);
+    const b = await fetch(`${RAIZ}${ENT}/${o.f}.mp4`).then(r => r.arrayBuffer());
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
+    if (h !== o.sha) throw 'SHA-256 distinto ' + h;
+    const sel = 'ytcp-uploads-dialog input[type=file],input[type=file][name=Filedata]';
+    if (!document.querySelector(sel)) {
+      [...document.querySelectorAll('button,ytcp-button')].find(x => /^(Crear|Create)$/.test(x.innerText.trim()))?.click(); await zz(1000);
+      [...document.querySelectorAll('tp-yt-paper-item')].find(x => /Subir v|Upload v/.test(x.innerText))?.click(); await zz(2000);
+    }
+    const i = document.querySelector(sel); if (!i) throw 'sin selector de archivo';
+    archivo(i, b, o.f + '.mp4', 'video/mp4'); await zz(6000);
+  };
+  w.fichar = async id => {
+    const o = D.find(x => x.id == id), d = dl();
+    const t = await poner(d.querySelector('#title-textarea #textbox'), o.t);
+    if (t !== o.t.trim()) throw 'título ' + t;
+    const n = (await poner(d.querySelector('#description-textarea #textbox'), o.d)).length;
+    if (Math.abs(n - o.d.length) > 3) throw 'descripción ' + n;
+    if (o.mini) {
+      const b = await fetch(`${RAIZ}${MAIN}/recursos/miniaturas/${o.mini}.jpg`).then(r => r.blob());
+      const i = d.querySelector('ytcp-thumbnail-uploader input[type=file],input#file-loader');
+      if (i) archivo(i, b, 'mini.jpg', 'image/jpeg');
+    }
+    const mas = d.querySelector('#toggle-button');
+    if (mas && /Mostrar más|Show more/.test(mas.innerText)) mas.click(); await zz(1200);
+    if (!d.querySelector('#tags-container ytcp-chip')) {
+      const ti = d.querySelector('#tags-container #text-input'); ti.focus(); ti.value = o.tags + ',';
+      ti.dispatchEvent(new Event('input', { bubbles: true }));
+      ti.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true })); await zz(600);
+    }
+    const N = ['VIDEO_MADE_FOR_KIDS_NOT_MFK', 'VIDEO_HAS_ALTERED_CONTENT_NO', 'VIDEO_PAID_PRODUCT_PLACEMENT_NO'];
+    for (const x of N) { d.querySelector(`tp-yt-paper-radio-button[name=${x}]`)?.click(); await zz(300); }
+    if (N.some(x => d.querySelector(`tp-yt-paper-radio-button[name=${x}]`)?.getAttribute('aria-checked') !== 'true')) throw 'declaraciones';
+    const idioma = d.querySelector('#language-input')?.innerText || '';
+    if (!(o.idioma == 'en' ? /Inglés|English/ : /Español/).test(idioma)) throw 'idioma ' + idioma;
+    return [n, d.querySelectorAll('#tags-container ytcp-chip').length + ' etiquetas', idioma.trim(), d.querySelector('#category')?.innerText.trim()].join(' · ');
+  };
+  w.fechar = async id => {
+    const o = D.find(x => x.id == id), [y, m, dd] = o.fecha.split('-').map(Number), texto = `${dd} ${MESES[m - 1]} ${y}`;
+    for (let k = 0; k < 4 && !dl().querySelector('#second-container-expand-button')?.offsetParent; k++) { dl().querySelector('#next-button').click(); await zz(2000); }
+    dl().querySelector('#second-container-expand-button')?.click(); await zz(1500);
+    dl().querySelector('#datepicker-trigger').click(); await zz(1200);
+    const di = document.querySelector('ytcp-date-picker input'); di.focus(); di.value = texto;
+    for (const e of ['input', 'change']) di.dispatchEvent(new Event(e, { bubbles: true }));
+    for (const e of ['keydown', 'keypress']) di.dispatchEvent(new KeyboardEvent(e, { key: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+    await zz(1200);
+    const ti = dl().querySelector('#time-of-day-container input, tp-yt-iron-input input'); ti.click(); ti.focus(); await zz(1200);
+    [...document.querySelectorAll('tp-yt-paper-item')].filter(x => x.innerText.trim() == o.hora).forEach(x => x.click()); await zz(800);
+    if (dl().querySelector('#datepicker-trigger').innerText.trim() !== texto || ti.value !== o.hora) throw 'fecha ' + dl().querySelector('#datepicker-trigger').innerText + ' ' + ti.value;
+  };
+  // Con el borrador ya abierto: rellena, espera las comprobaciones, programa y confirma.
+  w.termina = async id => {
+    for (let k = 0; k < 20 && !dl()?.querySelector('#title-textarea #textbox'); k++) await zz(1000); await zz(2000);
+    LOG[id] = await fichar(id);
+    for (let k = 0; k < 600 && !/Comprobaciones completadas|Checks complete/.test(pie()); k++) await zz(2000);
+    if (!/No se han encontrado problemas|No issues found/.test(pie())) throw 'comprobaciones: ' + pie();
+    for (let k = 0; k < 30 && !/Guardado como|Saved as/.test(dl().innerText); k++) await zz(1000);
+    await fechar(id); dl().querySelector('#done-button').click();
+    for (let k = 0; k < 120 && !/programado|scheduled/i.test(compartir()); k++) await zz(1000);
+    if (!compartir()) throw 'sin confirmación'; RES[id] = compartir();
+  };
+  w.cierra = () => [...document.querySelectorAll('ytcp-video-share-dialog ytcp-button, ytcp-button#close-button')]
+    .filter(x => x.offsetParent && /Cerrar|Close/.test(x.innerText)).forEach(x => x.click());
+  w.cola = async (ids, abierto = false) => {
+    for (const id of ids) {
+      try { if (!abierto) { cierra(); await zz(1500); await subir(id); } abierto = false; await termina(id); }
+      catch (e) { RES[id] = 'ERR ' + e; w.PARO = id; return; }
+    }
+    w.PARO = 'fin';
+  };
+  w.res = () => JSON.stringify({ paro: PARO, pie: pie(), LOG, r: Object.entries(RES).map(([k, v]) => k + ': ' + (v.match(/el (\d+ de \w+ de \d+ a las [\d:]+)/)?.[1] || v) + ' ' + (v.match(/shorts\/([\w-]+)|youtu\.be\/([\w-]+)/)?.[0] || '')) });
+})();
