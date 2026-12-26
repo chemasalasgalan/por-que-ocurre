@@ -1,10 +1,10 @@
-ESTADO: datos cruzados el 26 dic 2026 (ver abajo). SIN SUBIR: se programa en Studio para el 4 ene 2027 a las 18:00.
+ESTADO: datos cruzados y guion corregido el 26 dic 2026. SIN SUBIR. El vídeo de la rama entregas (ejecución 51775630807) lleva el guion anterior: NO usarlo, hay que volver a producirlo.
 
 TÍTULO
 This Soldier Was a Bear. Officially. 🐻 #shorts
 
 DESCRIPCIÓN
-In 1942, Polish soldiers in Iran adopted an orphaned bear cub. Then a ship said no pets, so they enlisted him.
+In 1942, Polish soldiers in Iran adopted an orphaned bear cub. To take him to Italy, they had to enlist him. So they did.
 
 Would you serve with a bear? Tell me in the comments 👇
 Subscribe for more true stories like this.
@@ -24,7 +24,7 @@ No es para niños · contenido alterado: no (animación propia, no realista) · 
 DATOS CRUZADOS (26 dic 2026; fuentes abiertas: Polish History, Snopes, Discover Wildlife y Stripes Europe)
 - 1942, Irán, soldados polacos: Polish History (nació a finales de 1941 cerca de Hamadán, adoptado unos meses después) y Stripes (1942, Irán)
 - Osezno huérfano: Polish History («most likely an orphan»), Discover y Stripes. Discrepan en cómo perdió a su madre: no se cuenta
-- Alistado para poder ir a Italia: Discover. Transporte militar que no admitía mascotas: solo Stripes, que además pone la ruta al revés (de Nápoles a Egipto). Polish History sitúa el viaje de Alejandría a Tarento en febrero de 1944. No se dicen fecha ni ruta
+- Alistado para poder ir a Italia con la compañía: Discover. El barco que no admitía mascotas se ha QUITADO: solo lo cuenta Stripes, y en otra ruta (de Nápoles a Egipto). Discrepan también en el año del viaje: no se dice
 - Soldado raso: Discover. Número propio: Polish History, Discover y Stripes
 - Monte Cassino, cajas de munición de artillería: las cuatro. Se dice «witnesses say»
 - Ascenso a cabo: Snopes y Discover (Polish History, en el título)

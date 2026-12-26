@@ -16,7 +16,7 @@ Reglas del banco:
 | S1 | El tren que salió 20 segundos antes (Tsukuba Express, 2017) | 1 | Publicado en Scarf Tales (22 dic); datos de RNZ |
 | S2 | Hiroo Onoda, el soldado que siguió en guerra hasta 1974 | 1 | Guion v1, verificado |
 | S3 | Violet Jessop: Olympic, Titanic y Britannic | 1 | Guion v1, verificado |
-| S4 | Wojtek, el oso soldado del ejército polaco | 1 | Guion v1, verificado (la parte de la munición se cuenta como testimonio) |
+| S4 | Wojtek, el oso soldado del ejército polaco | 1 | Guion v2 en `src/pqo/monigote/short_wojtek.py`, sin el barco que no admitía mascotas; falta volver a producirlo |
 | L1 | Your Life as a Roman Legionary (10-12 min) | 2 | Por investigar |
 
 ## Ideas con pregunta final (22 dic 2026)
@@ -83,6 +83,6 @@ Fuentes: Wikipedia (https://en.wikipedia.org/wiki/Violet_Jessop); National Geogr
 
 **Hook:** THIS SOLDIER / WAS A BEAR
 
-> This soldier was a bear, officially. In 1942, Polish soldiers in Iran adopted an orphaned brown bear cub and named him Wojtek. Later, their transport ship to Italy didn't allow pets. Their solution? They enlisted him as a private, with his own number. In 1944, at the Battle of Monte Cassino, several witnesses say he carried crates of artillery shells. He was promoted to corporal, and his company's badge became a bear carrying a shell.
+> This soldier was a bear, officially. In 1942, Polish soldiers in Iran adopted an orphaned brown bear cub and named him Wojtek. Then the company went to Italy. To go with them, he had to be enlisted. So they did it. They enlisted the bear. He became a private, with his own number. In 1944, at the Battle of Monte Cassino, several witnesses say he carried crates of artillery shells. He was promoted to corporal, and his company's badge became a bear carrying a shell.
 
-Fuentes: Wikipedia (https://en.wikipedia.org/wiki/Wojtek_(bear)); Forces News (https://www.forcesnews.com/feature/wojtek-bear-how-cigarette-eating-ammunition-carrying-bear-helped-boost-morale-polish); Smithsonian (https://www.smithsonianmag.com/smart-news/meet-bear-who-earned-rank-corporal-polish-army-180956579/).
+Fuentes abiertas y cruzadas el 26 dic 2026: Polish History, Snopes, Discover Wildlife y Stripes Europe (enlaces y detalle en `guiones-monigote/wojtek/publicacion-en.txt`).

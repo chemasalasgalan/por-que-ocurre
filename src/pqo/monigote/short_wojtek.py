@@ -17,8 +17,8 @@ GUION = {
     "en": [
         ("This soldier was a bear. Officially.", "gancho"),
         ("In 1942, Polish soldiers in Iran adopted an orphaned bear cub, and named him Voytek.", "cachorro"),
-        ("Later, they had to sail to Italy. But the ship didn't allow pets.", "barco"),
-        ("Their solution? They enlisted the bear.", "alistado"),
+        ("Then the company went to Italy. To go with them, he had to be enlisted.", "barco"),
+        ("So they did it. They enlisted the bear.", "alistado"),
         ("He became a private, with his own number.", "numero"),
         ("In 1944, at Monte Cassino, witnesses say he carried crates of artillery shells.", "cajas"),
         ("He was promoted to corporal.", "cabo"),
@@ -173,7 +173,7 @@ def barco(d, t, dur, T, S, idioma):
     _oso(d, S, 400, 1420, 0.85, T=T, cara="o" if t > 2.2 else "sonrie")
     _t(d, S, 540, 540, "TO ITALY", 92 * _pop(t), BLANCO)
     if t > 2.2:
-        _t(d, S, 540, 660, "NO PETS!", 124 * _pop(t, 2.2), ROJO)
+        _t(d, S, 540, 660, "ENLIST FIRST!", 104 * _pop(t, 2.2), ROJO)
 
 
 def alistado(d, t, dur, T, S, idioma):
@@ -200,7 +200,7 @@ def numero(d, t, dur, T, S, idioma):
     if t > 0.3:
         _t(d, S, 540, 975, "RANK: PRIVATE", 66 * _pop(t, 0.3), BLANCO, 7)
     if t > 1.2:
-        _t(d, S, 540, 1065, "NUMBER: YES", 66 * _pop(t, 1.2), BLANCO, 7)
+        _t(d, S, 540, 1065, "OWN NUMBER", 66 * _pop(t, 1.2), BLANCO, 7)
     nico(d, S, 120, 1410, 58, "brazos_arriba", "risa", T, sombrero="soldado")
     _oso(d, S, 780, 1410, 0.62, "saluda", gorra=True, T=T)
 
