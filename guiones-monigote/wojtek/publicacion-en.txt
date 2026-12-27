@@ -1,4 +1,4 @@
-ESTADO: datos cruzados y guion corregido el 26 dic 2026. SIN SUBIR. El vídeo de la rama entregas (ejecución 51775630807) lleva el guion anterior: NO usarlo, hay que volver a producirlo.
+ESTADO: guion corregido el 26 dic 2026 y vídeo producido el 27 dic (ejecución 52097746840, 28,7 s; rama entregas, bufanda-wojtek-en.mp4, SHA-256 1c6f3637…7e7617). SIN SUBIR. El de la ejecución 51775630807 llevaba el guion anterior y ya está sustituido.
 
 TÍTULO
 This Soldier Was a Bear. Officially. 🐻 #shorts
@@ -14,6 +14,7 @@ https://polishhistory.pl/wojtek-a-bear-who-became-a-soldier/
 https://www.snopes.com/articles/464800/wojtek-the-bear-wwii-polish-soldier/
 https://www.discoverwildlife.com/animal-facts/mammals/wojtek-bear
 https://europe.stripes.com/military-life/military-history/wojtek-the-polish-solider-bear.html
+https://www.forcesnews.com/feature/wojtek-bear-how-cigarette-eating-ammunition-carrying-bear-helped-boost-morale-polish
 
 ETIQUETAS
 true story, wojtek, wojtek the bear, soldier bear, monte cassino, polish army, world war 2, history, animated story, scarf tales
@@ -24,9 +25,13 @@ No es para niños · contenido alterado: no (animación propia, no realista) · 
 DATOS CRUZADOS (26 dic 2026; fuentes abiertas: Polish History, Snopes, Discover Wildlife y Stripes Europe)
 - 1942, Irán, soldados polacos: Polish History (nació a finales de 1941 cerca de Hamadán, adoptado unos meses después) y Stripes (1942, Irán)
 - Osezno huérfano: Polish History («most likely an orphan»), Discover y Stripes. Discrepan en cómo perdió a su madre: no se cuenta
-- Alistado para poder ir a Italia con la compañía: Discover. El barco que no admitía mascotas se ha QUITADO: solo lo cuenta Stripes, y en otra ruta (de Nápoles a Egipto). Discrepan también en el año del viaje: no se dice
+- Alistado para poder ir a Italia con la compañía: Discover. El barco que no admitía mascotas se ha QUITADO: las fuentes discrepan en la ruta (ver 27 dic). Discrepan también en el año del viaje: no se dice
 - Soldado raso: Discover. Número propio: Polish History, Discover y Stripes
 - Monte Cassino, cajas de munición de artillería: las cuatro. Se dice «witnesses say»
 - Ascenso a cabo: Snopes y Discover (Polish History, en el título)
 - Insignia, un oso con un proyectil: Polish History, Snopes y Stripes. La del vídeo es un dibujo propio, no la copia
-- Las tres fuentes del banco (Wikipedia, Forces News y Smithsonian) no se pudieron abrir y ya no se citan
+- 27 dic, abiertas además BBC, Forces News y Wikipedia. Alistarlo para llevarlo a Italia lo cuentan también las tres (BBC: «the only way to take the bear with them was to "enlist" him»). Soldado raso con número: BBC, Forces News y Wikipedia. Ascenso a cabo: Forces News y Wikipedia. Emblema del oso con el proyectil: las tres. Cajas en Monte Cassino por testigos: Forces News («multiple witness statements»)
+- Que el barco no admitía mascotas lo dicen también Forces News y Wikipedia (viaje a Italia), pero Stripes lo pone en otra ruta: sigue fuera del guion
+- Smithsonian no se ha podido abrir y no se cita
+- Año: Forces News, Wikipedia y Polish History apoyan 1942; la BBC dice 1943, así que no se enlaza en la descripción
+- FALTA antes de programar: escuchar el MP4 entero, sobre todo «Voytek» (aquí no se puede oír). Con el mismo SHA-256 y buen sonido, el verificador lo da por «listo»

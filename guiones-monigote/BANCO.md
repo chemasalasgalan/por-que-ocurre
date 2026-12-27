@@ -16,7 +16,7 @@ Reglas del banco:
 | S1 | El tren que salió 20 segundos antes (Tsukuba Express, 2017) | 1 | Publicado en Scarf Tales (22 dic); datos de RNZ |
 | S2 | Hiroo Onoda, el soldado que siguió en guerra hasta 1974 | 1 | Guion v1, verificado |
 | S3 | Violet Jessop: Olympic, Titanic y Britannic | 1 | Guion v1, verificado |
-| S4 | Wojtek, el oso soldado del ejército polaco | 1 | Guion v2 en `src/pqo/monigote/short_wojtek.py`, sin el barco que no admitía mascotas; falta volver a producirlo |
+| S4 | Wojtek, el oso soldado del ejército polaco | 1 | Guion v2 en `src/pqo/monigote/short_wojtek.py`, sin el barco que no admitía mascotas; producido el 27 dic (28,7 s), falta subirlo y programarlo |
 | L1 | Your Life as a Roman Legionary (10-12 min) | 2 | Por investigar |
 
 ## Ideas con pregunta final (22 dic 2026)
