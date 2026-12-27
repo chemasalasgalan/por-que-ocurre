@@ -2,6 +2,7 @@
 
 | Fecha | Incidente | Causa | Regla nueva |
 | --- | --- | --- | --- |
+| 26 dic 2026 | Short «Wojtek»: decía que el barco a Italia no admitía mascotas; solo lo cuenta una fuente, y de otro viaje. No llegó a publicarse | El guion venía del banco como «verificado» y se produjo antes de cruzar las fuentes | Las fuentes se abren y se cruzan antes de producir, no después; un detalle de una fuente no se mueve a otro momento de la historia |
 | 23 dic 2026 | Se cortó dos veces la cadena de subidas en Studio (la app del portátil se reinició; después `preview_start` reutilizó la misma pestaña) | Los ayudantes vivían solo en la página | Ayudantes en `herramientas/studio.js`; no abrir otra página mientras suben; lo cortado queda como borrador privado y se retoma con «Editar borrador» y `cola([id], true)` |
 | 23 dic 2026 | Las variantes A/B/C de las miniaturas 006-008 eran la misma imagen con otro color | Se generaron con un filtro | Para la prueba A/B, imágenes de verdad distintas |
 | 22 dic 2026 | Un borrador de Studio (Torre Eiffel) perdió título, descripción, etiquetas e idioma; se vio antes de programarlo | Se salió de la ventana antes de que terminara de guardar | Tras rellenar, esperar a «Guardado como privado» y releer los campos al programar |
