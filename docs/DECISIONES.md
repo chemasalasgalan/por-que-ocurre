@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 2026-12-27 | Se vuelve a producir en Actions sin esperar al 1 ene | El repositorio es público: 0 minutos facturables, comprobado en la ejecución 52097746840 | Claude, autorizado por Chema (orden 3) |
 | 2026-12-23 | Programar Onoda en Scarf Tales (2 ene 18:00) y 006, 007 y 008 en Por Qué Ocurre (3, 10 y 17 ene, 17:00) con sus 12 Shorts, uno al día tras cada estreno | «si adelante»; verificador «listo» en todo | Chema |
 | 2026-12-22 | Aprobados los guiones 006, 007 y 008; Short nuevo en 3D; miniaturas de los Shorts hechas en su ChatGPT, muy llamativas | «Sí… te doy permiso… los modelos 3D muy bien currados, me gustan» | Chema |
 | 2026-12-22 | Los largos de Por Qué Ocurre pasan a ser más cortos y ligeros, empezando por el 006, el 007 y el 008; los Shorts llevan miniatura propia; se prueba el 3D en La Bufanda | Los anteriores se le hacían pesados; el 001 se vio 3:52 de 19:50 | Chema |
