@@ -38,7 +38,7 @@ def test_short_s1_escenas_existen_y_dibujan():
                 getattr(G, escena)(d, t, 3.5, t, 1, "en")
 
 
-@pytest.mark.parametrize("nombre", ["short_cuerda", "short_petrov", "short_emus", "short_eiffel", "short_globos", "short_onoda"])
+@pytest.mark.parametrize("nombre", ["short_cuerda", "short_petrov", "short_emus", "short_eiffel", "short_globos", "short_onoda", "short_wojtek"])
 def test_shorts_escenas_existen_y_dibujan(nombre):
     G = importlib.import_module(f"pqo.monigote.{nombre}")
     img = Image.new("RGB", (1080, 1920), "white")
@@ -55,7 +55,7 @@ def test_textos_de_los_shorts_caben_en_pantalla():
     from pqo.monigote.short_s1 import _f
     img = Image.new("RGB", (1080, 1920), "white")
     d = ImageDraw.Draw(img)
-    for nombre in ("short_s1", "short_cuerda", "short_petrov", "short_emus", "short_eiffel", "short_globos", "short_onoda"):
+    for nombre in ("short_s1", "short_cuerda", "short_petrov", "short_emus", "short_eiffel", "short_globos", "short_onoda", "short_wojtek"):
         G = importlib.import_module(f"pqo.monigote.{nombre}")
         fuera = []
 
@@ -82,3 +82,14 @@ def test_textos_de_los_shorts_caben_en_pantalla():
             if hasattr(G, "_cartel"):
                 G._cartel = cartel
         assert not fuera, sorted(set(fuera))
+
+
+def test_nombres_bien_escritos_en_los_subtitulos():
+    """Lo que se escribe distinto de como suena sale bien en pantalla, y la clave existe en el guion."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "herramientas"))
+    import short_bufanda as B
+    P = B.preparar("wojtek", "en", simulado=True)
+    textos = [p.texto for g in P["grupos"] for p in g]
+    assert "Wojtek." in textos and not any("Voytek" in x for x in textos)

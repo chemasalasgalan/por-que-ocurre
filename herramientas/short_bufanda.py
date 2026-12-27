@@ -12,6 +12,7 @@ import json
 import pickle
 import subprocess
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -73,6 +74,9 @@ def preparar(nombre, idioma, simulado, con_cierre=None):
     for n, (_, escena) in enumerate(guion, 1):
         if escena and (not escenas or escenas[-1][1] != escena):
             escenas.append([0.0 if n == 1 else ini[n] - 0.1, escena])
+    # nombres que se dicen de una forma y se escriben de otra (SE_ESCRIBE = {"Voytek.": "Wojtek."})
+    escribe = getattr(G, "SE_ESCRIBE", {})
+    palabras = [replace(p, texto=escribe.get(p.texto, p.texto)) for p in palabras]
     SUB.MAX_PALABRAS, SUB.MAX_LETRAS = 3, 16
     grupos = SUB.agrupar(palabras)
     inicio_cierre = ini[len(frases)] - 0.15 if cierre else None
