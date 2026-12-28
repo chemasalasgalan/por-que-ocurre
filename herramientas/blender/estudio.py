@@ -341,6 +341,15 @@ class Muneco:
             instancia(malla_hoja(), mat(c, 0.5, 0.3), (0.27, -0.27, 0.29), (rx, 0, rz + 0.9), (e, e, e), g)
         return g
 
+    def _boina(s):
+        """Boina militar caqui, sin insignias."""
+        g = vacio(s.cab, (0, 0, 0), (-0.06, 0.10, 0))
+        K = mat((128, 122, 78), 0.9, ruido=0.10)
+        cono((0, 0.03, 0.27), 0.375, 0.35, 0.09, mat((92, 84, 54), 0.8), g, seg=48)
+        esfera((0.05, 0.03, 0.36), 0.44, K, g, (1.05, 1.0, 0.30), (0, 0.10, 0), 48)
+        esfera((0.05, 0.03, 0.49), 0.03, K, g)
+        return g
+
     def _fedora(s):
         g = vacio(s.cab, (0, 0, 0), (-0.06, 0, 0))
         F = mat((112, 92, 74), 0.85, ruido=0.08)
@@ -382,6 +391,81 @@ class Muneco:
                             cue + Vector((-0.14, 0, -0.04))])
         if s.moch:
             s.moch.location = (cad + cue) / 2
+
+
+class Oso:
+    """Oso pardo de dibujos, de pie. Mide unos 2,6 con esc=1."""
+    BR = {"abajo": ((0.66, -0.10, 1.05), (0.68, -0.22, 0.72)), "carga": ((0.62, -0.42, 1.02), (0.36, -0.80, 1.02)),
+          "saluda": ((0.92, -0.18, 1.62), (0.50, -0.40, 2.22)), "arriba": ((0.86, -0.10, 1.75), (0.82, -0.18, 2.25))}
+
+    def __init__(s, gorra=False, galones=False):
+        P, O, H = mat((136, 86, 50), 0.95, ruido=0.22), mat((100, 62, 36), 0.95, ruido=0.2), mat((214, 170, 122), 0.9, ruido=0.08)
+        N, B = mat((24, 22, 24), 0.25, 0.6), mat((250, 249, 245), 0.3, 0.3)
+        s.raiz = vacio()
+        s.cuerpo = vacio(s.raiz, (0, 0, 0.98))
+        esfera((0, 0, 0), 0.62, P, s.cuerpo, (1.0, 0.82, 1.14), seg=160)
+        esfera((0, -0.20, -0.06), 0.46, H, s.cuerpo, (0.95, 0.76, 1.12), seg=160)
+        esfera((0, 0.50, -0.38), 0.13, O, s.cuerpo)
+        s.pie = {l: esfera((0, 0, 0), 0.23, O, s.raiz, (0.95, 1.35, 0.72)) for l in "id"}
+        s.pier = {l: esfera((0.30 * x, -0.02, 0.40), 0.29, P, s.raiz, (0.95, 1, 1.1)) for l, x in (("i", -1), ("d", 1))}
+        s.br = {l: Tubo([(0, 0, 0)] * 3, 0.155, P, s.raiz) for l in "id"}
+        s.man = {l: esfera((0, 0, 0), 0.185, O, s.raiz) for l in "id"}
+        for x in (-1, 1):                                  # hombros redondos: tapan el corte del tubo
+            esfera((0.42 * x, 0, 1.40), 0.175, P, s.raiz)
+        s.cab = vacio(s.raiz)
+        esfera((0, 0, 0), 0.47, P, s.cab, (1.06, 0.96, 0.96), seg=64)
+        for x in (-1, 1):
+            esfera((0.36 * x, 0.04, 0.36), 0.165, P, s.cab, (1, 0.6, 1))
+            esfera((0.36 * x, -0.045, 0.355), 0.105, H, s.cab, (1, 0.5, 1))
+            esfera((0.13 * x, -0.36, -0.13), 0.14, H, s.cab, (1.05, 0.9, 0.85))
+        esfera((0, -0.36, -0.12), 0.20, H, s.cab, (1.05, 0.95, 0.80), seg=48)
+        esfera((0, -0.545, -0.035), 0.075, N, s.cab, (1.25, 0.75, 0.80))
+        s.ojos = []
+        for x in (-1, 1):
+            o = vacio(s.cab, (0.185 * x, -0.405, 0.10))
+            esfera((0, 0, 0), 0.056, N, o, (1, 0.7, 1.2))
+            esfera((0.018, -0.036, 0.026), 0.016, B, o)
+            s.ojos.append(o)
+            Tubo([(0.12 * x, -0.42, 0.225), (0.185 * x, -0.41, 0.25), (0.25 * x, -0.38, 0.225)], 0.018, O, s.cab)
+        s.bocas = {"sonrie": Tubo([(-0.12, -0.50, -0.19), (0, -0.56, -0.265), (0.12, -0.50, -0.19)], 0.016, N, s.cab).o,
+                   "o": esfera((0, -0.505, -0.245), 0.062, mat((92, 22, 30), 0.5), s.cab, (1, 0.6, 1.1))}
+        if gorra:
+            g = vacio(s.cab, (0, 0, 0), (-0.05, 0.12, 0))
+            cono((0, 0.02, 0.405), 0.33, 0.31, 0.10, mat((92, 84, 54), 0.8), g, seg=48)
+            esfera((0.05, 0.02, 0.50), 0.40, mat((128, 122, 78), 0.9, ruido=0.10), g, (1.05, 1.0, 0.30), (0, 0.10, 0), 48)
+        s.gal = []
+        if galones:
+            A = mat((255, 206, 60), 0.4, 0.4, emision=0.15)
+            for k in range(2):
+                g = vacio(s.raiz)                          # dos tramos rectos: una V de verdad, pegada a la manga
+                for x in (-1, 1):
+                    Tubo([(0, -0.008, -0.055), (0.105 * x, 0.036, 0.045)], 0.026, A, g)
+                s.gal.append(g)
+
+    def poner(s, T, brazos="abajo", donde=(0, 0, 0), giro=0.0, cabeza=(0, 0, 0), boca="sonrie", esc=1.0, paso=0.0, k=1.0,
+              cabezon=1.0, galones=0.0):
+        """brazos: nombre, o (izquierdo, derecho); k mezcla desde «abajo»; paso = amplitud al andar."""
+        s.raiz.location, s.raiz.rotation_euler, s.raiz.scale = donde, (0, 0.045 * paso * math.sin(T * 7), giro), (esc,) * 3
+        r = 0.012 * math.sin(T * 2.7)
+        s.cuerpo.scale = (1 + r, 1 + r, 1)
+        for l, x in (("i", -1), ("d", 1)):
+            o = math.sin(T * 7 + (0 if x > 0 else math.pi)) * paso
+            s.pie[l].location = (0.30 * x, -0.12 - 0.22 * o, 0.16 + 0.12 * max(0, math.cos(T * 7 + (0 if x > 0 else math.pi))) * paso)
+            s.pier[l].location = (0.30 * x, -0.02 - 0.10 * o, 0.40)
+            n = brazos if isinstance(brazos, str) else brazos["id".index(l)]
+            c, m = (mezcla(a, b, suave(k)) for a, b in zip(s.BR["abajo"], s.BR[n]))
+            s.br[l].poner([(0.44 * x, 0, 1.40), (c[0] * x, c[1], c[2]), (m[0] * x, m[1], m[2])])
+            s.man[l].location = (m[0] * x, m[1], m[2])
+        s.cab.location, s.cab.scale = (0, -0.06, 1.98 + r), (cabezon,) * 3
+        s.cab.rotation_euler = Euler(cabeza, "XYZ")
+        for q, v in s.bocas.items():
+            v.hide_render = q != boca
+        p = 0.12 if (T * 0.37) % 1 > 0.955 else 1.0
+        for o in s.ojos:
+            o.scale = (1, 1, p)
+        for i, g in enumerate(s.gal):
+            g.location, g.scale = (-0.61 + 0.035 * i, -0.268 + 0.018 * i, 1.05 + 0.10 * i), (max(galones, 0.001),) * 3
+            g.rotation_euler = (-0.18, 0.16, 0)
 
 
 # --- vegetación y decorados ---------------------------------------------------
