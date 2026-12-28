@@ -1,7 +1,7 @@
 {
   "short": "globos",
   "idioma": "en",
-  "duracion_s": 33.52,
+  "duracion_s": 33.5,
   "alineacion": "reconocedor de voz en 9 de 9 líneas; proporcional en el resto",
   "escenas": [
     [
@@ -17,7 +17,7 @@
       "plan"
     ],
     [
-      13.5655,
+      13.5665,
       "sube"
     ],
     [
@@ -33,7 +33,7 @@
       "cable"
     ],
     [
-      26.588291666666663,
+      26.58233333333333,
       "final"
     ]
   ],
