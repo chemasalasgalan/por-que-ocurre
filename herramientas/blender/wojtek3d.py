@@ -201,24 +201,37 @@ def numero():
     return f
 
 
-def cajas():
+def italia(ruinas=True):
+    """Italia, 1944: monte verde con piedras y cipreses. La abadía de Montecassino, en ruinas: la bombardearon en febrero
+    de 1944 y los polacos combatieron allí en mayo."""
     cielo((140, 160, 184), (232, 226, 210), 0.8)
     _luces(False)
     suelo((132, 142, 88), alto=0.8, llano=3.4, semilla=5)
     rng = random.Random(6)
     R = mat((150, 146, 134), 0.95, ruido=0.2)
-    cono((1.5, 19, 1.9), 9.5, 2.2, 5.0, mat((122, 130, 92), 0.95, ruido=0.25), seg=14)          # el monte, con el monasterio arriba
-    W = mat((226, 214, 186), 0.9, ruido=0.06)
-    caja((1.5, 19, 4.9), (4.2, 2.2, 1.2), W, bisel=0.05)
-    caja((0.2, 18.6, 5.4), (0.8, 0.8, 1.3), W, bisel=0.04)
-    for k in range(7):
-        caja((-0.2 + 0.56 * k, 17.88, 4.95), (0.18, 0.04, 0.34), mat((90, 84, 76), 0.9), bisel=0.01)
+    cono((1.5, 19, 1.9), 9.5, 2.2, 5.0, mat((122, 130, 92), 0.95, ruido=0.25), seg=14)
+    if ruinas:
+        W, W2 = mat((196, 184, 160), 0.95, ruido=0.18), mat((160, 150, 132), 0.95, ruido=0.2)
+        hueco = mat((84, 78, 70), 0.95)
+        for x, h, w in ((-0.75, 0.95, 0.42), (-0.30, 0.45, 0.45), (0.18, 1.45, 0.40), (0.62, 0.70, 0.44), (1.10, 0.30, 0.48),
+                        (1.62, 0.62, 0.42), (2.05, 1.10, 0.38), (2.48, 0.40, 0.46), (2.95, 0.85, 0.40), (3.40, 0.35, 0.42)):
+            caja((x + 0.1, 18.4, 4.25 + h / 2), (w, 0.5, h), W, None, (0, rng.uniform(-0.07, 0.07), rng.uniform(-0.1, 0.1)), 0.03)
+            if h > 0.6:
+                caja((x + 0.1, 18.14, 4.25 + h * 0.55), (0.13, 0.04, 0.28), hueco, bisel=0.01)
+        for k in range(46):                                   # escombros
+            x = rng.uniform(-1.1, 3.9)
+            caja((x, rng.uniform(17.4, 18.3), 4.20 + rng.uniform(-0.05, 0.22)), [rng.uniform(0.12, 0.34) for _ in range(3)],
+                 rng.choice((W, W2)), None, [rng.uniform(0, 3) for _ in range(3)], 0.02)
     for k in range(26):
         a, r = rng.uniform(0, math.pi), rng.uniform(2.6, 8)
         esfera((r * math.cos(a), r * math.sin(a), 0.03), rng.uniform(0.10, 0.36), R, None, (1.2, 1, 0.7), (0, 0, a), 24)
     for k in range(7):                                        # cipreses
         x, y = rng.uniform(-6, 6), rng.uniform(6, 11)
         esfera((x, y, 1.5), 0.5, mat((52, 92, 58), 0.9, ruido=0.2), None, (0.75, 0.75, 3.0))
+
+
+def cajas():
+    italia()
     for x, z, g in ((1.62, 0.24, 0.1), (1.58, 0.72, -0.06), (1.64, 1.20, 0.12)):
         _caja_municion((x, 0.75, z), None, g)
     o, n, cam = Oso(gorra=True), _nico(), camara(46)
@@ -234,7 +247,8 @@ def cajas():
 
 
 def cabo():
-    desierto(12)
+    italia(False)
+    _tienda((-2.5, 4.4, 0), 0.35)
     o, n, a, cam = Oso(gorra=True, galones=True), _nico(), _soldado(), camara(46)
     rng = random.Random(9)
     col = [mat(c, 0.6, emision=0.2) for c in ((255, 206, 60), (226, 60, 48), (90, 190, 240), (250, 249, 245))]

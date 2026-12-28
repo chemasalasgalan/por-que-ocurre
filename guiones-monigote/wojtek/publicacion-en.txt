@@ -35,3 +35,4 @@ DATOS CRUZADOS (26 dic 2026; fuentes abiertas: Polish History, Snopes, Discover 
 - Smithsonian no se ha podido abrir y no se cita
 - Año: Forces News, Wikipedia y Polish History apoyan 1942; la BBC dice 1943, así que no se enlaza en la descripción
 - FALTA antes de programar: escuchar el MP4 entero, sobre todo «Voytek» (aquí no se puede oír). Con el mismo SHA-256 y buen sonido, el verificador lo da por «listo»
+- 28 dic, versión 3D: la abadía de Montecassino se dibuja en ruinas (bombardeada el 15 feb 1944; los polacos combatieron allí en mayo), y el ascenso, en Italia

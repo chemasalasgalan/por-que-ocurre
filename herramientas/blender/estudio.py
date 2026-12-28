@@ -403,8 +403,8 @@ class Oso:
         N, B = mat((24, 22, 24), 0.25, 0.6), mat((250, 249, 245), 0.3, 0.3)
         s.raiz = vacio()
         s.cuerpo = vacio(s.raiz, (0, 0, 0.98))
-        esfera((0, 0, 0), 0.62, P, s.cuerpo, (1.0, 0.82, 1.14), seg=64)
-        esfera((0, -0.20, -0.06), 0.46, H, s.cuerpo, (0.95, 0.76, 1.12), seg=48)
+        esfera((0, 0, 0), 0.62, P, s.cuerpo, (1.0, 0.82, 1.14), seg=160)
+        esfera((0, -0.20, -0.06), 0.46, H, s.cuerpo, (0.95, 0.76, 1.12), seg=160)
         esfera((0, 0.50, -0.38), 0.13, O, s.cuerpo)
         s.pie = {l: esfera((0, 0, 0), 0.23, O, s.raiz, (0.95, 1.35, 0.72)) for l in "id"}
         s.pier = {l: esfera((0.30 * x, -0.02, 0.40), 0.29, P, s.raiz, (0.95, 1, 1.1)) for l, x in (("i", -1), ("d", 1))}
