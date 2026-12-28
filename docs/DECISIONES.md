@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 2026-12-28 | El Wojtek en 3D sustituye al 2D (4 ene 18:00); a partir de ahora, todos los Shorts nuevos de Scarf Tales en 3D, mejorando hacia el nivel de los más virales | «sí, me gusta el 3D, a partir de ahora todos así» | Chema |
 | 2026-12-28 | Wojtek (2D) aprobado para el 4 ene a las 18:00; Chema quiere aplicar ya el 3D en todos los vídeos | «me gustaría que lo programase ya»; «empezar ya a aplicar el modelo 3D en todos los vídeos» | Chema |
 | 2026-12-27 | Se vuelve a producir en Actions sin esperar al 1 ene | El repositorio es público: 0 minutos facturables, comprobado en la ejecución 52097746840 | Claude, autorizado por Chema (orden 3) |
 | 2026-12-23 | Programar Onoda en Scarf Tales (2 ene 18:00) y 006, 007 y 008 en Por Qué Ocurre (3, 10 y 17 ene, 17:00) con sus 12 Shorts, uno al día tras cada estreno | «si adelante»; verificador «listo» en todo | Chema |
