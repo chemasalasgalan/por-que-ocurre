@@ -42,8 +42,10 @@ def main(nombre, ref, salida):
         w, sr = m.generate_voice_design(text=texto, language="Spanish", instruct=HUMANO)
         x = w[0]
     sf.write(salida, x, sr)
-    from faster_whisper import WhisperModel
-    seg, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(salida, language="es")
+    from faster_whisper import WhisperModel                 # se le pasa el audio ya leído: su lector de archivos choca con PyAV
+    from scipy.signal import resample_poly
+    x16 = resample_poly(np.asarray(x, dtype=np.float64), 16000, sr).astype(np.float32)
+    seg, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(x16, language="es")
     oido = " ".join(s.text for s in seg)
     n = lambda s: re.findall(r"\w+", s.lower().replace("1.300", "mil trescientos").replace("1300", "mil trescientos"))
     print(f"VOZ {nombre}: {len(x) / sr:.1f} s, coincidencia {difflib.SequenceMatcher(None, n(texto), n(oido)).ratio():.2f} | {oido}")
