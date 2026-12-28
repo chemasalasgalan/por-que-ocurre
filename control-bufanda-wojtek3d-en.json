@@ -1,0 +1,51 @@
+{
+  "short": "wojtek3d",
+  "idioma": "en",
+  "duracion_s": 28.74,
+  "alineacion": "reconocedor de voz en 9 de 9 líneas; proporcional en el resto",
+  "escenas": [
+    [
+      0.0,
+      "gancho"
+    ],
+    [
+      2.12,
+      "cachorro"
+    ],
+    [
+      7.92,
+      "barco"
+    ],
+    [
+      11.66,
+      "alistado"
+    ],
+    [
+      13.64,
+      "numero"
+    ],
+    [
+      15.72,
+      "cajas"
+    ],
+    [
+      21.439999999999998,
+      "cabo"
+    ],
+    [
+      23.09975,
+      "insignia"
+    ]
+  ],
+  "texto": [
+    "This soldier was a bear. Officially.",
+    "In 1942, Polish soldiers in Iran adopted an orphaned bear cub, and named him Voytek.",
+    "Then the company went to Italy. To go with them, he had to be enlisted.",
+    "So they did it. They enlisted the bear.",
+    "He became a private, with his own number.",
+    "In 1944, at Monte Cassino, witnesses say he carried crates of artillery shells.",
+    "He was promoted to corporal.",
+    "And his company's new badge? A bear carrying a shell.",
+    "Would you serve with a bear? Tell me in the comments."
+  ]
+}
