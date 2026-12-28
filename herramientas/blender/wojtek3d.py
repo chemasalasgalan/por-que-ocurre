@@ -49,11 +49,11 @@ def desierto(semilla=3):
     _luces()
     suelo((226, 186, 124), alto=0.7, llano=3.2, semilla=semilla)
     rng = random.Random(semilla)
-    for k in range(9):
-        x = -14 + 3.5 * k + rng.uniform(-1, 1)
-        h = rng.uniform(3.2, 5.6)
-        cono((x, 17 + rng.uniform(-2, 2), h * 0.42), rng.uniform(3.2, 4.8), 0.25, h, mat((190, 146, 108), 0.95, ruido=0.22), seg=9,
-             rot=(0, 0, rng.uniform(0, 3)))
+    for k in range(26):                                       # sierra lejana: lomas anchas y solapadas
+        x, y = rng.uniform(-17, 17), rng.uniform(17, 26)
+        r = rng.uniform(2.2, 4.4)
+        esfera((x, y, -0.4), r, mat(rng.choice(((196, 152, 112), (184, 140, 106), (206, 164, 122))), 0.95, ruido=0.2), None,
+               (rng.uniform(1.1, 1.8), 0.8, rng.uniform(0.7, 1.15)), (0, rng.uniform(-0.25, 0.25), 0), 48)
     _tienda((-2.5, 4.4, 0), 0.35)
     _tienda((2.7, 5.2, 0), -0.40, 1.1)
     for k in range(16):
@@ -207,26 +207,26 @@ def cajas():
     suelo((132, 142, 88), alto=0.8, llano=3.4, semilla=5)
     rng = random.Random(6)
     R = mat((150, 146, 134), 0.95, ruido=0.2)
-    cono((1.5, 19, 2.6), 9.5, 2.2, 6.4, mat((122, 130, 92), 0.95, ruido=0.25), seg=14)          # el monte, con el monasterio arriba
+    cono((1.5, 19, 1.9), 9.5, 2.2, 5.0, mat((122, 130, 92), 0.95, ruido=0.25), seg=14)          # el monte, con el monasterio arriba
     W = mat((226, 214, 186), 0.9, ruido=0.06)
-    caja((1.5, 19, 6.3), (4.2, 2.2, 1.2), W, bisel=0.05)
-    caja((0.2, 18.6, 6.9), (0.8, 0.8, 1.3), W, bisel=0.04)
+    caja((1.5, 19, 4.9), (4.2, 2.2, 1.2), W, bisel=0.05)
+    caja((0.2, 18.6, 5.4), (0.8, 0.8, 1.3), W, bisel=0.04)
     for k in range(7):
-        caja((-0.2 + 0.56 * k, 17.88, 6.35), (0.18, 0.04, 0.34), mat((90, 84, 76), 0.9), bisel=0.01)
+        caja((-0.2 + 0.56 * k, 17.88, 4.95), (0.18, 0.04, 0.34), mat((90, 84, 76), 0.9), bisel=0.01)
     for k in range(26):
         a, r = rng.uniform(0, math.pi), rng.uniform(2.6, 8)
         esfera((r * math.cos(a), r * math.sin(a), 0.03), rng.uniform(0.10, 0.36), R, None, (1.2, 1, 0.7), (0, 0, a), 24)
     for k in range(7):                                        # cipreses
         x, y = rng.uniform(-6, 6), rng.uniform(6, 11)
         esfera((x, y, 1.5), 0.5, mat((52, 92, 58), 0.9, ruido=0.2), None, (0.75, 0.75, 3.0))
-    for x, z, g in ((1.45, 0.24, 0.1), (1.40, 0.72, -0.06), (1.46, 1.20, 0.12)):
+    for x, z, g in ((1.62, 0.24, 0.1), (1.58, 0.72, -0.06), (1.64, 1.20, 0.12)):
         _caja_municion((x, 0.75, z), None, g)
     o, n, cam = Oso(gorra=True), _nico(), camara(46)
     _c = _caja_municion((0, 0, 0), o.raiz)
 
     def f(t, dur, T):
         k = min(1.0, t / max(dur, 0.1))
-        o.poner(T, "carga", (-0.55 + 0.90 * k, -0.35 + 0.15 * k, 0.03 * abs(math.sin(T * 7))), 0.42, (0.05, 0, 0), "sonrie", 0.98, paso=1.0)
+        o.poner(T, "carga", (-0.60 + 0.52 * k, -0.55 + 0.05 * k, 0.03 * abs(math.sin(T * 7))), 0.42, (0.05, 0, 0), "sonrie", 0.98, paso=1.0)
         _c.location, _c.rotation_euler = (0, -0.84, 1.20 + 0.02 * math.sin(T * 14)), (0, 0.03 * math.sin(T * 7), 0)
         n.poner(T, pose("pie", "alto", (t - 0.3) / 0.4), (-1.15, 1.15, 0), 0.45, (0, 0, 0.05), "o", 0.15, 0.05, 0.6, 1.2)
         cam((-0.45 + 0.55 * k, -7.5 + 0.3 * k, 1.60), (0.0, 0, 2.00))

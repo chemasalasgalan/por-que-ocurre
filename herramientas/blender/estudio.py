@@ -410,6 +410,8 @@ class Oso:
         s.pier = {l: esfera((0.30 * x, -0.02, 0.40), 0.29, P, s.raiz, (0.95, 1, 1.1)) for l, x in (("i", -1), ("d", 1))}
         s.br = {l: Tubo([(0, 0, 0)] * 3, 0.155, P, s.raiz) for l in "id"}
         s.man = {l: esfera((0, 0, 0), 0.185, O, s.raiz) for l in "id"}
+        for x in (-1, 1):                                  # hombros redondos: tapan el corte del tubo
+            esfera((0.42 * x, 0, 1.40), 0.175, P, s.raiz)
         s.cab = vacio(s.raiz)
         esfera((0, 0, 0), 0.47, P, s.cab, (1.06, 0.96, 0.96), seg=64)
         for x in (-1, 1):
