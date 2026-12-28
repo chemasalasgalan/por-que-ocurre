@@ -1,46 +1,56 @@
 {
   "short": "wojtek3d",
   "idioma": "en",
-  "duracion_s": 28.74,
-  "alineacion": "reconocedor de voz en 9 de 9 líneas; proporcional en el resto",
+  "duracion_s": 30.32,
+  "alineacion": "reconocedor de voz en 11 de 11 líneas; proporcional en el resto",
   "escenas": [
     [
       0.0,
       "gancho"
     ],
     [
-      2.06,
+      3.44,
+      "huerfano"
+    ],
+    [
+      8.200000000000001,
       "cachorro"
     ],
     [
-      7.9,
+      9.465874999999999,
       "barco"
     ],
     [
-      11.641833333333333,
+      11.06,
+      "papeles"
+    ],
+    [
+      13.24,
       "alistado"
     ],
     [
-      13.64,
+      15.22575,
       "numero"
     ],
     [
-      15.700000000000001,
+      17.32,
       "cajas"
     ],
     [
-      21.439999999999998,
+      23.06,
       "cabo"
     ],
     [
-      23.09958333333333,
+      24.695375,
       "insignia"
     ]
   ],
   "texto": [
-    "This soldier was a bear. Officially.",
-    "In 1942, Polish soldiers in Iran adopted an orphaned bear cub, and named him Voytek.",
-    "Then the company went to Italy. To go with them, he had to be enlisted.",
+    "This bear had a rank, an army number, and even got promoted.",
+    "In 1942, in Iran, Polish soldiers adopted an orphaned bear cub.",
+    "They named him Voytek.",
+    "Then the company went to Italy.",
+    "But to go with them, he had to be enlisted.",
     "So they did it. They enlisted the bear.",
     "He became a private, with his own number.",
     "In 1944, at Monte Cassino, witnesses say he carried crates of artillery shells.",
