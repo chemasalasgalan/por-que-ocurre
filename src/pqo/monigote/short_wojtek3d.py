@@ -58,4 +58,4 @@ def cabo(d, t, dur, T, S, idioma):
 def insignia(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 1.0:
-        _t(d, S, 540, 535, "THE NEW BADGE", 88 * _pop(t, 1.0), AMARILLO)
+        _t(d, S, 540, 478, "THE NEW BADGE", 84 * _pop(t, 1.0), AMARILLO)

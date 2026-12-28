@@ -292,7 +292,7 @@ def miniatura():
     o, n, cam = Oso(gorra=True, galones=True), _nico(), camara(50)
 
     def f(t, dur, T):
-        o.poner(0.6, ("abajo", "saluda"), (0.28, 0, 0), -0.05, (0, 0.05, 0), "sonrie", 1.05, galones=1.1)
-        n.poner(0.6, pose("aparta"), (-0.72, -0.95, 0), 0.60, (-0.10, 0, 0.12), "o", 0.18, 0.07, 0.6, 1.35, 0.72)
-        cam((0.1, -5.9, 1.55), (0.02, 0, 1.85))
+        o.poner(0.6, ("abajo", "saluda"), (0.24, 0, 0), 0.05, (0, 0.05, 0), "sonrie", 1.05, galones=1.1)
+        n.poner(0.6, pose("aparta"), (-0.66, -0.80, 0), 0.60, (-0.10, 0, 0.12), "o", 0.18, 0.07, 0.6, 1.35, 0.62)
+        cam((0.1, -6.3, 1.55), (0.0, 0, 1.95))
     return f
