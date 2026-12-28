@@ -33,6 +33,7 @@ MOSTAZA = (242, 176, 44)
 # en: am_fenrir a 1,12 (unas 166 palabras por minuto), elegida por Chema el 22 dic 2026
 VOCES = {"en": ("am_fenrir", 1.12), "es": ("em_santa", 0.9)}
 SUB_Y = 1470
+GANCHO_HASTA = 2.0          # segundos que se ve el rótulo inicial
 
 
 def fuente(tam):
@@ -132,13 +133,14 @@ def fotograma(T, P):
     img = Image.new("RGB", (W * S, H * S), (0, 0, 0))
     d = ImageDraw.Draw(img)
     getattr(G, nombre)(d, T - ini, fin - ini, T, S, P["idioma"])
-    # gancho entero desde el fotograma 0
-    l1, l2 = G.GANCHO[P["idioma"]]
-    d.rounded_rectangle([60 * S, 150 * S, 1020 * S, 400 * S], radius=36 * S, fill=NEGRO)
-    texto(d, 540, 228, l1, 62, BLANCO, NEGRO, 0)
-    texto(d, 540, 320, l2, 62, MOSTAZA, NEGRO, 0)
-    d.rounded_rectangle([90 * S, 425 * S, (90 + 900 * min(1, T / P["dur"])) * S, 433 * S], radius=4 * S,
-                        fill=MOSTAZA)
+    # gancho entero desde el fotograma 0; sale por arriba y deja la historia a pantalla completa (Chema, 28 dic 2026)
+    q = min(1.0, max(0.0, (T - GANCHO_HASTA) / 0.3))
+    if q < 1.0:
+        l1, l2 = G.GANCHO[P["idioma"]]
+        y = -420 * q * q
+        d.rounded_rectangle([60 * S, (150 + y) * S, 1020 * S, (400 + y) * S], radius=36 * S, fill=NEGRO)
+        texto(d, 540, 228 + y, l1, 62, BLANCO, NEGRO, 0)
+        texto(d, 540, 320 + y, l2, 62, MOSTAZA, NEGRO, 0)
     if P["cierre"] and T >= P["inicio_cierre"]:
         d = tarjeta_cierre(img, d, T, P)
     else:

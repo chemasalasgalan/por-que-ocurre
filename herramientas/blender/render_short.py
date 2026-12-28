@@ -12,8 +12,29 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 import estudio  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 FPS = 30
+
+
+def plano(G, nombre, t, dur):
+    """Cambios de plano dentro de una escena: PLANOS = {escena: [(desde, posición, hacia, lente)]}, con `desde` de 0 a 1.
+    Antes del primero manda la cámara de la escena; cada plano nuevo avanza un poco para que nada quede quieto."""
+    cam = bpy.context.scene.camera
+    if "lente" not in cam:
+        cam["lente"] = cam.data.lens
+    cam.data.lens = cam["lente"]
+    ps = getattr(G, "PLANOS", {}).get(nombre, [])
+    for i in range(len(ps) - 1, -1, -1):
+        desde, p, hacia, lente = ps[i]
+        if t >= desde * dur:
+            fin = ps[i + 1][0] if i + 1 < len(ps) else 1.0
+            k = 0.10 * min(1.0, (t / dur - desde) / max(fin - desde, 0.01))
+            p, hacia = Vector(p), Vector(hacia)
+            cam.location = p.lerp(hacia, k)
+            cam.rotation_euler = (hacia - cam.location).to_track_quat("-Z", "Y").to_euler()
+            cam.data.lens = lente
+            return
 
 
 def main():
@@ -59,6 +80,7 @@ def main():
             estudio.ajustes(a.muestras, a.escala)
             actual = nombre
         f(T - ini, fin - ini, T)
+        plano(G, nombre, T - ini, fin - ini)
         bpy.context.scene.render.filepath = os.path.abspath(os.path.join(a.salida, f"{i:05d}.jpg"))
         bpy.ops.render.render(write_still=True)
         print("LISTO", i, nombre, flush=True)

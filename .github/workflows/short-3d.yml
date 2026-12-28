@@ -127,7 +127,7 @@ jobs:
           for i, f in enumerate(fs):
               c.paste(Image.open(f).resize((400, 711)), ((i % n) * 400, (i // n) * 711))
               os.remove(f)
-          c.save("out/hoja-3d.jpg", quality=90)
+          c.save("out/hoja-3d-${{ inputs.short }}.jpg", quality=90)
           PY
           fi
       - name: Publicar en la rama entregas
