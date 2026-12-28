@@ -439,7 +439,7 @@ class Oso:
             for k in range(2):
                 g = vacio(s.raiz)                          # dos tramos rectos: una V de verdad, pegada a la manga
                 for x in (-1, 1):
-                    Tubo([(0, -0.012, -0.055), (0.105 * x, 0.042, 0.045)], 0.024, A, g)
+                    Tubo([(0, -0.008, -0.055), (0.105 * x, 0.036, 0.045)], 0.026, A, g)
                 s.gal.append(g)
 
     def poner(s, T, brazos="abajo", donde=(0, 0, 0), giro=0.0, cabeza=(0, 0, 0), boca="sonrie", esc=1.0, paso=0.0, k=1.0,
@@ -464,8 +464,8 @@ class Oso:
         for o in s.ojos:
             o.scale = (1, 1, p)
         for i, g in enumerate(s.gal):
-            g.location, g.scale = (-0.615 + 0.012 * i, -0.235 + 0.018 * i, 1.03 + 0.105 * i), (max(galones, 0.001),) * 3
-            g.rotation_euler = (0.12, 0.12, -0.30)
+            g.location, g.scale = (-0.61 + 0.035 * i, -0.268 + 0.018 * i, 1.05 + 0.10 * i), (max(galones, 0.001),) * 3
+            g.rotation_euler = (-0.18, 0.32, 0)
 
 
 # --- vegetación y decorados ---------------------------------------------------
