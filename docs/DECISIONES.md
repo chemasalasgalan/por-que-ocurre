@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 2026-12-28 | Wojtek (2D) aprobado para el 4 ene a las 18:00; Chema quiere aplicar ya el 3D en todos los vídeos | «me gustaría que lo programase ya»; «empezar ya a aplicar el modelo 3D en todos los vídeos» | Chema |
 | 2026-12-27 | Se vuelve a producir en Actions sin esperar al 1 ene | El repositorio es público: 0 minutos facturables, comprobado en la ejecución 52097746840 | Claude, autorizado por Chema (orden 3) |
 | 2026-12-23 | Programar Onoda en Scarf Tales (2 ene 18:00) y 006, 007 y 008 en Por Qué Ocurre (3, 10 y 17 ene, 17:00) con sus 12 Shorts, uno al día tras cada estreno | «si adelante»; verificador «listo» en todo | Chema |
 | 2026-12-22 | Aprobados los guiones 006, 007 y 008; Short nuevo en 3D; miniaturas de los Shorts hechas en su ChatGPT, muy llamativas | «Sí… te doy permiso… los modelos 3D muy bien currados, me gustan» | Chema |
