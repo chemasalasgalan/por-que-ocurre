@@ -53,7 +53,7 @@ def coche(color, p, rot, e=1.0):
             cono((x, 0.80 * s, 0.32), 0.19, 0.19, 0.12, G, v, (math.pi / 2, 0, 0), 32)
         esfera((1.62, 0.50 * s, 0.62), 0.15, mat((255, 246, 206), 0.2, 0.8, 0.6), v, (0.5, 1.15, 0.85))
         esfera((-1.62, 0.52 * s, 0.66), 0.12, mat((226, 40, 36), 0.3, 0.6, 0.3), v, (0.5, 1.2, 0.8))
-    caja((0.80, 0, 1.03), (0.10, 1.08, 0.38), V, v, (0, -0.35, 0), 0.04)
+    caja((0.72, 0, 1.03), (0.10, 1.08, 0.38), V, v, (0, -0.35, 0), 0.04)
     caja((1.64, 0, 0.36), (0.14, 1.42, 0.16), G, v, bisel=0.06)
     caja((0, 0, 0.27), (2.9, 1.2, 0.14), N, v, bisel=0.04)
     return v
@@ -99,6 +99,28 @@ def calle():
         esfera((x, y, z), r, mat((255, 255, 255), 0.95, emision=0.25), None, (1.3, 0.6, 0.62), seg=48)
 
 
+def vecino():
+    """Protagonista de Por Qué Ocurre: con piel, pantalón y zapatillas, para no confundirlo con el de Scarf Tales."""
+    A = (46, 98, 196)
+    m = Muneco(bufanda=False, gafas=False, ropa=A, pelo=(98, 62, 38), cartera=False)
+    P, K, Z = mat((250, 200, 160), 0.45, 0.25), mat((206, 172, 122), 0.85, ruido=0.06), mat((248, 248, 250), 0.4, 0.4)
+    for o in (m.cab.children[0], *m.man.values()):
+        o.data = o.data.copy()
+        o.data.materials.clear()
+        o.data.materials.append(P)
+        for h in o.material_slots:
+            h.link, h.material = "OBJECT", P
+    for l in "id":
+        m.pr[l].o.hide_render = True
+        m.pr[l] = Tubo([(0, 0, 0)] * 3, 0.105, K, m.raiz)
+        for h in m.pie[l].material_slots:
+            h.link, h.material = "OBJECT", Z
+        m.pie[l].scale = [1.35 * v for v in m.pie[l].scale]
+    esfera((0, 0, 1.55), 0.165, mat(A, 0.8), m.raiz)
+    esfera((0, 0, 0.92), 0.165, K, m.raiz)
+    return m
+
+
 def muestra():
     """006, apertura: la Tierra se para y todo lo que hay en la calle sigue hacia el este (derecha)."""
     calle()
@@ -123,13 +145,13 @@ def muestra():
     for k in range(26):
         esfera((rng.uniform(-4, 4), rng.uniform(-1, 8), rng.uniform(0.3, 4.5)), rng.uniform(0.025, 0.09),
                mat((130, 104, 80), 0.95), None, (1.4, 1, 0.8), (rng.random(), 0, rng.random()), 12)
-    m, cam = Muneco(bufanda=False, gafas=False, ropa=(46, 98, 196), pelo=(98, 62, 38), cartera=False), camara(33)
+    m, cam = vecino(), camara(33)
 
     def f(t, dur, T):
         p = {**pose("arriba"), "ci": (-0.46, -0.28, 1.72), "mi": (-0.52, -0.52, 2.30), "cd": (0.46, -0.12, 1.78),
              "md": (0.80, -0.30, 2.20), "ri": (-0.26, 0.10, 0.52), "pi": (-0.44, 0.22, 0.12), "rd": (0.20, -0.16, 0.46),
              "pd": (0.36, 0.20, 0.10)}
-        m.poner(0.6, p, (-1.75, -1.6, 1.35), 0.0, (-0.05, -1.05, 0.10), "o", 0.20, 0.08, abre=1.45, esc=1.15)
+        m.poner(0.6, p, (-1.75, -1.6, 1.35), 0.0, (-0.05, -1.05, 0.10), "o", 0.20, 0.0, abre=1.45, esc=1.15)
         m.raiz.rotation_euler = (0.10, 1.25, 0.0)
         cam((0.2, -8.2, 1.15), (0.0, 0, 2.35))
         horizontal(6.7)
