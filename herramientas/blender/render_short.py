@@ -80,7 +80,9 @@ def main():
             estudio.ajustes(a.muestras, a.escala)
             actual = nombre
         f(T - ini, fin - ini, T)
-        plano(G, nombre, T - ini, fin - ini)
+        # la última escena sigue debajo de la tarjeta final: sus cambios de plano se reparten solo por lo que se ve
+        visto = (P["inicio_cierre"] - ini) if k + 1 == len(P["escenas"]) and P.get("inicio_cierre") else fin - ini
+        plano(G, nombre, T - ini, visto)
         bpy.context.scene.render.filepath = os.path.abspath(os.path.join(a.salida, f"{i:05d}.jpg"))
         bpy.ops.render.render(write_still=True)
         print("LISTO", i, nombre, flush=True)
