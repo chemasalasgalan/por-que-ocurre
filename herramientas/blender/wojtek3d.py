@@ -287,12 +287,12 @@ def insignia():
 
 
 def miniatura():
-    """Fotograma único para la miniatura: el oso cuadrado, con boina y cabo, y Nico alucinando."""
+    """Fotograma único para la miniatura: el oso cuadrado, con boina, y Nico alucinando."""
     desierto(3)
-    o, n, cam = Oso(gorra=True, galones=True), _nico(), camara(50)
+    o, n, cam = Oso(gorra=True), _nico(), camara(50)
 
     def f(t, dur, T):
-        o.poner(0.6, ("abajo", "saluda"), (0.24, 0, 0), 0.05, (0, 0.05, 0), "sonrie", 1.05, galones=1.1)
+        o.poner(0.6, ("abajo", "saluda"), (0.24, 0, 0), 0.05, (0, 0.05, 0), "sonrie", 1.05)
         n.poner(0.6, pose("aparta"), (-0.66, -0.80, 0), 0.60, (-0.10, 0, 0.12), "o", 0.18, 0.07, 0.6, 1.35, 0.62)
         cam((0.1, -6.3, 1.55), (0.0, 0, 1.95))
     return f

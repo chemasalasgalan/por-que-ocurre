@@ -465,7 +465,7 @@ class Oso:
             o.scale = (1, 1, p)
         for i, g in enumerate(s.gal):
             g.location, g.scale = (-0.61 + 0.035 * i, -0.268 + 0.018 * i, 1.05 + 0.10 * i), (max(galones, 0.001),) * 3
-            g.rotation_euler = (-0.18, 0.32, 0)
+            g.rotation_euler = (-0.18, 0.16, 0)
 
 
 # --- vegetación y decorados ---------------------------------------------------
