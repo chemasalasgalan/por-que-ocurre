@@ -36,3 +36,4 @@ DATOS CRUZADOS (26 dic 2026; fuentes abiertas: Polish History, Snopes, Discover 
 - Año: Forces News, Wikipedia y Polish History apoyan 1942; la BBC dice 1943, así que no se enlaza en la descripción
 - FALTA antes de programar: escuchar el MP4 entero, sobre todo «Voytek» (aquí no se puede oír). Con el mismo SHA-256 y buen sonido, el verificador lo da por «listo»
 - 28 dic, versión 3D: la abadía de Montecassino se dibuja en ruinas (bombardeada el 15 feb 1944; los polacos la tomaron, ya en ruinas, el 18 may 1944: Instituto de la Memoria Nacional de Polonia, szlakinadziei.ipn.gov.pl, y The National WWII Museum), y el ascenso, en Italia
+- Versión 3D definitiva: ejecución 52272078521, bufanda-wojtek3d-en.mp4 en entregas, 28,7 s, SHA-256 fd9a0f67…01d456, verificador «listo» el 28 dic; falta que Chema la escuche. Miniatura: recursos/miniaturas/shorts/3d-wojtek-en.jpg
