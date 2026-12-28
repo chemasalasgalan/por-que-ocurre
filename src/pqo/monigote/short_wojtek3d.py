@@ -39,54 +39,54 @@ def gancho(d, t, dur, T, S, idioma):
 def huerfano(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t < dur * 0.6:
-        _t(d, S, 540, 420, "IRAN, 1942", 96 * _pop(t), BLANCO)
+        _t(d, S, 540, 385, "IRAN, 1942", 96 * _pop(t), BLANCO)
 
 
 def cachorro(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 0.3:
-        _t(d, S, 540, 420, "WOJTEK", 140 * _pop(t, 0.3), AMARILLO)
+        _t(d, S, 540, 385, "WOJTEK", 140 * _pop(t, 0.3), AMARILLO)
 
 
 def barco(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 420, "TO ITALY", 110 * _pop(t), BLANCO)
+    _t(d, S, 540, 385, "TO ITALY", 110 * _pop(t), BLANCO)
 
 
 def papeles(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 0.9:
-        _t(d, S, 540, 420, "SOLDIERS ONLY?", 100 * _pop(t, 0.9), ROJO)
+        _t(d, S, 540, 385, "SOLDIERS ONLY?", 100 * _pop(t, 0.9), ROJO)
 
 
 def alistado(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 0.9:
-        _t(d, S, 540, 535, "ENLISTED!", 122 * _pop(t, 0.9), VERDE)
+        _t(d, S, 540, 385, "ENLISTED!", 122 * _pop(t, 0.9), VERDE)
 
 
 def numero(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t < 1.2:
-        _t(d, S, 540, 535, "RANK: PRIVATE", 82 * _pop(t, 0.2), BLANCO)
+        _t(d, S, 540, 385, "RANK: PRIVATE", 82 * _pop(t, 0.2), BLANCO)
     else:
-        _t(d, S, 540, 535, "OWN NUMBER", 96 * _pop(t, 1.2), AMARILLO)
+        _t(d, S, 540, 385, "OWN NUMBER", 96 * _pop(t, 1.2), AMARILLO)
 
 
 def cajas(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 500, "MONTE CASSINO, 1944", 68 * _pop(t), BLANCO)
+    _t(d, S, 540, 330, "MONTE CASSINO, 1944", 68 * _pop(t), BLANCO)
     if t > 1.4:
-        _t(d, S, 540, 605, "WITNESSES SAY...", 80 * _pop(t, 1.4), AMARILLO)
+        _t(d, S, 540, 430, "WITNESSES SAY...", 80 * _pop(t, 1.4), AMARILLO)
 
 
 def cabo(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 0.6:
-        _t(d, S, 540, 535, "CORPORAL!", 124 * _pop(t, 0.6), AMARILLO)
+        _t(d, S, 540, 385, "CORPORAL!", 124 * _pop(t, 0.6), AMARILLO)
 
 
 def insignia(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 1.0:
-        _t(d, S, 540, 492, "THE NEW BADGE", 80 * _pop(t, 1.0), AMARILLO)
+        _t(d, S, 540, 330, "THE NEW BADGE", 80 * _pop(t, 1.0), AMARILLO)

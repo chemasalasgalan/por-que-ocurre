@@ -74,13 +74,13 @@ def gancho(d, t, dur, T, S, idioma):
 
 def isla(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 520, "PHILIPPINES, 1944", 74 * _pop(t), AMARILLO)
+    _t(d, S, 540, 385, "PHILIPPINES, 1944", 74 * _pop(t), AMARILLO)
 
 
 def orden(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 0.8:
-        _t(d, S, 540, 420, "NEVER SURRENDER", 82 * _pop(t, 0.8), ROJO)
+        _t(d, S, 540, 385, "NEVER SURRENDER", 82 * _pop(t, 0.8), ROJO)
 
 
 def aldea(d, t, dur, T, S, idioma):
@@ -89,39 +89,39 @@ def aldea(d, t, dur, T, S, idioma):
 
 def panfletos(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 535, "1945: IT'S OVER", 90 * _pop(t), AMARILLO)
+    _t(d, S, 540, 385, "1945: IT'S OVER", 90 * _pop(t), AMARILLO)
 
 
 def truco(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 0.7:
-        _t(d, S, 540, 535, "A TRICK!", 120 * _pop(t, 0.7), ROJO)
+        _t(d, S, 540, 385, "A TRICK!", 120 * _pop(t, 0.7), ROJO)
 
 
 def anos(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     ano = 1945 + round(29 * min(1.0, t / max(dur * 0.85, 0.1)))
-    _t(d, S, 540, 535, str(ano), 150, AMARILLO)
+    _t(d, S, 540, 385, str(ano), 150, AMARILLO)
 
 
 def viajero(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 535, "FOUND!", 120 * _pop(t, 0.4), AMARILLO)
+    _t(d, S, 540, 385, "FOUND!", 120 * _pop(t, 0.4), AMARILLO)
 
 
 def no(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t < 1.4:
-        _t(d, S, 540, 535, "NO.", 150 * _pop(t), ROJO)
+        _t(d, S, 540, 385, "NO.", 150 * _pop(t), ROJO)
     else:
-        _t(d, S, 540, 535, "NOT WITHOUT ORDERS", 64 * _pop(t, 1.4), BLANCO)
+        _t(d, S, 540, 385, "NOT WITHOUT ORDERS", 64 * _pop(t, 1.4), BLANCO)
 
 
 def comandante(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 535, "HIS OLD COMMANDER", 68 * _pop(t), AMARILLO)
+    _t(d, S, 540, 385, "HIS OLD COMMANDER", 68 * _pop(t), AMARILLO)
 
 
 def final(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 535, "MISSION OVER", 100 * _pop(t, 0.3), AMARILLO)
+    _t(d, S, 540, 385, "MISSION OVER", 100 * _pop(t, 0.3), AMARILLO)
