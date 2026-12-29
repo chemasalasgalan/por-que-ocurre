@@ -4,58 +4,89 @@ from __future__ import annotations
 from .comun import BLANCO
 from .short_onoda import _fondo3d
 from .short_s1 import AMARILLO, ROJO, VERDE, _pop, _t
-from .short_wojtek import CIERRE, EFECTOS, GANCHO, GUION, SE_ESCRIBE  # noqa: F401
+from .short_wojtek import CIERRE, SE_ESCRIBE  # noqa: F401
+from .short_wojtek import EFECTOS as _EF
+
+GANCHO = {"en": ("THIS BEAR HAD", "AN ARMY RANK."), "es": ("ESTE OSO TENÍA", "RANGO MILITAR.")}
+
+GUION = {
+    "en": [
+        ("This bear had a rank, an army number, and even got promoted.", "gancho"),
+        ("In 1942, in Iran, Polish soldiers adopted an orphaned bear cub.", "huerfano"),
+        ("They named him Voytek.", "cachorro"),
+        ("Then the company went to Italy.", "barco"),
+        ("But to go with them, he had to be enlisted.", "papeles"),
+        ("So they did it. They enlisted the bear.", "alistado"),
+        ("He became a private, with his own number.", "numero"),
+        ("In 1944, at Monte Cassino, witnesses say he carried crates of artillery shells.", "cajas"),
+        ("He was promoted to corporal.", "cabo"),
+        ("And his company's new badge? A bear carrying a shell.", "insignia"),
+    ],
+}
+
+EFECTOS = {**_EF, "gancho": [(0.9, "toque"), (1.7, "toque2"), (2.6, "impacto")], "huerfano": [(0.2, "toque")],
+           "cachorro": [(0.3, "impacto")], "barco": [(0.2, "silbido")], "papeles": [(0.9, "toque2")]}
 
 
 def gancho(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    if t > 1.5:
-        _t(d, S, 540, 535, "OFFICIALLY.", 108 * _pop(t, 1.5), AMARILLO)
+    for i, s in enumerate(("RANK", "NUMBER", "PROMOTED!")):
+        ini = dur * (0.27, 0.52, 0.78)[i]
+        if ini < t < dur * (0.52, 0.78, 9)[i]:
+            _t(d, S, 540, 535, s, 118 * _pop(t, ini), (BLANCO, BLANCO, AMARILLO)[i])
+
+
+def huerfano(d, t, dur, T, S, idioma):
+    _fondo3d(d, T, S)
+    if t < dur * 0.6:
+        _t(d, S, 540, 385, "IRAN, 1942", 96 * _pop(t), BLANCO)
 
 
 def cachorro(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 500, "IRAN, 1942", 84 * _pop(t), BLANCO)
-    if t > 2.4:
-        _t(d, S, 540, 625, "WOJTEK", 124 * _pop(t, 2.4), AMARILLO)
+    if t > 0.3:
+        _t(d, S, 540, 385, "WOJTEK", 140 * _pop(t, 0.3), AMARILLO)
 
 
 def barco(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    if t < dur * 0.5:
-        _t(d, S, 540, 535, "TO ITALY", 100 * _pop(t), BLANCO)
-    else:
-        _t(d, S, 540, 535, "ENLIST FIRST!", 100 * _pop(t, dur * 0.5), ROJO)
+    _t(d, S, 540, 385, "TO ITALY", 110 * _pop(t), BLANCO)
+
+
+def papeles(d, t, dur, T, S, idioma):
+    _fondo3d(d, T, S)
+    if t > 0.9:
+        _t(d, S, 540, 385, "SOLDIERS ONLY?", 100 * _pop(t, 0.9), ROJO)
 
 
 def alistado(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 0.9:
-        _t(d, S, 540, 535, "ENLISTED!", 122 * _pop(t, 0.9), VERDE)
+        _t(d, S, 540, 385, "ENLISTED!", 122 * _pop(t, 0.9), VERDE)
 
 
 def numero(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t < 1.2:
-        _t(d, S, 540, 535, "RANK: PRIVATE", 82 * _pop(t, 0.2), BLANCO)
+        _t(d, S, 540, 385, "RANK: PRIVATE", 82 * _pop(t, 0.2), BLANCO)
     else:
-        _t(d, S, 540, 535, "OWN NUMBER", 96 * _pop(t, 1.2), AMARILLO)
+        _t(d, S, 540, 385, "OWN NUMBER", 96 * _pop(t, 1.2), AMARILLO)
 
 
 def cajas(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 500, "MONTE CASSINO, 1944", 68 * _pop(t), BLANCO)
+    _t(d, S, 540, 330, "MONTE CASSINO, 1944", 68 * _pop(t), BLANCO)
     if t > 1.4:
-        _t(d, S, 540, 605, "WITNESSES SAY...", 80 * _pop(t, 1.4), AMARILLO)
+        _t(d, S, 540, 430, "WITNESSES SAY...", 80 * _pop(t, 1.4), AMARILLO)
 
 
 def cabo(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 0.6:
-        _t(d, S, 540, 535, "CORPORAL!", 124 * _pop(t, 0.6), AMARILLO)
+        _t(d, S, 540, 385, "CORPORAL!", 124 * _pop(t, 0.6), AMARILLO)
 
 
 def insignia(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 1.0:
-        _t(d, S, 540, 492, "THE NEW BADGE", 80 * _pop(t, 1.0), AMARILLO)
+        _t(d, S, 540, 330, "THE NEW BADGE", 80 * _pop(t, 1.0), AMARILLO)

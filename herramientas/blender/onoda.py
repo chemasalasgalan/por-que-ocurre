@@ -65,6 +65,9 @@ def isla():
     esfera((0, 0, 0.10), 0.62, Md, bote, (0.62, 1.25, 0.30), seg=48)
     esfera((0, 0, 0.20), 0.56, mat((96, 58, 34), 0.8), bote, (0.60, 1.22, 0.24), seg=48)
     toro((0, 0, 0.17), 0.60, 0.035, mat((240, 234, 214), 0.6), bote, (0, 0, 0), (0.64, 1.27, 1))
+    for x in (-1, 1):                                       # remos
+        Tubo([(0.22 * x, 0.0, 0.46), (0.98 * x, -0.25, 0.06)], 0.028, mat((206, 160, 104), 0.7), bote)
+        esfera((1.05 * x, -0.27, 0.03), 0.13, mat((206, 160, 104), 0.7), bote, (1.2, 0.55, 0.25), (0, 0.45 * x, 0))
     n, cam = _onoda(cartera=False), camara(46)
     n.raiz.parent = bote
 
@@ -75,6 +78,54 @@ def isla():
         n.poner(T, pose("sentado"), (0, 0.05, 0.08), 0, (0, 0, 0.35 * math.sin(T * 1.2)), "recta", 0.1, 0.0, 0.8, 1.0, 0.62)
         a = -1.57 + 0.22 * (k - 0.5)
         cam((8.8 * math.cos(a), 1.0 + 8.8 * math.sin(a), 3.1 + 0.5 * k), (0, 0.4, 0.75))
+    return f
+
+
+def orden():
+    """Su superior le da las órdenes; Onoda se cuadra."""
+    selva(5)
+    luces_selva()
+    n = _onoda()
+    c = Muneco(gorro="militar", bufanda=False, gafas=False, ropa=(118, 116, 70), cartera=False)
+    esfera((0, -0.415, -0.075), 0.06, mat((40, 32, 28), 0.8), c.cab, (1.6, 0.5, 0.4))
+    cam = camara(46)
+
+    def f(t, dur, T):
+        p = pose("pie", "alto", (t + 0.1) / 0.3)
+        p["md"] = (p["md"][0], p["md"][1], p["md"][2] + 0.10 * math.sin(T * 9))
+        c.poner(T, p, (0.70, -0.05, 0), -0.65, (0.05, 0, 0.05 * math.sin(T * 5)), "o" if math.sin(T * 15) > 0 else "recta", -0.40, -0.02)
+        n.poner(T, pose("pie", "saludo_militar", (t - 0.6) / 0.25), (-0.70, 0.05, 0), 0.50, (-0.05, 0, 0), "recta", 0.05, 0.03, 0.35, 1.2)
+        cam((-0.3 + 0.1 * t, -7.0, 1.9), (0, 0, 1.95))
+    return f
+
+
+def aldea():
+    """El pueblo de la isla, al anochecer y en silencio. Sin violencia: solo cabañas con las luces apagadas y una vela."""
+    selva(8, claro=5.0, atardecer=True)
+    cielo((44, 52, 104), (226, 138, 104), 0.45)
+    luz("SUN", (6, 7, 3), 1.6, 0.06, (255, 160, 110))
+    luz("AREA", (-3, -5, 3.5), 90, 3, (150, 170, 230), (0, 0, 1))
+    M, P = mat((132, 92, 56), 0.9, ruido=0.2), mat((176, 142, 84), 0.95, ruido=0.25)
+    for x, y, g, e in ((-1.35, 2.6, 0.35, 1.0), (1.55, 3.4, -0.35, 1.05), (0.2, 6.0, 0.05, 1.1)):
+        v = vacio(None, (x, y, 0), (0, 0, g))
+        v.scale = (e, e, e)
+        for a in (-0.85, 0.85):
+            for b in (-0.7, 0.7):
+                cono((a, b, 0.35), 0.07, 0.07, 0.75, M, v)
+        caja((0, 0, 1.15), (2.0, 1.7, 1.0), M, v, bisel=0.03)
+        caja((0, -0.87, 1.05), (0.50, 0.04, 0.78), mat((40, 30, 26), 0.9), v, bisel=0.01)
+        cono((0, 0, 2.15), 1.75, 0.10, 1.15, P, v, (0, 0, 0.78), 4)
+    cera, L = mat((250, 240, 214), 0.5), []
+    for k, (x, y, h) in enumerate(((-0.42, -0.6, 0.34), (0.0, -0.75, 0.46), (0.40, -0.58, 0.28))):
+        cono((x, y, h / 2), 0.075, 0.075, h, cera)
+        L.append(llama(mat((255, 190, 80), 0.6, emision=8), (x, y, h + 0.01), 0.05, 0.17))
+        luz("POINT", (x, y - 0.05, h + 0.2), 14, 0.08, (255, 170, 80))
+    cam = camara(44)
+
+    def f(t, dur, T):
+        for k, o in enumerate(L):
+            o.scale = (1 + 0.12 * math.sin(T * 13 + k), 1, 1 + 0.16 * math.sin(T * 11 + 2 * k))
+        cam((0.4 - 0.2 * t, -5.6 + 0.25 * t, 1.5), (0, 1.0, 1.35))
     return f
 
 
@@ -187,7 +238,7 @@ def comandante():
     gris = mat((206, 206, 210), 0.8)
     for x in (-1, 1):                                       # bigote y sienes canosas
         esfera((0.075 * x, -0.405, -0.075), 0.075, gris, c.cab, (1.15, 0.5, 0.45), (0, 0.35 * x, 0))
-        esfera((0.36 * x, 0.02, 0.02), 0.13, gris, c.cab, (0.6, 1.1, 1.2))
+        esfera((0.37 * x, 0.02, -0.02), 0.085, gris, c.cab, (0.6, 1.1, 1.2))
     h = panfleto(mat((252, 246, 226), 0.8), (0, 0, 0), (0, 0, 0), 1.0, c.raiz)
     cam = camara(46)
 
@@ -220,6 +271,23 @@ def final():
         k = suave(t / max(dur, 0.1))
         cam((0.5 - 0.3 * k, -4.9 - 0.8 * k, 1.8), (0, 0, 1.90))
     return f
+
+
+# (desde, cámara, hacia, lente): cada escena cambia de plano cada 1-2 segundos
+PLANOS = {
+    "gancho": [(0.27, (1.3, -4.0, 1.3), (0, 0, 1.85), 52), (0.55, (0.0, -3.5, 2.0), (0, 0, 1.95), 58), (0.80, (-1.0, -5.8, 2.7), (0, 0, 1.7), 46)],
+    "isla": [(0.45, (2.2, -5.8, 2.3), (0, -1.9, 0.75), 50), (0.75, (-2.6, -8.2, 4.6), (0, 0.5, 0.4), 46)],
+    "orden": [(0.30, (-0.2, -4.2, 1.8), (0.66, -0.1, 1.98), 58), (0.62, (0.2, -4.2, 1.9), (-0.68, 0, 2.02), 58)],
+    "panfletos": [(0.50, (0.3, -3.7, 0.7), (0, 0, 2.35), 40)],
+    "truco": [(0.50, (-0.3, -3.3, 2.0), (0, 0, 2.02), 58)],
+    "anos": [(0.33, (2.0, -4.6, 1.0), (0.25, 0, 1.15), 50), (0.66, (-1.8, -4.2, 2.3), (0.1, 0, 1.25), 52)],
+    "aldea": [(0.55, (-0.5, -3.0, 0.65), (0, -0.7, 0.55), 46)],
+    "viajero": [(0.55, (1.5, -4.4, 1.8), (0.65, -0.1, 1.95), 56)],
+    "no": [(0.45, (0.7, -3.6, 1.8), (0, 0, 1.98), 56)],
+    "comandante": [(0.36, (1.4, -4.5, 1.7), (0.62, -0.1, 1.9), 55), (0.70, (-1.5, -4.2, 1.9), (-0.66, 0, 1.98), 55)],
+    "final": [(0.35, (-1.1, -3.7, 1.9), (0, 0, 1.95), 52), (0.70, (0.5, -8.2, 3.0), (0, 0, 1.8), 44)],
+}
+
 
 def miniatura():
     """Fotograma único para la miniatura: primer plano del soldado, sorprendido, con panfletos cayendo."""

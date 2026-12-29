@@ -13,15 +13,17 @@ from PIL import Image
 from .short_s1 import AMARILLO, ROJO, _pop, _t
 
 BLANCO = (255, 255, 255)
-GANCHO = {"en": ("HIS WAR ENDED", "IN 1974."), "es": ("SU GUERRA ACABÓ", "EN 1974.")}
+GANCHO = {"en": ("WWII ENDED IN 1945.", "NOT FOR HIM."), "es": ("ACABÓ EN 1945.", "PARA ÉL, NO.")}
 
 GUION = {
     "en": [
-        ("This soldier kept fighting World War Two until 1974.", "gancho"),
-        ("In 1944, Hiroo Onoda was sent to a small island in the Philippines. His orders? Never surrender.", "isla"),
+        ("World War Two ended in 1945. This soldier kept fighting until 1974.", "gancho"),
+        ("In 1944, Hiroo Onoda was sent to a small island in the Philippines.", "isla"),
+        ("His orders? Never surrender.", "orden"),
         ("In 1945, the war ended. Leaflets fell from the sky.", "panfletos"),
         ("But he thought it was a trick.", "truco"),
-        ("So he stayed in the jungle for almost twenty-nine years. And his war cost lives on the island.", "anos"),
+        ("So he stayed in the jungle for almost twenty-nine years.", "anos"),
+        ("And his war cost lives on the island.", "aldea"),
         ("In 1974, a young traveler finally found him.", "viajero"),
         ("But he still said no. Only his commander could stop him.", "no"),
         ("So his old commander flew in, and gave him the order in person.", "comandante"),
@@ -37,8 +39,10 @@ CIERRE = {
 }
 
 EFECTOS = {
-    "gancho": [(0.15, "impacto")],
-    "isla": [(0.3, "toque"), (3.6, "impacto")],
+    "gancho": [(0.15, "toque"), (2.4, "impacto")],
+    "isla": [(0.3, "toque")],
+    "orden": [(0.8, "impacto")],
+    "aldea": [],
     "panfletos": [(0.4, "toque"), (1.6, "barrido")],
     "truco": [(0.8, "toque2")],
     "anos": [(0.4, "toque"), (1.4, "toque"), (2.4, "toque"), (3.4, "toque")],
@@ -64,50 +68,60 @@ def _fondo3d(d, T, S):
 
 def gancho(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
+    if t > dur * 0.55:
+        _t(d, S, 540, 535, "1974?!", 170 * _pop(t, dur * 0.55), ROJO)
 
 
 def isla(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 520, "PHILIPPINES, 1944", 74 * _pop(t), AMARILLO)
-    if t > dur * 0.66:
-        _t(d, S, 540, 630, "NEVER SURRENDER", 84 * _pop(t, dur * 0.66), BLANCO)
+    _t(d, S, 540, 385, "PHILIPPINES, 1944", 74 * _pop(t), AMARILLO)
+
+
+def orden(d, t, dur, T, S, idioma):
+    _fondo3d(d, T, S)
+    if t > 0.8:
+        _t(d, S, 540, 385, "NEVER SURRENDER", 82 * _pop(t, 0.8), ROJO)
+
+
+def aldea(d, t, dur, T, S, idioma):
+    _fondo3d(d, T, S)
 
 
 def panfletos(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 535, "1945: IT'S OVER", 90 * _pop(t), AMARILLO)
+    _t(d, S, 540, 385, "1945: IT'S OVER", 90 * _pop(t), AMARILLO)
 
 
 def truco(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t > 0.7:
-        _t(d, S, 540, 535, "A TRICK!", 120 * _pop(t, 0.7), ROJO)
+        _t(d, S, 540, 385, "A TRICK!", 120 * _pop(t, 0.7), ROJO)
 
 
 def anos(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     ano = 1945 + round(29 * min(1.0, t / max(dur * 0.85, 0.1)))
-    _t(d, S, 540, 535, str(ano), 150, AMARILLO)
+    _t(d, S, 540, 385, str(ano), 150, AMARILLO)
 
 
 def viajero(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 535, "FOUND!", 120 * _pop(t, 0.4), AMARILLO)
+    _t(d, S, 540, 385, "FOUND!", 120 * _pop(t, 0.4), AMARILLO)
 
 
 def no(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
     if t < 1.4:
-        _t(d, S, 540, 535, "NO.", 150 * _pop(t), ROJO)
+        _t(d, S, 540, 385, "NO.", 150 * _pop(t), ROJO)
     else:
-        _t(d, S, 540, 535, "NOT WITHOUT ORDERS", 64 * _pop(t, 1.4), BLANCO)
+        _t(d, S, 540, 385, "NOT WITHOUT ORDERS", 64 * _pop(t, 1.4), BLANCO)
 
 
 def comandante(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 535, "HIS OLD COMMANDER", 68 * _pop(t), AMARILLO)
+    _t(d, S, 540, 385, "HIS OLD COMMANDER", 68 * _pop(t), AMARILLO)
 
 
 def final(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
-    _t(d, S, 540, 535, "MISSION OVER", 100 * _pop(t, 0.3), AMARILLO)
+    _t(d, S, 540, 385, "MISSION OVER", 100 * _pop(t, 0.3), AMARILLO)
