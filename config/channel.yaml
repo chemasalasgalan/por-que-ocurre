@@ -32,9 +32,9 @@ estilo:
     ingenieria: "#3DD68C"
 
 voz:
-  motor: kokoro           # modelo de código abierto, se ejecuta en GitHub Actions
-  es: em_santa            # elegida por el dueño del canal el 4-12-2026
-  velocidad: 0.9          # la prueba a velocidad 1 salió por encima de 200 palabras por minuto
+  motor: qwen3-tts        # español; el inglés sigue con kokoro. Los dos, de código abierto y en GitHub Actions
+  es: vecino              # elegida por el dueño del canal el 29-12-2026 (recursos/voz/LEEME.md); antes, em_santa
+  velocidad: 1.0          # «vecino» no la usa: su ritmo sale de la referencia (unas 190 palabras por minuto)
   en: am_michael          # elegida por el dueño del canal el 6-12-2026 entre cinco muestras
   velocidad_en: 1.0
 

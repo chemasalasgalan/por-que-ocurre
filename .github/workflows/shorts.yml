@@ -30,7 +30,7 @@ jobs:
   short:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
@@ -44,10 +44,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install "kokoro>=0.9.4" soundfile numpy scipy pillow PyYAML pytest faster-whisper
-          # misaki (inglés) trae spacy-curated-transformers, que rompe con torch reciente y no hace falta
-          pip uninstall -y spacy-curated-transformers curated-transformers || true
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          # español: voz «vecino» (Qwen3-TTS); inglés: Kokoro. Por separado, porque piden versiones distintas de transformers
+          if [ "${{ inputs.idioma || 'es' }}" = "es" ]; then
+            sudo apt-get install -y --no-install-recommends sox
+            pip install qwen-tts soundfile numpy scipy pillow PyYAML pytest faster-whisper
+          else
+            pip install "kokoro>=0.9.4" soundfile numpy scipy pillow PyYAML pytest faster-whisper
+            # misaki (inglés) trae spacy-curated-transformers, que rompe con torch reciente y no hace falta
+            pip uninstall -y spacy-curated-transformers curated-transformers || true
+          fi
       - name: Planos reales
         run: python herramientas/planos.py --video "${{ inputs.video }}"
       - name: Producir
