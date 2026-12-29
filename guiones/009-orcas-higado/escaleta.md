@@ -1,4 +1,4 @@
-# 009 · ¿Por qué las orcas cazan tiburones blancos solo por el hígado?
+# 009 · ¿Por qué las orcas cazan tiburones blancos para comerse el hígado?
 
 12 minutos (1.900-2.200 palabras), en 3D (mapas y cifras en 2D), voz `vecino`. Protagonista: el vecino. Cuatro historias de unos 3 minutos, cada una con sorpresa y con una pregunta abierta en el corte. Algo nuevo en pantalla cada 3-5 s.
 

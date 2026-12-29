@@ -18,7 +18,7 @@ Estado: borrador del 29 dic 2026. «Abierta» = página leída en su texto. «Bu
 | Golfo de California, 15 ago 2020: 5 orcas hembras, 2 juveniles de unos 2 m; 3 ago 2022: otro juvenil | igual | Frontiers 2025, 10.3389/fmars.2025.1667683 | Abierta |
 | Le dan la vuelta; la inmovilidad tónica es una hipótesis | «probablemente lo dejan paralizado» | la misma | Abierta |
 | Se pasan el hígado de una a otra; un lobo marino intenta robar y lo echan con burbujas | igual | la misma | Abierta |
-| Farallon, 4 oct 1997: una orca mata un tiburón y come solo el hígado; después, 2 cacerías de tiburón en 8 semanas | igual | PMC6467992 (Jorgensen 2019) | Abierta |
+| Farallon, 4 oct 1997: dos orcas atacan a un tiburón y comen el hígado; después, 2 cacerías de tiburón en 8 semanas | igual | PMC6467992 (Jorgensen 2019) | Abierta |
 | Farallon, 2 nov 2009: 17 marcados; a las 7 h 50 min no quedaba ninguno; 16 no volvieron hasta julio de 2010 o después | «en menos de ocho horas» | la misma | Abierta |
 | Las orcas estuvieron unas 2 horas y media, sin que conste ningún tiburón marcado muerto | igual | la misma | Abierta |
 | Caída de cacerías de elefantes marinos: de 3,5 a 7 veces | corrige el «4 a 7» de la escaleta | la misma | Abierta |
@@ -40,7 +40,7 @@ Estado: borrador del 29 dic 2026. «Abierta» = página leída en su texto. «Bu
 | Grupos vecinos con dieta distinta (peces o mamíferos marinos); la dieta la marca la cultura | igual | fisheries.noaa.gov/species/killer-whale | Buscador |
 | 7 tiburones pasaron a Año Nuevo, a unos 90 km al sur | igual | PMC6467992 | Abierta |
 | 2009: tres ataques de las orcas a pinnípedos | «focas y parientes de las focas» | PMC6467992 | Abierta |
-| Huelen, oyen o ven huir a otros | hipótesis nuestras, dichas como «puede que» | — | Buscar fuente o quitar |
+| Huelen, oyen o ven huir a otros | hipótesis nuestras, dichas como «puede que» | — | Suposición nuestra, dicha como tal |
 | Fuerza de mordida, unos 3.131 N con 2,5 m (Wroe 2008): 319 kg | «unos trescientos kilos» | Frontiers 2025 | Abierta |
 | El tiburón no tiene vejiga natatoria y flota gracias al aceite del hígado | igual | PMC3730586 (flotabilidad) | Confirmar la vejiga |
 | Hígado humano, kilo y medio | igual | — | Buscar fuente |
@@ -57,7 +57,7 @@ Estado: borrador del 29 dic 2026. «Abierta» = página leída en su texto. «Bu
 
 | Dato | Fuente | Estado |
 | --- | --- | --- |
-| Australia (islas Neptune): 6 ausencias largas en 12 años, solo 1 con orcas; Wildlife Research 53(2), WR25088 | yahoo.com/Popular Science | Abierta |
+| Australia (islas Neptune): 6 ausencias largas en 12 años, solo 1 con orcas; Wildlife Research 53(2), WR25088 | yahoo.com/news/articles/great-white-sharks-don-t-150800445.html (Popular Science) | Abierta |
 | Unas 40 cacerías de elefantes marinos en un año normal | smithsonianmag.com, 2019 | Abierta |
 | La pesca puede explicar el descenso general, no la caída brusca y localizada de Gansbaai | eurekalert 957266 | Abierta |
 | Dos machos; aleta caída a la izquierda (Port) y a la derecha (Starboard) | nationalgeographic.com, scientificamerican.com | Buscador |
@@ -76,3 +76,5 @@ Primer veredicto: «no listo». Corregidas las 22 observaciones graves y medias,
 
 Título: «solo por el hígado» no es exacto; mejor «¿Por qué las orcas abren tiburones blancos para comerse el hígado?».
 Cómo se enteran los tiburones: el guion dice que es suposición nuestra. Imagen: sin sangre ni primeros planos de la herida.
+
+Segundo veredicto (29 dic): «listo» para enviar a Chema; retoques aplicados.
