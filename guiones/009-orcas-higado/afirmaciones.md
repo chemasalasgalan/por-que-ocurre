@@ -45,3 +45,10 @@ Estado: borrador del 29 dic 2026. «Abierta» = página leída en su texto. «Bu
 | El tiburón no tiene vejiga natatoria y flota gracias al aceite del hígado | igual | PMC3730586 (flotabilidad) | Confirmar la vejiga |
 | Hígado humano, kilo y medio | igual | — | Buscar fuente |
 | Madrid-Moscú, unos 3.400 km en línea recta | «y pasarte» | cálculo | Confirmar |
+
+## Comprobado el 29 dic (segunda tanda)
+
+- Sin vejiga natatoria; flota por el esqueleto ligero y el aceite del hígado: dlnr.hawaii.gov/sharks/anatomy/skeleton-and-buoyancy, floridamuseum.ufl.edu. El hígado humano, 1,5 kg: cun.es (buscador).
+- NOAA, abierta: residentes (salmón) y transeúntes (focas, delfines) comparten zona en parte; la dieta la marca la cultura de caza aprendida. «No se cruzan entre sí» = no crían entre ellos: en el guion, «Se cruzan» puede entenderse mal; cambiar por «Se ven pasar».
+- En un año normal, unas 40 cacerías de elefantes marinos en Farallon (smithsonianmag.com, buscador). Dato bueno para la parte 4.
+- MATIZ para la parte 4: en Australia (islas Neptune) las orcas no explican todas las ausencias largas de tiburones (yahoo.com/Popular Science, buscador): abrir y añadir una frase («no huyen siempre»).
