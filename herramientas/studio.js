@@ -64,18 +64,25 @@
     if (!(o.idioma == 'en' ? /Inglés|English/ : /Español/).test(idioma)) throw 'idioma ' + idioma;
     return [n, d.querySelectorAll('#tags-container ytcp-chip').length + ' etiquetas', idioma.trim(), d.querySelector('#category')?.innerText.trim()].join(' · ');
   };
+  // El día se elige pulsando en el calendario: el campo de texto no confirma la fecha si la ventana no tiene el foco.
+  w.dia = async (d, mes) => {
+    const meses = () => [...document.querySelectorAll('ytcp-date-picker .calendar-month')]; // el selector puede existir, pero oculto y vacío
+    for (let k = 0; k < 4 && !meses().length; k++) { dl().querySelector('#datepicker-trigger').click(); for (let j = 0; j < 8 && !meses().length; j++) await zz(500); }
+    const cal = meses().find(m => new RegExp(mes, 'i').test(m.innerText));
+    [...(cal?.querySelectorAll('.calendar-day') || [])].find(x => x.innerText.trim() == String(d))?.click(); await zz(1200);
+  };
   const fecharUna = async id => {
     const o = D.find(x => x.id == id), [y, m, dd] = o.fecha.split('-').map(Number), texto = `${dd} ${MESES[m - 1]} ${y}`;
-    for (let k = 0; k < 4 && !dl().querySelector('#second-container-expand-button')?.offsetParent; k++) { dl().querySelector('#next-button').click(); await zz(2000); }
-    dl().querySelector('#second-container-expand-button')?.click(); await zz(1500);
-    dl().querySelector('#datepicker-trigger').click(); await zz(1200);
-    const di = document.querySelector('ytcp-date-picker input'); di.focus(); di.value = texto;
-    for (const e of ['input', 'change']) di.dispatchEvent(new Event(e, { bubbles: true }));
-    for (const e of ['keydown', 'keypress']) di.dispatchEvent(new KeyboardEvent(e, { key: 'Enter', keyCode: 13, which: 13, bubbles: true }));
-    await zz(1200);
-    const ti = dl().querySelector('#time-of-day-container input, tp-yt-iron-input input'); ti.click(); ti.focus(); await zz(1200);
-    [...document.querySelectorAll('tp-yt-paper-item')].filter(x => x.innerText.trim() == o.hora).forEach(x => x.click()); await zz(800);
-    if (dl().querySelector('#datepicker-trigger').innerText.trim() !== texto || ti.value !== o.hora) throw 'fecha ' + dl().querySelector('#datepicker-trigger').innerText + ' ' + ti.value;
+    const boton = () => dl().querySelector('#datepicker-trigger'), abrir = () => dl().querySelector('#second-container-expand-button');
+    for (let k = 0; k < 4 && !abrir()?.offsetParent && !boton()?.offsetParent; k++) { dl().querySelector('#next-button').click(); await zz(2000); }
+    if (!boton()?.offsetParent) { abrir()?.click(); await zz(1500); }
+    if (boton().innerText.trim() !== texto) await dia(dd, `${MESES[m - 1]} ${y}`);
+    const ti = dl().querySelector('#time-of-day-container input, tp-yt-iron-input input');
+    if (ti.value !== o.hora) {
+      ti.click(); ti.focus(); await zz(1200);
+      [...document.querySelectorAll('tp-yt-paper-item')].filter(x => x.innerText.trim() == o.hora).forEach(x => x.click()); await zz(800);
+    }
+    if (boton().innerText.trim() !== texto || ti.value !== o.hora) throw 'fecha ' + boton().innerText + ' ' + ti.value;
   };
   w.fechar = async id => { let e; for (let k = 0; k < 4; k++) { try { return await fecharUna(id); } catch (x) { e = x; await zz(2500); } } throw e; };
   // Con el borrador ya abierto: rellena, espera las comprobaciones, programa y confirma.
