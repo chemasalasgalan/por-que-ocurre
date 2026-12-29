@@ -26,3 +26,7 @@ DATOS Y FUENTE (abiertas el 22 dic 2026)
 - Cable eléctrico → las dos; apagón de 20 minutos → Wikipedia
 - Multa (1.500 $ tras recurrir) y «I wouldn't do this again for anything» → Wikipedia
 - NO se dice cómo se soltó la cuerda (las fuentes discrepan) ni se menciona su muerte. Sin invitar a imitarlo
+
+VERSIÓN 3D (29 dic 2026; sustituye a ciU-DDlhYvs con el sí de Chema; mismo título, descripción, etiquetas y ajustes; añadir la etiqueta «3d animation» en lugar de «animated story»)
+- Ejecución 52420204820, bufanda-globos3d-en.mp4 en `entregas`, 33,5 s, SHA-256 a125c57556677864ba10d65a83e97f9168b3f6f9ed2dc95f78635adf160498e1, voz alineada en 9 de 9 líneas, -17,2 dB
+- Mismo guion y datos que el 2D. Miniatura: recursos/miniaturas/shorts/3d-globos-en.jpg («16,000 FT / IN A CHAIR?!»)
