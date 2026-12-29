@@ -1,52 +1,62 @@
 {
   "short": "onoda",
   "idioma": "en",
-  "duracion_s": 37.5,
-  "alineacion": "reconocedor de voz en 10 de 10 líneas; proporcional en el resto",
+  "duracion_s": 38.6,
+  "alineacion": "reconocedor de voz en 12 de 12 líneas; proporcional en el resto",
   "escenas": [
     [
       0.0,
       "gancho"
     ],
     [
-      4.083208333333334,
+      6.16,
       "isla"
     ],
     [
-      10.8,
+      10.84,
+      "orden"
+    ],
+    [
+      12.5,
       "panfletos"
     ],
     [
-      14.6,
+      16.299999999999997,
       "truco"
     ],
     [
-      16.0,
+      17.730791666666665,
       "anos"
     ],
     [
-      21.316625,
+      20.46345833333333,
+      "aldea"
+    ],
+    [
+      22.419999999999998,
       "viajero"
     ],
     [
-      24.76670833333333,
+      25.865166666666664,
       "no"
     ],
     [
-      27.847124999999995,
+      28.94508333333333,
       "comandante"
     ],
     [
-      31.419874999999994,
+      32.51920833333333,
       "final"
     ]
   ],
   "texto": [
-    "This soldier kept fighting World War Two until 1974.",
-    "In 1944, Hiroo Onoda was sent to a small island in the Philippines. His orders? Never surrender.",
+    "World War Two ended in 1945. This soldier kept fighting until 1974.",
+    "In 1944, Hiroo Onoda was sent to a small island in the Philippines.",
+    "His orders? Never surrender.",
     "In 1945, the war ended. Leaflets fell from the sky.",
     "But he thought it was a trick.",
-    "So he stayed in the jungle for almost twenty-nine years. And his war cost lives on the island.",
+    "So he stayed in the jungle for almost twenty-nine years.",
+    "And his war cost lives on the island.",
     "In 1974, a young traveler finally found him.",
     "But he still said no. Only his commander could stop him.",
     "So his old commander flew in, and gave him the order in person.",
