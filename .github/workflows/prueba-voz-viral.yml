@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [voces-virales]
-    paths: ["herramientas/prueba_voz_humana.py"]
+    paths: ["herramientas/prueba_voz_rapida.py"]
 
 permissions:
   contents: write
@@ -13,11 +13,11 @@ permissions:
 jobs:
   voz:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        voz: [A, B, C, D]
+        voz: [R1, R2, R3, R4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,8 +31,8 @@ jobs:
           pip install qwen-tts soundfile faster-whisper
           curl -sSfL -o ref.mp3 "https://raw.githubusercontent.com/${{ github.repository }}/entregas/voces-virales/3-misterio.mp3"
           ffmpeg -loglevel error -y -i ref.mp3 -ac 1 -ar 24000 ref.wav && mkdir -p out
-          python herramientas/prueba_voz_humana.py "${{ matrix.voz }}" ref.wav "out/humana-${{ matrix.voz }}.wav"
-          ffmpeg -loglevel error -y -i "out/humana-${{ matrix.voz }}.wav" -af "highpass=f=65,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=3800:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=2.2:attack=12:release=160,loudnorm=I=-15:TP=-1.5" -ar 48000 -b:a 160k "out/humana-${{ matrix.voz }}.mp3"
+          python herramientas/prueba_voz_rapida.py "${{ matrix.voz }}" ref.wav "out/rapida-${{ matrix.voz }}.wav"
+          ffmpeg -loglevel error -y -i "out/rapida-${{ matrix.voz }}.wav" -af "highpass=f=65,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=3800:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=2.2:attack=12:release=160,loudnorm=I=-15:TP=-1.5" -ar 48000 -b:a 160k "out/rapida-${{ matrix.voz }}.mp3"
           URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
           git clone -q --depth 1 --branch entregas "$URL" entregas
           mkdir -p entregas/voces-virales && cp out/*.mp3 entregas/voces-virales/
