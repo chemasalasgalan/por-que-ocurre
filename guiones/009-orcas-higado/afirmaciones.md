@@ -29,3 +29,19 @@ Estado: borrador del 29 dic 2026. «Abierta» = página leída en su texto. «Bu
 - El título dice «solo por el hígado» y no es exacto siempre (a algunos les faltaba también el corazón). El guion lo aclara en la parte 1.
 - La inmovilidad tónica no se midió: siempre «probablemente».
 - No se sabe si los tiburones huyen por miedo a ser presa o por competencia (Jorgensen 2019).
+
+## Añadidas al ampliar el guion
+
+| Dato | Cómo decirlo | Fuente | Estado |
+| --- | --- | --- | --- |
+| Pearly Beach, feb 2023: al menos 17 tiburones de siete branquias en un día (otros recuentos: 19 o 20) | «por lo menos diecisiete» | sciencealert.com (abierta); earthsky.org, CBS, Live Science (buscador) | Abierta una |
+| Starboard sujetó la aleta pectoral izquierda y empujó sin soltarla | igual | nhm.ac.uk (mar 2024) | Abierta |
+| No está claro cómo extraen el hígado; un cadáver tenía marcas de estiramiento | igual | nhm.ac.uk | Abierta |
+| Grupos vecinos con dieta distinta (peces o mamíferos marinos); la dieta la marca la cultura | igual | fisheries.noaa.gov/species/killer-whale | Buscador |
+| 7 tiburones pasaron a Año Nuevo, a unos 90 km al sur | igual | PMC6467992 | Abierta |
+| 2009: tres ataques de las orcas a pinnípedos | «focas y parientes de las focas» | PMC6467992 | Abierta |
+| Huelen, oyen o ven huir a otros | hipótesis nuestras, dichas como «puede que» | — | Buscar fuente o quitar |
+| Fuerza de mordida, unos 3.131 N con 2,5 m (Wroe 2008): 319 kg | «unos trescientos kilos» | Frontiers 2025 | Abierta |
+| El tiburón no tiene vejiga natatoria y flota gracias al aceite del hígado | igual | PMC3730586 (flotabilidad) | Confirmar la vejiga |
+| Hígado humano, kilo y medio | igual | — | Buscar fuente |
+| Madrid-Moscú, unos 3.400 km en línea recta | «y pasarte» | cálculo | Confirmar |
