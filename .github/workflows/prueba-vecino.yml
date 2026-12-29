@@ -1,0 +1,41 @@
+name: Prueba de la voz del canal
+
+# Lee un bloque de guion con la voz «vecino» (Qwen3-TTS, Apache 2.0). Sin claves ni cuentas.
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        default: "guiones/006-tierra-se-para/b1.txt"
+  push:
+    branches: [voz-nueva]
+    paths: ["src/pqo/video/voz_qwen.py", ".github/workflows/prueba-vecino.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg sox
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts soundfile faster-whisper scipy pytest pillow PyYAML
+          python -m pytest -q tests/test_voz_qwen.py
+          python herramientas/prueba_vecino.py "${{ inputs.guion || 'guiones/006-tierra-se-para/b1.txt' }}" vecino.wav
+          ffmpeg -loglevel error -y -i vecino.wav -af loudnorm=I=-15:TP=-1.5 -ar 48000 -b:a 160k vecino.mp3
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch entregas "$URL" entregas
+          mkdir -p entregas/voces-virales && cp vecino.mp3 entregas/voces-virales/vecino-prueba.mp3
+          cd entregas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Prueba larga de la voz del canal"
+          for i in 1 2 3 4 5 6; do git push -q "$URL" HEAD:entregas && break; git pull -q --rebase "$URL" entregas; sleep $((i * 4)); done

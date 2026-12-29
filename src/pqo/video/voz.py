@@ -59,18 +59,30 @@ def simular(lineas: list[str]):
 
 
 def sintetizar(lineas: list[str], voz: str, velocidad: float, idioma: str = "es"):
+    if voz == "vecino":                       # Qwen3-TTS; las demás voces son de Kokoro
+        from . import voz_qwen as Q
+        audios, informe = Q.frases(lineas)
+        flojas = [f["linea"] for f in informe if f["parecido"] < 0.85]
+        if flojas:
+            print(f"Aviso: líneas que conviene escuchar: {flojas}")
+        return _montar(lineas, audios, Q.PAUSA, idioma)
     from kokoro import KPipeline
 
     # En Kokoro, la primera letra de la voz es su idioma: «e» español, «a» inglés
     # americano, «b» inglés británico.
     pipeline = KPipeline(lang_code=voz[0])
+    audios = [_recortar(np.concatenate([np.asarray(a, dtype=np.float32) for _, _, a in pipeline(linea, voice=voz, speed=velocidad)]))
+              for linea in lineas]
+    return _montar(lineas, audios, PAUSA, idioma)
+
+
+def _montar(lineas, audios, pausa, idioma):
+    """Une las líneas ya dichas (24 kHz) y calcula los tiempos de cada palabra."""
     trozos, limites, t = [np.zeros(int(0.25 * FS_KOKORO))], [], 0.25
-    for linea in lineas:
-        audio = np.concatenate([np.asarray(a, dtype=np.float32) for _, _, a in pipeline(linea, voice=voz, speed=velocidad)])
-        audio = _recortar(audio)
+    for audio in audios:
         limites.append((t, t + len(audio) / FS_KOKORO))
-        trozos += [audio, np.zeros(int(PAUSA * FS_KOKORO))]
-        t += len(audio) / FS_KOKORO + PAUSA
+        trozos += [audio, np.zeros(int(pausa * FS_KOKORO))]
+        t += len(audio) / FS_KOKORO + pausa
     voz24 = np.concatenate(trozos)
     palabras = []
     for n, (linea, (a, b)) in enumerate(zip(lineas, limites), 1):
