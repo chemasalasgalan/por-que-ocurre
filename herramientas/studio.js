@@ -65,11 +65,14 @@
     return [n, d.querySelectorAll('#tags-container ytcp-chip').length + ' etiquetas', idioma.trim(), d.querySelector('#category')?.innerText.trim()].join(' · ');
   };
   // El día se elige pulsando en el calendario: el campo de texto no confirma la fecha si la ventana no tiene el foco.
+  // Se repite hasta que el botón muestra la fecha: el calendario puede existir, pero vacío u oculto.
   w.dia = async (d, mes) => {
-    const meses = () => [...document.querySelectorAll('ytcp-date-picker .calendar-month')]; // el selector puede existir, pero oculto y vacío
-    for (let k = 0; k < 4 && !meses().length; k++) { dl().querySelector('#datepicker-trigger').click(); for (let j = 0; j < 8 && !meses().length; j++) await zz(500); }
-    const cal = meses().find(m => new RegExp(mes, 'i').test(m.innerText));
-    [...(cal?.querySelectorAll('.calendar-day') || [])].find(x => x.innerText.trim() == String(d))?.click(); await zz(1200);
+    const meses = () => [...document.querySelectorAll('ytcp-date-picker .calendar-month')], boton = () => dl().querySelector('#datepicker-trigger');
+    for (let k = 0; k < 8 && boton().innerText.trim() !== `${d} ${mes}`; k++) {
+      if (!meses().length) boton().click(); await zz(2500);
+      const cal = meses().find(m => new RegExp(mes, 'i').test(m.innerText));
+      [...(cal?.querySelectorAll('.calendar-day') || [])].find(x => x.innerText.trim() == String(d))?.click(); await zz(2000);
+    }
   };
   const fecharUna = async id => {
     const o = D.find(x => x.id == id), [y, m, dd] = o.fecha.split('-').map(Number), texto = `${dd} ${MESES[m - 1]} ${y}`;
