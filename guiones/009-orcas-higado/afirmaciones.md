@@ -52,3 +52,13 @@ Estado: borrador del 29 dic 2026. «Abierta» = página leída en su texto. «Bu
 - NOAA, abierta: residentes (salmón) y transeúntes (focas, delfines) comparten zona en parte; la dieta la marca la cultura de caza aprendida. «No se cruzan entre sí» = no crían entre ellos: en el guion, «Se cruzan» puede entenderse mal; cambiar por «Se ven pasar».
 - En un año normal, unas 40 cacerías de elefantes marinos en Farallon (smithsonianmag.com, buscador). Dato bueno para la parte 4.
 - MATIZ para la parte 4: en Australia (islas Neptune) las orcas no explican todas las ausencias largas de tiburones (yahoo.com/Popular Science, buscador): abrir y añadir una frase («no huyen siempre»).
+
+## Tercera tanda (29 dic, 17:00)
+
+| Dato | Fuente | Estado |
+| --- | --- | --- |
+| Australia (islas Neptune): 6 ausencias largas en 12 años, solo 1 con orcas; Wildlife Research 53(2), WR25088 | yahoo.com/Popular Science | Abierta |
+| Unas 40 cacerías de elefantes marinos en un año normal | smithsonianmag.com, 2019 | Abierta |
+| La pesca puede explicar el descenso general, no la caída brusca y localizada de Gansbaai | eurekalert 957266 | Abierta |
+| Dos machos; aleta caída a la izquierda (Port) y a la derecha (Starboard) | nationalgeographic.com, scientificamerican.com | Buscador |
+| Marcas de dientes de orca en tiburones de siete branquias; desgarro en la cintura pectoral, limpio (2015-2016) | nationalgeographic.com (22 mar 2023 y artículo de 2017-2019), saveourseas.com | Buscador |
