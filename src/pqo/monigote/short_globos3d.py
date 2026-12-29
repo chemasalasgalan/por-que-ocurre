@@ -58,6 +58,7 @@ def cable(d, t, dur, T, S, idioma):
 
 def final(d, t, dur, T, S, idioma):
     _fondo3d(d, T, S)
+    if t > 1.7:
+        _t(d, S, 540, 215, "DON'T TRY THIS!", 96 * _pop(t, 1.7), ROJO)
     if t > 2.4:
-        _t(d, S, 540, 320, "NEVER AGAIN.", 104 * _pop(t, 2.4), AMARILLO)
-        _t(d, S, 540, 430, "DON'T TRY THIS!", 76 * _pop(t, 2.4), ROJO)
+        _t(d, S, 540, 330, "NEVER AGAIN.", 96 * _pop(t, 2.4), AMARILLO)
