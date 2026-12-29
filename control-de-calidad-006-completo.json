@@ -1,13 +1,13 @@
 {
   "idioma": "es",
   "textos_sin_traducir": [],
-  "duracion_s": 234.9,
-  "duracion_min": 3.91,
+  "duracion_s": 221.0,
+  "duracion_min": 3.68,
   "bloques": {
-    "apertura": 32.67,
-    "b1": 68.07,
-    "b2": 70.63,
-    "b3": 63.53
+    "apertura": 31.27,
+    "b1": 63.33,
+    "b2": 65.3,
+    "b3": 61.1
   },
   "subtitulos": 207,
   "alineacion_de_palabras": {
@@ -21,7 +21,7 @@
   "musica": "una sola pista continua para todo el vídeo",
   "silencios_marcados": 4,
   "version_de_revision_kbps": {
-    "video": 3096,
+    "video": 3298,
     "audio": 112
   }
 }
