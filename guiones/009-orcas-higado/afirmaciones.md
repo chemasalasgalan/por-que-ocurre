@@ -5,7 +5,7 @@ Estado: borrador del 29 dic 2026. «Abierta» = página leída en su texto. «Bu
 | Dato | Cómo decirlo | Fuente | Estado |
 | --- | --- | --- | --- |
 | 8 tiburones blancos varados desde 2017 (nota de 2022); a 7 les faltaba el hígado y a algunos también el corazón | «A siete de los ocho les faltaba el hígado. A alguno, también el corazón» | eurekalert.org/news-releases/957266 | Abierta |
-| Los autores atribuyen las heridas a la misma pareja, Port y Starboard | «los científicos señalan a dos orcas» | la misma | Abierta |
+| Los autores atribuyen las heridas a la misma pareja de orcas; que son Port y Starboard lo dicen National Geographic y ScienceAlert | «los científicos señalan a dos orcas» | eurekalert 957266; nationalgeographic.com; sciencealert.com | Abierta |
 | Antes de 2017, en Gansbaai solo hubo dos ausencias de una semana o más (2007 y 2016) | igual | la misma | Abierta |
 | 14 tiburones marcados, unos 5,5 años; tras un ataque faltan semanas o meses | igual | la misma | Abierta |
 | Mossel Bay, Starboard solo, juvenil de 2,5 m, en menos de 2 minutos, y pasa con el hígado en la boca junto a un barco | «una sola orca, menos de dos minutos» | eurekalert.org/news-releases/1035767 | Abierta |
@@ -62,3 +62,17 @@ Estado: borrador del 29 dic 2026. «Abierta» = página leída en su texto. «Bu
 | La pesca puede explicar el descenso general, no la caída brusca y localizada de Gansbaai | eurekalert 957266 | Abierta |
 | Dos machos; aleta caída a la izquierda (Port) y a la derecha (Starboard) | nationalgeographic.com, scientificamerican.com | Buscador |
 | Marcas de dientes de orca en tiburones de siete branquias; desgarro en la cintura pectoral, limpio (2015-2016) | nationalgeographic.com (22 mar 2023 y artículo de 2017-2019), saveourseas.com | Buscador |
+
+## Tras el verificador (29 dic)
+
+Primer veredicto: «no listo». Corregidas las 22 observaciones graves y medias, y las leves. Fuentes abiertas después:
+
+- nhm.ac.uk/discover/news/2024/march/solo-south-african-orcas-learn-how-hunt-great-white-sharks.html: aleta pectoral izquierda, empuja con ella en la boca; no se sabe con certeza cómo sacan los órganos; cadáver con marcas de estiramiento.
+- scientificamerican.com/article/lone-orca-killed-great-white-shark-in-first-documented-case: 18 de junio de 2023, dos embarcaciones, Port nadaba separado, los dos son machos.
+- nationalgeographic.com/animals/article/orcas-great-whites-sharks-livers-south-africa: marcas de dientes de orca en abril de 2016 (siete branquias, False Bay); dron de mayo de 2022 confirma a la pareja cazando blancos; machos.
+- nationalgeographic.com/animals/article/killer-whales-orcas-eat-great-white-sharks: necropsias de 2017, desgarro limpio entre las pectorales; 1997, dos orcas.
+- sciencealert.com/great-white-sharks-were-scared-from-their-habitat-by-just-2-predators: al menos 17 en un solo día, solo los hígados. OJO: habla de al menos 9 blancos varados; el guion usa «ocho», del estudio.
+- Farallon (PMC6467992): 40 cacerías al año, y de 3,5 a 7 veces menos solo en 1997, 2009 y 2013.
+
+Título: «solo por el hígado» no es exacto; mejor «¿Por qué las orcas abren tiburones blancos para comerse el hígado?».
+Cómo se enteran los tiburones: el guion dice que es suposición nuestra. Imagen: sin sangre ni primeros planos de la herida.
