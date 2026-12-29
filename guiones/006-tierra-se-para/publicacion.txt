@@ -42,7 +42,7 @@ CAPÍTULOS
 01:34 Si frena despacio: el continente que sale del mar
 02:39 Un día que dura un año
 
-Vídeo relacionado: La Tierra gira a 1.600 km/h. ¿Por qué no lo notas? (vídeo 001)
+Vídeo relacionado: La Tierra gira a 1.600 km/h. ¿Por qué no lo notas?
 
 El mapa sin giro es una recreación nuestra a partir del relieve real del planeta (ETOPO1, NOAA, dominio público), con la idea del cálculo de Witold Fraczek (Esri): la roca no se mueve y solo cambia de sitio el agua.
 
