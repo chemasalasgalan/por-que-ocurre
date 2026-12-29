@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 2026-12-29 | Voz de Por Qué Ocurre: la «Voz viral 2» (R2, toma 17, Qwen3-TTS), con el mismo ánimo y un poco más grave | «me quedo con la voz 2, pero un pelín más grave […] no tan infantil […] muy poco, sutilmente» | Chema |
 | 2026-12-29 | Onoda (30 dic) y Wojtek (2 ene) nuevos en 3D: aprobados para sustituir a los programados. La voz de Por Qué Ocurre, más humana y menos lenta, como la de los Shorts virales: ninguna de las tres de misterio | «la voz la necesito más humana […] y menos lentita, y las versiones en 3D doy el visto bueno» | Chema |
 | 2026-12-28 | Voz de Por Qué Ocurre: la 3, «misterio» (Qwen3-TTS, Apache 2.0), más humana. Onoda pasa al 30 dic, Wojtek al 2 ene y los globos, en 3D, al 4 ene | «elijo la voz misteriosa y humanízala más, y me parece bien el resto» | Chema |
 | 2026-12-28 | Aspecto 3D y protagonista de Por Qué Ocurre aprobados; voz nueva en español, al estilo de los vídeos virales (por elegir). Scarf Tales: el rótulo inicial no se queda todo el vídeo, primera frase con más gancho y la imagen 3D cambia todo el rato | «me gusta bastante», «que el primer mensaje no se quede ahí todo el vídeo» | Chema |
