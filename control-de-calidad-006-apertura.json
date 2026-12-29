@@ -1,0 +1,47 @@
+{
+  "duracion_s": 31.28,
+  "fotogramas": 938,
+  "segundos_de_render": 118.8,
+  "alineacion_de_palabras": "reconocedor de voz en 8 de 8 líneas; proporcional en el resto",
+  "palabras": 90,
+  "grupos_de_subtitulos": 27,
+  "escenas": {
+    "se_para": {
+      "inicio": 0.0,
+      "dura": 4.44
+    },
+    "tu_no": {
+      "inicio": 4.44,
+      "dura": 1.98
+    },
+    "disparado": {
+      "inicio": 6.42,
+      "dura": 5.18
+    },
+    "todo_sale": {
+      "inicio": 11.6,
+      "dura": 4.08
+    },
+    "dos_veces": {
+      "inicio": 15.68,
+      "dura": 8.41
+    },
+    "el_mapa": {
+      "inicio": 24.09,
+      "dura": 7.19
+    }
+  },
+  "escena_mas_larga_s": 8.41,
+  "tiempos_de_linea": {
+    "1": 0.2,
+    "2": 4.56,
+    "3": 6.54,
+    "4": 11.72,
+    "5": 15.8,
+    "6": 20.32,
+    "7": 24.21,
+    "8": 26.84
+  },
+  "idioma": "es",
+  "textos_sin_traducir": []
+}
