@@ -37,3 +37,8 @@ DATOS CRUZADOS (26 dic 2026; fuentes abiertas: Polish History, Snopes, Discover 
 - FALTA antes de programar: escuchar el MP4 entero, sobre todo «Voytek» (aquí no se puede oír). Con el mismo SHA-256 y buen sonido, el verificador lo da por «listo»
 - 28 dic, versión 3D: la abadía de Montecassino se dibuja en ruinas (bombardeada el 15 feb 1944; los polacos la tomaron, ya en ruinas, el 18 may 1944: Instituto de la Memoria Nacional de Polonia, szlakinadziei.ipn.gov.pl, y The National WWII Museum), y el ascenso, en Italia
 - Versión 3D definitiva: ejecución 52272078521, bufanda-wojtek3d-en.mp4 en entregas, 28,7 s, SHA-256 fd9a0f67…01d456, verificador «listo» el 28 dic; falta que Chema la escuche. Miniatura: recursos/miniaturas/shorts/3d-wojtek-en.jpg
+
+VERSIÓN NUEVA (29 dic 2026; sustituye a YYUHfu7kvUE con el sí de Chema; mismo título, descripción, etiquetas, ajustes y miniatura)
+- Ejecución 52393019920, bufanda-wojtek3d-en.mp4 en `entregas`, 30,3 s, SHA-256 5a6f20cb0e5b5582053b5e9bb5cc3337916396fc13229161ce900f3bf67763e5, voz alineada en 11 de 11 líneas, -17,1 dB
+- Primera frase: «This bear had a rank, an army number, and even got promoted.» (rango y número: Discover, Forces News, Wikipedia; ascenso: Snopes, Discover, Forces News). Rótulo solo en los primeros 2 s: «THIS BEAR HAD / AN ARMY RANK.»
+- Escenas nuevas: «huerfano» (el osezno en el desierto, Irán 1942) y «papeles» (mesa de alistamiento, con el rótulo «SOLDIERS ONLY?», una pregunta y no un dato)
