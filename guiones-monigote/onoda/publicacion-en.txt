@@ -31,3 +31,8 @@ WP = Hiroo Onoda (Wikipedia) · YN = AP (Elaine Kurtenbach) en Yahoo News, enero
 - Se niega a rendirse sin la orden de su superior → WP, AP, The Week
 - Su antiguo comandante, Yoshimi Taniguchi, vuela a la isla y le da la orden → WP, YN
 - No se dice que fuera el último: Teruo Nakamura apareció en diciembre de 1974
+
+VERSIÓN NUEVA (29 dic 2026; sustituye a jGxhgSlYOmk con el sí de Chema; mismo título, descripción, etiquetas, ajustes y miniatura)
+- Ejecución 52401565832, bufanda-onoda-en.mp4 en `entregas`, 38,6 s, SHA-256 5f2fbeb2284375db52f876ac1de2c86f12bc8b1028184657d6c75ab2c2b0c183, voz alineada en 12 de 12 líneas, -17,4 dB
+- Primera frase: «World War Two ended in 1945. This soldier kept fighting until 1974.» (1945 y 1974: WP, AP). Rótulo solo en los primeros 2 s: «WWII ENDED IN 1945. / NOT FOR HIM.»
+- Escenas nuevas: «orden» (un superior le ordena no rendirse; quién dio la orden no se dice) y «aldea» (cabañas y velas; sin violencia)
