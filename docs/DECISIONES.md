@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 2026-12-29 | 006, 007, 008 y sus 12 Shorts con la voz «vecino» aprobados para sustituir a los programados, con las mismas fechas; los antiguos, en privado | «sí», tras recibirlos en el chat | Chema |
 | 2026-12-29 | Globos 3D aprobados para sustituir al 2D (4 ene). El 006, el 007 y el 008, con sus Shorts, se rehacen con la voz «vecino», cuanto antes; Chema los ve antes de sustituir | «sí a las dos preguntas, cuanto antes empecemos los cambiamos mejor» | Chema |
 | 2026-12-29 | Voz de Por Qué Ocurre: la «Voz viral 2» (R2, toma 17, Qwen3-TTS), con el mismo ánimo y un semitono más grave (la opción 1 de tres) | «la 1»; antes, «me quedo con la voz 2, pero un pelín más grave […] no tan infantil […] muy poco, sutilmente» | Chema |
 | 2026-12-29 | Onoda (30 dic) y Wojtek (2 ene) nuevos en 3D: aprobados para sustituir a los programados. La voz de Por Qué Ocurre, más humana y menos lenta, como la de los Shorts virales: ninguna de las tres de misterio | «la voz la necesito más humana […] y menos lentita, y las versiones en 3D doy el visto bueno» | Chema |
