@@ -1,0 +1,18 @@
+"""Rótulos en español de los Shorts de La Bufanda Cuenta. Los dibujos llevan el texto en inglés y aquí se cambia."""
+
+TEXTOS = {
+    # onoda
+    "1974?!": "¿¡1974!?", "PHILIPPINES, 1944": "FILIPINAS, 1944", "NEVER SURRENDER": "NO RENDIRSE JAMÁS",
+    "1945: IT'S OVER": "1945: SE ACABÓ", "A TRICK!": "¡UNA TRAMPA!", "FOUND!": "¡ENCONTRADO!", "NO.": "NO.",
+    "NOT WITHOUT ORDERS": "SIN ÓRDENES, NO", "HIS OLD COMMANDER": "SU ANTIGUO COMANDANTE", "MISSION OVER": "FIN DE LA MISIÓN",
+    # wojtek3d
+    "RANK": "RANGO", "NUMBER": "NÚMERO", "PROMOTED!": "¡ASCENDIDO!", "IRAN, 1942": "IRÁN, 1942", "WOJTEK": "WOJTEK",
+    "TO ITALY": "A ITALIA", "SOLDIERS ONLY?": "¿SOLO SOLDADOS?", "ENLISTED!": "¡ALISTADO!", "RANK: PRIVATE": "SOLDADO RASO",
+    "OWN NUMBER": "NÚMERO PROPIO", "MONTE CASSINO, 1944": "MONTE CASSINO, 1944", "WITNESSES SAY...": "SEGÚN TESTIGOS...",
+    "CORPORAL!": "¡CABO!", "THE NEW BADGE": "EL NUEVO EMBLEMA",
+    # globos3d
+    "TOO WELL!": "¡DEMASIADO BIEN!", "CALIFORNIA, 1982": "CALIFORNIA, 1982", "1. FLOAT AWAY": "1. SUBIR FLOTANDO",
+    "2. POP BALLOONS": "2. PINCHAR GLOBOS", "3. COME DOWN": "3. BAJAR", "WHOOOSH!": "¡FIUUU!", "16,000 FT": "CASI 5.000 M",
+    "UH... WHAT?": "EH... ¿QUÉ?", "POP!": "¡PUM!", "OOPS.": "UPS.", "BLACKOUT!": "¡APAGÓN!",
+    "DON'T TRY THIS!": "¡NO LO HAGAS!", "NEVER AGAIN.": "NUNCA MÁS.",
+}

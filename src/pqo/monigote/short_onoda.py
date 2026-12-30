@@ -13,7 +13,7 @@ from PIL import Image
 from .short_s1 import AMARILLO, ROJO, _pop, _t
 
 BLANCO = (255, 255, 255)
-GANCHO = {"en": ("WWII ENDED IN 1945.", "NOT FOR HIM."), "es": ("ACABÓ EN 1945.", "PARA ÉL, NO.")}
+GANCHO = {"en": ("WWII ENDED IN 1945.", "NOT FOR HIM."), "es": ("LA GUERRA ACABÓ EN 1945.", "PARA ÉL, NO.")}
 
 GUION = {
     "en": [
@@ -28,6 +28,19 @@ GUION = {
         ("But he still said no. Only his commander could stop him.", "no"),
         ("So his old commander flew in, and gave him the order in person.", "comandante"),
         ("And after almost three decades, his war was over.", "final"),
+    ],
+    "es": [
+        ("La Segunda Guerra Mundial acabó en el cuarenta y cinco. Este soldado siguió luchando hasta el setenta y cuatro.", "gancho"),
+        ("En mil novecientos cuarenta y cuatro, mandan a Hiroo Onoda a una pequeña isla de Filipinas.", "isla"),
+        ("¿Sus órdenes? No rendirse jamás.", "orden"),
+        ("En el cuarenta y cinco, la guerra termina. Y del cielo caen panfletos.", "panfletos"),
+        ("Pero él cree que es una trampa.", "truco"),
+        ("Así que se queda en la selva casi veintinueve años.", "anos"),
+        ("Y su guerra costó vidas en la isla.", "aldea"),
+        ("En el setenta y cuatro, un joven viajero por fin lo encuentra.", "viajero"),
+        ("Y aun así, dice que no. Solo su comandante puede pararlo.", "no"),
+        ("Así que su antiguo comandante vuela hasta allí y le da la orden en persona.", "comandante"),
+        ("Y después de casi tres décadas, su guerra se acabó.", "final"),
     ],
 }
 
