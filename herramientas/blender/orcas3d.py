@@ -133,7 +133,7 @@ def ap_rueda():
     return f
 
 
-PLANOS["ap_rueda"] = [(6, 0, (0, -8.6, 0.5), (0, 0, 0.15), 35), (6, 2.0, (-0.4, -5.4, 0.7), (-1.3, 0, 0.2), 35)]
+PLANOS["ap_rueda"] = [(6, 0, (0, -6.6, 0.5), (0, 0, 0.15), 35), (6, 2.0, (-0.4, -5.4, 0.7), (-1.3, 0, 0.2), 35)]
 
 
 def vuelta():
@@ -355,12 +355,12 @@ def dientes():
     agua(lejos=16)
     o, l, B, cam = Orca(5.0, True), _lupa(), Burbujas(24), camara(35)
     s = Tiburon(3.6, (142, 128, 112))
-    s.nada(0, 0)
     M = mat((74, 62, 58), 0.8)
     for k in range(9):                                         # dos arcos de marcas en el costado que mira a la cámara
         for z, u in ((0.30, 1), (0.62, -1)):
             q, a = .455 + .011 * k, PI + z + u * 0.16 * ((k - 4) / 4) ** 2
             esfera(s.sup(q, a, 1.0), 0.0048, M, s.en(q), seg=12)
+    s.nada(0, 0)                                               # coloca también las marcas
 
     def f(t, dur, T, R):
         B.mover(T)
@@ -1148,6 +1148,7 @@ def misterio():
         q = .40 + .035 * k
         a = s.en(q)
         Tubo([s.sup(q, x, 1.006) for x in (3.50 + 0.03 * k, 4.0, 4.5)], 0.0036, M, a)
+    s.nada(0, 0.0, 0, 0.10)                                    # coloca también las marcas
     m, l, cam = vecino(), _lupa(), camara(34)
     p = {**pose("pie"), "cd": (0.50, -0.30, 1.05), "md": (0.62, -0.62, 1.10), "ci": (-0.42, -0.25, 1.32), "mi": (-0.14, -0.44, 1.56)}
 
@@ -1316,6 +1317,7 @@ def restaurante():
     for x in (-2.2, 2.0):
         cono((x, 1.0, 4.4), 0.42, 0.06, 0.34, mat((250, 200, 90), 0.4, 0.3, 0.8), None)
         luz("POINT", (x, 0.9, 4.0), 70, 0.3, (255, 206, 130))
+    luz("AREA", (1.6, 0.6, 3.0), 160, 1.0, (255, 240, 220), (3.0, 3.6, 1.9))   # para que se vea la cara de la orca
     o, m, cam = Orca(5.0, True, 2.2), vecino(), camara(33)
 
     def f(t, dur, T, R):
@@ -1323,7 +1325,7 @@ def restaurante():
         o.nada(T, 0.01, 2)
         o.pon((3.0, 6.4 - 1.9 * k, 1.9), -PI / 2 - 0.25, 0.0)
         s = _k(t, dur * 0.36, 0.3)
-        h = _k(t, dur * 0.80, 1.2)
+        h = _k(t, dur * 0.87, 1.1)
         m.poner(T, pose("sentado", "arriba", 0.0) if s < .5 else pose("pie", "arriba", s), (-0.5 - 6.5 * h, 1.15, 0.45 * (s < .5)), 0.2 + 1.2 * s * (1 - h) - 1.4 * h, (0, 0, 0.4 * s), "o" if s > .5 else "sonrie", 0.2 * s, 0.06 * s,
                 abre=1 + 0.5 * s, esc=0.95)
     return f
