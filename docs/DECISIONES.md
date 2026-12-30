@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 30 dic 2026 | Crear el canal La Bufanda Cuenta (gemelo en español de Scarf Tales) | Ya hay segundo número para verificarlo | Chema |
 | 2026-12-30 | Guion del 009 aprobado, con el título «¿Por qué las orcas abren tiburones blancos para comerse el hígado?». Se empieza a animar en 3D | «si», tras leer el guion | Chema |
 | 2026-12-29 | 006, 007, 008 y sus 12 Shorts con la voz «vecino» aprobados para sustituir a los programados, con las mismas fechas; los antiguos, en privado | «sí», tras recibirlos en el chat | Chema |
 | 2026-12-29 | Globos 3D aprobados para sustituir al 2D (4 ene). El 006, el 007 y el 008, con sus Shorts, se rehacen con la voz «vecino», cuanto antes; Chema los ve antes de sustituir | «sí a las dos preguntas, cuanto antes empecemos los cambiamos mejor» | Chema |
