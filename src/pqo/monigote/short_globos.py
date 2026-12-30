@@ -25,6 +25,16 @@ GUION = {
         ("On the way down, he got caught in a power line, and the lights went out.", "cable"),
         ("He survived, and got a fine. And he said he would never do it again.", "final"),
     ],
+    "es": [
+        ("Este hombre ató cuarenta y dos globos a una silla de jardín. Y funcionó demasiado bien.", "gancho"),
+        ("California, mil novecientos ochenta y dos. Larry Walters es camionero y sueña con volar.", "sueno"),
+        ("¿Su plan? Subir flotando y pinchar los globos con una pistola de perdigones para bajar.", "plan"),
+        ("Pero cuando se suelta la cuerda, sale disparado hacia el cielo.", "sube"),
+        ("Llega a casi cinco mil metros. Lo vieron hasta pilotos de avión.", "avion"),
+        ("Pincha unos cuantos globos. Y entonces, se le cae la pistola.", "pistola"),
+        ("Al bajar, se engancha en un cable eléctrico, y se va la luz.", "cable"),
+        ("Sobrevivió, le pusieron una multa y dijo que no lo volvería a hacer jamás.", "final"),
+    ],
 }
 
 CIERRE = {

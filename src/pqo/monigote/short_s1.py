@@ -13,6 +13,7 @@ from PIL import ImageFont
 
 from pathlib import Path
 
+from .textos_es import TEXTOS
 from .personaje import NEGRO, POSES, Pose, dibujar
 
 # publicado el 22 dic 2026 sin el cierre de pregunta; se conserva así para poder rehacerlo igual
@@ -59,7 +60,14 @@ def _f(tam, S):
     return ImageFont.truetype(str(FUENTE), int(tam * S))
 
 
+IDIOMA = "en"               # lo pone short_bufanda.py; en español, los rótulos salen de textos_es.py
+
+
 def _t(d, S, x, y, s, tam, color=(255, 255, 255), grosor=8):
+    if IDIOMA == "es" and not s.isdigit():
+        s = TEXTOS[s]
+        ancho = d.textlength(s, font=_f(tam, S)) / S
+        tam *= min(1.0, 940 / max(ancho, 1))           # el español ocupa más: se encoge hasta caber
     d.text((x * S, y * S), s, font=_f(tam, S), fill=color, stroke_width=int(grosor * S),
            stroke_fill=NEGRO, anchor="mm")
 

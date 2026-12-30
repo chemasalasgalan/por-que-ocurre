@@ -93,3 +93,19 @@ def test_nombres_bien_escritos_en_los_subtitulos():
     P = B.preparar("wojtek", "en", simulado=True)
     textos = [p.texto for g in P["grupos"] for p in g]
     assert "Wojtek." in textos and not any("Voytek" in x for x in textos)
+
+
+@pytest.mark.parametrize("nombre", ["short_onoda", "short_wojtek3d", "short_globos3d"])
+def test_shorts_en_espanol(nombre):
+    """Mismas escenas que en inglés, y todos los rótulos traducidos (si falta uno, _t falla)."""
+    from pqo.monigote import short_s1
+    G = importlib.import_module(f"pqo.monigote.{nombre}")
+    assert [e for _, e in G.GUION["es"]] == [e for _, e in G.GUION["en"]]
+    d = ImageDraw.Draw(Image.new("RGB", (1080, 1920), "white"))
+    short_s1.IDIOMA = "es"
+    try:
+        for _, escena in G.GUION["es"]:
+            for k in range(80):
+                getattr(G, escena)(d, k * 0.05, 4.0, k * 0.05, 1, "es")
+    finally:
+        short_s1.IDIOMA = "en"

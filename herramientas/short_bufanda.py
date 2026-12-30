@@ -31,7 +31,7 @@ NEGRO = (20, 20, 24)
 BLANCO = (255, 255, 255)
 MOSTAZA = (242, 176, 44)
 # en: am_fenrir a 1,12 (unas 166 palabras por minuto), elegida por Chema el 22 dic 2026
-VOCES = {"en": ("am_fenrir", 1.12), "es": ("em_santa", 0.9)}
+VOCES = {"en": ("am_fenrir", 1.12), "es": ("vecino", 1.0)}   # es: la voz de Por Qué Ocurre (Qwen3-TTS)
 SUB_Y = 1470
 GANCHO_HASTA = 2.0          # segundos que se ve el rótulo inicial
 
@@ -53,6 +53,9 @@ CIERRE = {
     "es": {"voz": "¿Y tú qué habrías hecho? Dímelo en los comentarios.",
            "pantalla": ("¿Y TÚ QUÉ", "HABRÍAS HECHO?"), "abajo": "SUSCRÍBETE PARA MÁS HISTORIAS"},
 }
+
+
+S1 = importlib.import_module("pqo.monigote.short_s1")
 
 
 def preparar(nombre, idioma, simulado, con_cierre=None):
@@ -132,6 +135,7 @@ def fotograma(T, P):
     fin = P["escenas"][k + 1][0] if k + 1 < len(P["escenas"]) else P["dur"]
     img = Image.new("RGB", (W * S, H * S), (0, 0, 0))
     d = ImageDraw.Draw(img)
+    S1.IDIOMA = P["idioma"]
     getattr(G, nombre)(d, T - ini, fin - ini, T, S, P["idioma"])
     # gancho entero desde el fotograma 0; sale por arriba y deja la historia a pantalla completa (Chema, 28 dic 2026)
     q = min(1.0, max(0.0, (T - GANCHO_HASTA) / 0.3))

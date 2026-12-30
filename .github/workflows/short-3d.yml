@@ -37,7 +37,13 @@ jobs:
           pip install numpy scipy pillow PyYAML pytest
           if [ "${{ inputs.modo }}" = "video" ]; then
             pip install torch --index-url https://download.pytorch.org/whl/cpu
-            pip install "kokoro>=0.9.4" soundfile faster-whisper
+            if [ "${{ inputs.idioma }}" = "es" ]; then
+              sudo apt-get install -y --no-install-recommends sox
+              pip install torchaudio --index-url https://download.pytorch.org/whl/cpu
+              pip install qwen-tts soundfile faster-whisper
+            else
+              pip install "kokoro>=0.9.4" soundfile faster-whisper
+            fi
             pip uninstall -y spacy-curated-transformers curated-transformers || true
           fi
       - run: python -m pytest -q tests/test_monigote.py

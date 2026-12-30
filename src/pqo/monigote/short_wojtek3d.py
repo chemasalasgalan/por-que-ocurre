@@ -22,6 +22,18 @@ GUION = {
         ("He was promoted to corporal.", "cabo"),
         ("And his company's new badge? A bear carrying a shell.", "insignia"),
     ],
+    "es": [
+        ("Este oso tenía rango, número de soldado y hasta lo ascendieron.", "gancho"),
+        ("En mil novecientos cuarenta y dos, en Irán, unos soldados polacos adoptan a un osezno huérfano.", "huerfano"),
+        ("Lo llaman Voytek.", "cachorro"),
+        ("Entonces, la compañía se va a Italia.", "barco"),
+        ("Pero para ir con ellos, el oso tenía que estar alistado.", "papeles"),
+        ("Y eso hicieron. Alistaron al oso.", "alistado"),
+        ("Soldado raso, con su propio número.", "numero"),
+        ("En el cuarenta y cuatro, en Monte Cassino, hay testigos que dicen que cargaba cajas de munición de artillería.", "cajas"),
+        ("Lo ascendieron a cabo.", "cabo"),
+        ("¿Y el nuevo emblema de su compañía? Un oso con un proyectil.", "insignia"),
+    ],
 }
 
 EFECTOS = {**_EF, "gancho": [(0.9, "toque"), (1.7, "toque2"), (2.6, "impacto")], "huerfano": [(0.2, "toque")],
