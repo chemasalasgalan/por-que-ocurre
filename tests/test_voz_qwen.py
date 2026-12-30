@@ -18,4 +18,4 @@ def test_recorta_y_monta():
     assert 1.1 < len(y) / Q.FS < 1.35
     voz, palabras, _ = V._montar(["Hola mundo.", "Adiós."], [y.astype(np.float32)] * 2, Q.PAUSA, "es")
     assert [p.linea for p in palabras] == [1, 1, 2] and palabras[2].inicio > palabras[1].fin
-    assert Q.REF.exists()
+    assert all(ref.exists() for ref, _, _ in Q.VOCES.values())
