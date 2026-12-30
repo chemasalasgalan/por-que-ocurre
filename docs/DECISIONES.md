@@ -2,6 +2,8 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 30 dic 2026 | 009 aprobado: estreno el domingo 24 ene 2027 a las 17:00 | Chema vio el vídeo completo («sí, estrenarlo») | Chema |
+| 30 dic 2026 | Voces: Por Qué Ocurre sigue con «vecino»; La Bufanda Cuenta, con «veterano» (voz 4 del casting) | Chema dejó elegir a Claude entre las dos que le gustan; una voz distinta por canal les da identidad propia y no obliga a rehacer el 009 | Claude, por encargo de Chema |
 | 30 dic 2026 | Crear el canal La Bufanda Cuenta (gemelo en español de Scarf Tales) | Ya hay segundo número para verificarlo | Chema |
 | 2026-12-30 | Guion del 009 aprobado, con el título «¿Por qué las orcas abren tiburones blancos para comerse el hígado?». Se empieza a animar en 3D | «si», tras leer el guion | Chema |
 | 2026-12-29 | 006, 007, 008 y sus 12 Shorts con la voz «vecino» aprobados para sustituir a los programados, con las mismas fechas; los antiguos, en privado | «sí», tras recibirlos en el chat | Chema |
