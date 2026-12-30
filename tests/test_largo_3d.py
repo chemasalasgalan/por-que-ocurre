@@ -50,3 +50,18 @@ def test_tiempos_para_blender(tmp_path):
     d = json.loads((tmp_path / "tiempos-apertura.json").read_text(encoding="utf-8"))
     assert d["escenas"][0]["nombre3d"] == "ap_playa" and d["escenas"][0]["rel"]["1"] >= 0
     assert abs(d["escenas"][-1]["fin"] - d["dur"]) < 0.01
+
+
+def test_fotogramas_hechos_no_cuenta_los_cortados(tmp_path):
+    import importlib.util
+    import pathlib
+
+    from PIL import Image
+    ruta = pathlib.Path(__file__).parent.parent / "herramientas" / "fotogramas_hechos.py"
+    spec = importlib.util.spec_from_file_location("fotogramas_hechos", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    Image.effect_noise((320, 180), 90).convert("RGB").save(tmp_path / "b1-00001.jpg")
+    bueno = (tmp_path / "b1-00001.jpg").read_bytes()
+    (tmp_path / "b1-00002.jpg").write_bytes(bueno[:len(bueno) // 2])
+    assert m.enteros(tmp_path) == ["b1-00001.jpg"]

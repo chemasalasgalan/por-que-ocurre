@@ -4,6 +4,7 @@ name: Largo 3D
 # modo «prueba»: un fotograma por plano, sin voz, para revisar decorados (hoja de contactos en `entregas`).
 # Para retocar sin repetirlo todo: voz_de = ejecución de la que se toma la voz; fotogramas_de = ejecución de la que se
 # toman los fotogramas, y `escenas` = las únicas escenas 3D que se vuelven a renderizar.
+# Si una máquina se pasó del límite: voz_de y fotogramas_de con esa ejecución y `escenas` vacío; solo se hacen los que falten.
 on:
   workflow_dispatch:
     inputs:
@@ -23,7 +24,7 @@ on:
         description: "número de ejecución con la voz ya hecha"
         default: ""
       fotogramas_de:
-        description: "número de ejecución con los fotogramas ya hechos"
+        description: "ejecuciones con los fotogramas ya hechos (varias, con espacios; la última manda)"
         default: ""
 
 permissions:
@@ -49,6 +50,26 @@ jobs:
       - id: b
         run: |
           PYTHONPATH=src python -c 'import json,sys; from pqo.video.videos import VIDEOS; v=VIDEOS[sys.argv[1]]; print("bloques="+json.dumps(list(v["bloques"]))); print("modulo="+v["blender"]); print("trozos="+json.dumps(list(range(20))))' "$VID" >> "$GITHUB_OUTPUT"
+      - name: Fotogramas ya hechos
+        if: inputs.modo == 'video' && inputs.fotogramas_de != '' && inputs.escenas == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          touch hechos.txt
+          for R in ${{ inputs.fotogramas_de }}; do
+            for k in $(seq 0 19); do
+              rm -rf tmp && mkdir tmp
+              gh run download "$R" -R "${{ github.repository }}" -n "f-$k" -D tmp || continue
+              python herramientas/fotogramas_hechos.py tmp hechos.txt
+            done
+          done
+          rm -rf tmp; wc -l hechos.txt; test -s hechos.txt
+      - if: inputs.modo == 'video' && inputs.fotogramas_de != '' && inputs.escenas == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: hechos
+          path: hechos.txt
+          retention-days: 5
 
   voz:
     needs: plan
@@ -105,6 +126,10 @@ jobs:
           pattern: voz-*
           merge-multiple: true
           path: voz
+      - if: inputs.modo == 'video' && inputs.fotogramas_de != '' && inputs.escenas == ''
+        uses: actions/download-artifact@v4
+        with:
+          name: hechos
       - run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
@@ -116,7 +141,7 @@ jobs:
           mkdir -p f
           if [ "${{ inputs.modo }}" = "prueba" ]; then X="--prueba"; fi
           python herramientas/blender/render_largo.py --modulo "${{ needs.plan.outputs.modulo }}" --tiempos voz --salida f --trozo ${{ matrix.trozo }} --trozos 20 \
-            --muestras "${{ inputs.muestras }}" --ancho "${{ inputs.ancho }}" --escenas "${{ inputs.escenas }}" $X 2>&1 | grep -vE "^Fra:|^$|^Saved|^ Time" | tail -150
+            --muestras "${{ inputs.muestras }}" --ancho "${{ inputs.ancho }}" --escenas "${{ inputs.escenas }}" --hechos hechos.txt $X 2>&1 | grep -vE "^Fra:|^$|^Saved|^ Time" | tail -150
       - if: always()
         uses: actions/upload-artifact@v4
         with:

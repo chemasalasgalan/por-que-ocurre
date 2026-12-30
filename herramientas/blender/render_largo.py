@@ -55,6 +55,7 @@ def main():
     ap.add_argument("--ancho", type=int, default=1440)
     ap.add_argument("--prueba", action="store_true", help="solo un fotograma por plano")
     ap.add_argument("--escenas", default="", help="solo estas escenas 3D, separadas por comas")
+    ap.add_argument("--hechos", default="", help="lista de fotogramas ya hechos (fotogramas_hechos.py): se saltan")
     a = ap.parse_args()
     G = importlib.import_module(a.modulo)
     solo = {x for x in a.escenas.split(",") if x}
@@ -73,6 +74,9 @@ def main():
             else:
                 cuadros = range(i0, i1)
             tareas += [(B["bloque"], e, i) for i in cuadros]
+    if a.hechos and os.path.exists(a.hechos):                  # antes de repartir, para que lo que falta toque a todas
+        hechos = set(open(a.hechos, encoding="utf-8").read().split())
+        tareas = [q for q in tareas if f"{q[0]}-{q[2]:05d}.jpg" not in hechos]
     if a.prueba:                                               # por escenas enteras, para no reconstruirlas en cada trozo
         nombres = list(dict.fromkeys((b, e["nombre3d"]) for b, e, _ in tareas))
         mias = set(nombres[a.trozo::a.trozos])
