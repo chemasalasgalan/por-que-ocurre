@@ -44,6 +44,7 @@ def estrellas(L, T):
         L.circulo(x, y, 1.2 + capa * 0.9, relleno=mezcla(FONDO, BLANCO, 0.12 + 0.10 * capa))
 
 
+BLOQUE = "apertura"  # el que se está produciendo (para buscar sus fotogramas 3D)
 PLANOS = {}  # línea -> (zoom, cx, cy): cambio de plano dentro de una escena
 REALES = []  # planos reales de bancos libres: {"ini", "fin", "carpeta", "credito"}
 
@@ -88,6 +89,13 @@ def fotograma(T, escenas, lineas_ini, grupos, claves):
     k = max(i for i, e in enumerate(escenas) if e["ini"] <= T + 1e-9)
     e = escenas[k]
     t, dur = T - e["ini"], e["fin"] - e["ini"]
+    if hasattr(e["f"], "nombre3d"):              # el movimiento de cámara ya va en el 3D: rótulos y subtítulos, quietos
+        from pqo.video.en3d import fondo_3d
+        fondo = fondo_3d(BLOQUE, int(round(T * FPS)))
+        L = Lienzo()
+        e["f"](L, t, dur, SimpleNamespace(T=T, rel=lambda n: lineas_ini[n] - e["ini"]))
+        dibujar(L, grupos, T, claves)
+        return L.imagen(fondo)
     zoom = 1 + 0.035 * (t / dur) + 0.09 * (1 - sale(prog(t, 0, 0.32)))
     frase = max((v for v in lineas_ini.values() if v <= T + 1e-9), default=0.0)
     if frase - e["ini"] > 0.6:  # no se suma al golpe de entrada de la escena
@@ -117,7 +125,11 @@ def main():
     ap.add_argument("--idioma", default="es", choices=["es", "en"])
     ap.add_argument("--voz", default=None, help="voz de Kokoro; por defecto, la del perfil para ese idioma")
     ap.add_argument("--recoger-textos", default=None, help="guarda en este JSON los textos en pantalla y termina")
+    ap.add_argument("--guardar", default=None, help="guarda voz-<bloque>.pkl y tiempos-<bloque>.json en esta carpeta y termina")
+    ap.add_argument("--cargar", default=None, help="usa la voz guardada en esta carpeta, sin sintetizar")
     a = ap.parse_args()
+    global BLOQUE
+    BLOQUE = a.bloque
     out = RAIZ / a.salida
     out.mkdir(parents=True, exist_ok=True)
     perfil = cargar_perfil()
@@ -138,13 +150,20 @@ def main():
         LZ.TRADUCCION.update(T.TEXTOS)
         claves, mostrar = T.CLAVES[a.bloque], T.MOSTRAR
 
-    if a.simulado:
+    if a.cargar:
+        import pickle
+        voz, palabras, metodo = pickle.loads((Path(a.cargar) / f"voz-{a.bloque}.pkl").read_bytes())
+    elif a.simulado:
         voz, palabras, metodo = V.simular(lineas)
     else:
         nombre_voz = a.voz or perfil["voz"][a.idioma]
         velocidad = perfil["voz"].get(f"velocidad_{a.idioma}", perfil["voz"]["velocidad"])
         voz, palabras, metodo = V.sintetizar(lineas, nombre_voz, velocidad, a.idioma)
-    dur_total = palabras[-1].fin + 1.6
+    if a.guardar:
+        import pickle
+        Path(a.guardar).mkdir(parents=True, exist_ok=True)
+        (Path(a.guardar) / f"voz-{a.bloque}.pkl").write_bytes(pickle.dumps((voz, palabras, metodo)))
+    dur_total = palabras[-1].fin + getattr(E, "COLA", 1.6)  # COLA: aire al final, para la pantalla final de YouTube
     lineas_ini = {n: min(p.inicio for p in palabras if p.linea == n) for n in range(1, len(lineas) + 1)}
     # Palabras que se escriben distinto de como se le dictan a la voz (p. ej. «Fucó» → «Foucault»).
     from pqo.video.subtitulos import normal as _normal
@@ -163,6 +182,14 @@ def main():
     golpe_inicial = getattr(E, "GOLPE_INICIAL", 1.3)
     for j, e in enumerate(escenas):
         e["fin"] = escenas[j + 1]["ini"] if j + 1 < len(escenas) else dur_total
+
+    if a.guardar:                                # lo que necesita Blender: escenas 3D, su duración y cuándo empieza cada línea
+        ls = [l for l, _, _ in E.ESCENAS] + [len(lineas) + 1]
+        esc = [{"ini": round(e["ini"], 4), "fin": round(e["fin"], 4), "nombre": e["nombre"], "nombre3d": getattr(e["f"], "nombre3d", None),
+                "rel": {str(n): round(lineas_ini[n] - e["ini"], 4) for n in range(ls[j], ls[j + 1])}} for j, e in enumerate(escenas)]
+        (Path(a.guardar) / f"tiempos-{a.bloque}.json").write_text(json.dumps({"bloque": a.bloque, "dur": dur_total, "escenas": esc}, ensure_ascii=False), encoding="utf-8")
+        print(f"{a.bloque}: {dur_total:.1f} s, {sum(1 for e in esc if e['nombre3d'])} escenas 3D de {len(esc)}")
+        return 0
 
     import tempfile
     preparar_reales(E, lineas_ini, Path(tempfile.mkdtemp(prefix="planos-")), a.idioma)
