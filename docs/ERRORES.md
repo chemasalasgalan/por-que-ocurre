@@ -2,6 +2,7 @@
 
 | Fecha | Incidente | Causa | Regla nueva |
 | --- | --- | --- | --- |
+| 30 dic 2026 | El render 3D del 009 se cortó: 4 de 20 máquinas pasaron del límite de 350 minutos | El reparto es por número de fotogramas y hay escenas el doble de lentas; el tiempo se calculó con la media | Relanzar «Largo 3D» con `voz_de` y `fotogramas_de` de la ejecución cortada y `escenas` vacío: hace solo los que faltan (PR #96). Contar 6 h para un vídeo de 12 min, no 3 |
 | 29 dic 2026 | La cola de subidas en Studio se paró cinco veces en la fecha o en el título | Con el panel oculto, el calendario tarda en dibujarse y el campo de fecha no confirma sin foco | Día pulsado en el calendario y con reintentos (ya en `herramientas/studio.js`); si se para, `cola([...], true)` sigue con el borrador abierto. Para cambiar muchos vídeos seguidos: cargar `/video/ID/edit` en un iframe desde la misma pestaña |
 | 27 dic 2026 | El Short de Wojtek se quedó un día parado para no gastar minutos de Actions de pago, y aquí no cuestan | La regla de los repositorios privados se aplicó a este, que es público | Antes de aplazar por coste, mirar la visibilidad y `actions/runs/ID/timing` |
 | 26 dic 2026 | Short «Wojtek»: decía que el barco a Italia no admitía mascotas; solo lo cuenta una fuente, y de otro viaje. No llegó a publicarse | El guion venía del banco como «verificado» y se produjo antes de cruzar las fuentes | Las fuentes se abren y se cruzan antes de producir, no después; un detalle de una fuente no se mueve a otro momento de la historia |
