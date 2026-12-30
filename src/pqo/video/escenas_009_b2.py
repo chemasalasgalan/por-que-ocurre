@@ -89,12 +89,12 @@ def _deposito(L, t, dur, ctx):
 def _kcal(L, t, dur, ctx):
     r22, r23 = ctx.rel(22), ctx.rel(23)
     if t < r22:
-        rotulo(L, 960, 130, f"{_miles(2000000 * suave(prog(t, 0.4, 1.5)))} kcal", 108, AMARILLO, rebote(prog(t, 0.2, 0.3)), literal=True)
+        rotulo(L, 480, 130, f"{_miles(2000000 * suave(prog(t, 0.4, 1.5)))} kcal", 94, AMARILLO, rebote(prog(t, 0.2, 0.3)), literal=True)
     elif t < r23:
-        rotulo(L, 960, 130, "tú: 2.000 kcal al día", 80, CIAN, rebote(prog(t, r22 + 0.6, 0.3)))
+        rotulo(L, 470, 130, "tú: 2.000 kcal al día", 72, CIAN, rebote(prog(t, r22 + 0.6, 0.3)))
     else:
-        rotulo(L, 960, 130, f"{_miles(1000 * suave(prog(t, r23 + 0.1, 1.4)))} días de comida", 88, AMARILLO, rebote(prog(t, r23, 0.3)))
-        rotulo(L, 960, 270, "más de 2 años y medio", 58, BLANCO, rebote(prog(t, r23 + 1.7, 0.3)))
+        rotulo(L, 480, 130, f"{_miles(1000 * suave(prog(t, r23 + 0.1, 1.4)))} días de comida", 74, AMARILLO, rebote(prog(t, r23, 0.3)))
+        rotulo(L, 480, 260, "más de 2 años y medio", 58, BLANCO, rebote(prog(t, r23 + 1.7, 0.3)))
 
 
 ESCENAS = [
