@@ -9,7 +9,7 @@ from .escenas_009_apertura import MOSTRAR
 from .lienzo import AMARILLO, BLANCO, CIAN, GRIS, NARANJA, ROJO, VERDE, mezcla, prog, rebote, suave
 
 PACIFICO, EUROPA = Mapa(-138, 27, 74), Mapa(17, 48, 58)
-A, B = (-123, 37.4), (-150, 23.5)                               # de California hacia el medio del Pacífico
+A, B = (-123, 37.4), (-157.5, 22.5)                               # de California hacia el medio del Pacífico
 
 
 def _miles(n):

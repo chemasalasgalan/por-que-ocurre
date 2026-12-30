@@ -157,12 +157,16 @@ class Tiburon(Cuerpo):
     PERFIL = [(0, .006, .008, .006), (.04, .055, .046, .040), (.12, .094, .086, .080), (.25, .126, .124, .118), (.40, .135, .140, .130),
               (.55, .112, .118, .106), (.70, .070, .076, .064), (.85, .034, .040, .030), (.95, .024, .028, .022), (1, .014, .022, .016)]
 
-    def __init__(s, largo=1.0, lomo=(98, 120, 142), panza=(246, 248, 250), alfa=1.0, higado_=False, tag=False):
+    def __init__(s, largo=1.0, lomo=(98, 120, 142), panza=(246, 248, 250), alfa=1.0, higado_=False, tag=False, siete=False):
+        """siete = tiburón de siete branquias: siete ranuras y una sola aleta en el lomo, cerca de la cola."""
         s.lomo, s.panza = lomo, panza
         super().__init__(largo, alfa)
         G, P = mat(lomo, 0.35, 0.35), mat(tuple(int(v * 0.86) for v in lomo), 0.4, 0.3)
-        aleta(.155, .135, .085, G, vacio(s.en(.36), (0.05, 0, s.sup(.40, math.pi / 2)[2] - .012)))
-        aleta(.035, .035, .025, G, vacio(s.en(.80), (0, 0, s.sup(.80, math.pi / 2)[2] - .004)))
+        if siete:
+            aleta(.070, .075, .055, G, vacio(s.en(.70), (0.03, 0, s.sup(.72, math.pi / 2)[2] - .008)))
+        else:
+            aleta(.155, .135, .085, G, vacio(s.en(.36), (0.05, 0, s.sup(.40, math.pi / 2)[2] - .012)))
+            aleta(.035, .035, .025, G, vacio(s.en(.80), (0, 0, s.sup(.80, math.pi / 2)[2] - .004)))
         s.pec = {}
         for l in (1, -1):
             v = vacio(s.en(.27), (0.03, 0.085 * l, -0.070), (-1.95 * l, 0, 0))
@@ -183,8 +187,8 @@ class Tiburon(Cuerpo):
             a = -1.25 + 0.25 * k
             cono((0.040 * math.cos(a), 0.056 * math.sin(a), 0.000), 0.0075, 0.0008, 0.018, W, d, (math.pi, 0, 0), 10)
         for l in (1, -1):                                      # branquias
-            for k in range(4):
-                q = .185 + .016 * k
+            for k in range(7 if siete else 4):
+                q = .165 + .014 * k if siete else .185 + .016 * k
                 e = s.en(q)
                 Tubo([s.sup(q, a if l > 0 else math.pi - a, 1.004) for a in (-0.32, 0.0, 0.36)], 0.0026, mat((58, 70, 86), 0.7), e)
         s.higado = None
@@ -217,8 +221,8 @@ class Orca(Cuerpo):
     def __init__(s, largo=1.0, macho=False, caida=0.0, alfa=1.0):
         super().__init__(largo, alfa, 0.25, 0.6)
         N = mat((22, 24, 32), 0.25, 0.6)
-        aleta(.23 if macho else .125, .105, .06 if macho else .075, N, vacio(s.en(.40), (0.05, 0, s.sup(.42, math.pi / 2)[2] - .012)),
-              0.30, 0.13, caida)
+        aleta(.23 if macho else .095, .105 if macho else .115, .06 if macho else .105, N, vacio(s.en(.40), (0.05, 0, s.sup(.42, math.pi / 2)[2] - .012)),
+              0.42 if caida else 0.30, 0.30 if caida else 0.13, caida)
         s.pec = {}
         for l in (1, -1):
             v = vacio(s.en(.24), (0.03, 0.095 * l, -0.070), (-2.0 * l, 0, 0))

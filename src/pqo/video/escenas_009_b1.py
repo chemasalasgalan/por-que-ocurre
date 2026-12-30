@@ -86,7 +86,7 @@ ESCENAS = [
     (9, escena("autopsia", [(9, 2.6, "un solo desgarro, muy limpio", 960, 130, 64, AMARILLO), (10, 1.3, "un hueco", 1380, 130, 84, ROJO), (11, 0, " ", -900, -900, 10, GRIS)], _siete), "barrido"),
     (12, escena("nevera", [(12, 5.4, "solo falta el postre", 960, 120, 72, AMARILLO)]), "barrido"),
     (13, escena("dientes", [(13, 0.1, "¿quién?", 960, 130, 100, ROJO), (14, 0.6, "la primera pista", 960, 130, 66, CIAN, 3.6), (14, 5.4, "marcas de dientes", 960, 130, 76, AMARILLO, 3.0), (14, 8.6, "de orca", 500, 160, 110, ROJO)]), "silbido"),
-    (15, escena("pareja", [(16, 1.2, "siempre se repite una pareja", 960, 120, 62, AMARILLO), (17, 2.4, "hacia la izquierda", 960, 120, 70, CIAN, 1.9), (17, 4.4, "hacia la derecha", 960, 120, 70, NARANJA),
+    (15, escena("pareja", [(16, 1.2, "siempre se repite una pareja", 960, 120, 62, AMARILLO), (17, 3.5, "hacia la izquierda", 960, 120, 70, CIAN, 1.6), (17, 5.2, "hacia la derecha", 960, 120, 70, NARANJA),
                            (18, 0.7, "Port (babor)", 1430, 130, 66, CIAN)],
                 lambda L, t, dur, ctx: rotulo(L, 490, 130, "Starboard (estribor)", 66, NARANJA, rebote(prog(t, ctx.rel(18) + 1.3, 0.3)))), "impacto"),
     (19, escena("aletas"), "barrido"),
@@ -99,7 +99,7 @@ ESCENAS = [
     (33, escena("pensar", [(33, 0.2, "caso resuelto: quién", 960, 120, 70, VERDE), (34, 0.3, "¿y por qué solo el hígado?", 960, 120, 76, AMARILLO)]), "impacto"),
 ]
 EFECTOS = [(2, 0.9, "toque"), (5, 0.1, "impacto"), (5, 0.65, "impacto"), (5, 1.3, "impacto"), (6, 1.3, "toque2"), (7, 0.0, "barrido"), (7, 1.9, "toque2"), (8, 0.0, "barrido"),
-           (8, 1.7, "toque2"), (10, 0.0, "barrido"), (11, 1.6, "impacto"), (12, 4.6, "silbido"), (14, 8.6, "impacto"), (17, 2.4, "toque"), (17, 4.4, "toque2"), (18, 0.7, "toque"),
+           (8, 1.7, "toque2"), (10, 0.0, "barrido"), (11, 1.6, "impacto"), (12, 4.6, "silbido"), (14, 8.6, "impacto"), (17, 3.4, "toque"), (17, 5.1, "toque2"), (18, 0.7, "toque"),
            (18, 1.3, "toque2"), (21, 0.0, "barrido"), (25, 0.0, "impacto"), (26, 2.3, "impacto"), (31, 0.0, "barrido"), (34, 0.0, "barrido")]
 SILENCIOS = [(13, 0.35), (25, 0.25), (34, 0.4)]
 MOSTRAR = {**MOSTRAR}
