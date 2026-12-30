@@ -1,0 +1,66 @@
+{
+  "short": "onoda",
+  "idioma": "es",
+  "duracion_s": 44.4,
+  "alineacion": "reconocedor de voz en 11 de 12 líneas; proporcional en el resto",
+  "escenas": [
+    [
+      0.0,
+      "gancho"
+    ],
+    [
+      5.82,
+      "isla"
+    ],
+    [
+      11.34,
+      "orden"
+    ],
+    [
+      13.58,
+      "panfletos"
+    ],
+    [
+      17.959999999999997,
+      "truco"
+    ],
+    [
+      20.16,
+      "anos"
+    ],
+    [
+      23.22,
+      "aldea"
+    ],
+    [
+      25.18,
+      "viajero"
+    ],
+    [
+      28.530000000000005,
+      "no"
+    ],
+    [
+      32.58,
+      "comandante"
+    ],
+    [
+      37.46,
+      "final"
+    ]
+  ],
+  "texto": [
+    "La Segunda Guerra Mundial acabó en el cuarenta y cinco. Este soldado siguió luchando hasta el setenta y cuatro.",
+    "En mil novecientos cuarenta y cuatro, mandan a Hiroo Onoda a una pequeña isla de Filipinas.",
+    "¿Sus órdenes? No rendirse jamás.",
+    "En el cuarenta y cinco, la guerra termina. Y del cielo caen panfletos.",
+    "Pero él cree que es una trampa.",
+    "Así que se queda en la selva casi veintinueve años.",
+    "Y su guerra costó vidas en la isla.",
+    "En el setenta y cuatro, un joven viajero por fin lo encuentra.",
+    "Y aun así, dice que no. Solo su comandante puede pararlo.",
+    "Así que su antiguo comandante vuela hasta allí y le da la orden en persona.",
+    "Y después de casi tres décadas, su guerra se acabó.",
+    "¿Tú te habrías creído los panfletos? Dímelo en los comentarios."
+  ]
+}
