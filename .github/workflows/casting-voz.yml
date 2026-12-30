@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voz: [qwen-cuentista, qwen-ella, qwen-veterano, vox-cuentista, vox-ella, vox-veterano]
+        voz: [vox-cuentista, vox-ella, vox-veterano]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,8 +28,10 @@ jobs:
           V: ${{ matrix.voz }}
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg sox
-          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          case "$V" in qwen*) pip install qwen-tts;; *) pip install voxcpm;; esac
+          # VoxCPM usa torch.jit.script, que ya no existe en el PyTorch más reciente
+          case "$V" in qwen*) T="torch torchaudio"; P=qwen-tts;; *) T="torch==2.8.0 torchaudio==2.8.0"; P="voxcpm torch==2.8.0 torchaudio==2.8.0";; esac
+          pip install $T --index-url https://download.pytorch.org/whl/cpu
+          pip install $P --extra-index-url https://download.pytorch.org/whl/cpu
           pip install soundfile faster-whisper scipy
           python herramientas/casting_voz.py "$V" "$V.wav"
           ffmpeg -loglevel error -y -i "$V.wav" -af loudnorm=I=-15:TP=-1.5 -ar 48000 -b:a 160k "$V.mp3"
