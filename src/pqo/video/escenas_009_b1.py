@@ -90,7 +90,7 @@ ESCENAS = [
                            (18, 0.7, "Port (babor)", 1430, 130, 66, CIAN)],
                 lambda L, t, dur, ctx: rotulo(L, 490, 130, "Starboard (estribor)", 66, NARANJA, rebote(prog(t, ctx.rel(18) + 1.3, 0.3)))), "impacto"),
     (19, escena("aletas"), "barrido"),
-    (20, escena("dron", [(20, 1.2, "faltan las imágenes", 960, 120, 66, AMARILLO), (21, 0.2, "2022", 330, 130, 100, CIAN)]), "silbido"),
+    (20, escena("dron", [(20, 1.2, "faltan las imágenes", 960, 120, 66, AMARILLO), (21, 0.2, "2022", 1690, 130, 100, CIAN)]), "silbido"),
     (22, escena("dos_barcos", [(22, 0.3, "junio de 2023", 400, 130, 76, CIAN), (23, 0.2, "Starboard, solo", 960, 130, 76, NARANJA)]), "impacto"),
     (24, escena("agarra", [(24, 1.2, "2,5 metros", 1300, 130, 80, CIAN), (25, 0.5, "la aleta izquierda", 960, 130, 70, AMARILLO), (26, 0, " ", -900, -900, 10, GRIS)], _reloj), "barrido"),
     (27, escena("tesoro", [(27, 1.6, "¡el hígado!", 960, 130, 96, NARANJA)]), "impacto"),
