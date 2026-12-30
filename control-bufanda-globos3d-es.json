@@ -1,0 +1,51 @@
+{
+  "short": "globos3d",
+  "idioma": "es",
+  "duracion_s": 38.74,
+  "alineacion": "reconocedor de voz en 9 de 9 líneas; proporcional en el resto",
+  "escenas": [
+    [
+      0.0,
+      "gancho"
+    ],
+    [
+      5.430000000000001,
+      "sueno"
+    ],
+    [
+      10.9,
+      "plan"
+    ],
+    [
+      15.72,
+      "sube"
+    ],
+    [
+      19.5,
+      "avion"
+    ],
+    [
+      23.5,
+      "pistola"
+    ],
+    [
+      27.36,
+      "cable"
+    ],
+    [
+      31.099999999999998,
+      "final"
+    ]
+  ],
+  "texto": [
+    "Este hombre ató cuarenta y dos globos a una silla de jardín. Y funcionó demasiado bien.",
+    "California, mil novecientos ochenta y dos. Larry Walters es camionero y sueña con volar.",
+    "¿Su plan? Subir flotando y pinchar los globos con una pistola de perdigones para bajar.",
+    "Pero cuando se suelta la cuerda, sale disparado hacia el cielo.",
+    "Llega a casi cinco mil metros. Lo vieron hasta pilotos de avión.",
+    "Pincha unos cuantos globos. Y entonces, se le cae la pistola.",
+    "Al bajar, se engancha en un cable eléctrico, y se va la luz.",
+    "Sobrevivió, le pusieron una multa y dijo que no lo volvería a hacer jamás.",
+    "¿Tú qué habrías hecho ahí arriba? Dímelo en los comentarios."
+  ]
+}
