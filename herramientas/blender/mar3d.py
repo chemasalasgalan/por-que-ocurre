@@ -176,11 +176,12 @@ class Tiburon(Cuerpo):
         # boca: arco oscuro bajo el morro, con dientes
         b = s.en(.09)
         s.boca = vacio(b, (0.010, 0, -0.050), (0, 0.22, 0))
-        esfera((0, 0, 0), 0.060, mat((96, 28, 40), 0.5), s.boca, (0.72, 0.98, 0.34), seg=32)
+        esfera((0, 0, -0.002), 0.058, mat((96, 28, 40), 0.5), s.boca, (0.72, 0.96, 0.22), seg=32)
+        d = vacio(b, (0.010, 0, -0.050), (0, 0.22, 0))          # los dientes no se estiran al abrir la boca
         W = mat((255, 255, 252), 0.2, 0.6)
         for k in range(11):
             a = -1.25 + 0.25 * k
-            cono((0.040 * math.cos(a), 0.056 * math.sin(a), 0.004), 0.0075, 0.0008, 0.018, W, s.boca, (math.pi, 0, 0), 10)
+            cono((0.040 * math.cos(a), 0.056 * math.sin(a), 0.000), 0.0075, 0.0008, 0.018, W, d, (math.pi, 0, 0), 10)
         for l in (1, -1):                                      # branquias
             for k in range(4):
                 q = .185 + .016 * k
@@ -188,7 +189,7 @@ class Tiburon(Cuerpo):
                 Tubo([s.sup(q, a if l > 0 else math.pi - a, 1.004) for a in (-0.32, 0.0, 0.36)], 0.0026, mat((58, 70, 86), 0.7), e)
         s.higado = None
         if higado_:
-            s.higado = higado(.17, s.en(.42))
+            s.higado = higado(.17, s.en(.42), 1.1)
             s.higado.location = (0.02, 0, -0.012)
         if tag:                                                # marca de los científicos, en la base de la aleta
             t = vacio(s.en(.42), (0, 0.02, s.sup(.42, math.pi / 2)[2] + .012))
@@ -228,11 +229,12 @@ class Orca(Cuerpo):
         s.pico = s.en(.0)
         b = s.en(.05)
         s.boca = vacio(b, (0.012, 0, -0.030), (0, 0.10, 0))
-        esfera((0, 0, 0), 0.055, mat((150, 60, 74), 0.5), s.boca, (0.95, 0.90, 0.30), seg=32)
+        esfera((0, 0, -0.002), 0.053, mat((150, 60, 74), 0.5), s.boca, (0.95, 0.90, 0.22), seg=32)
+        d = vacio(b, (0.012, 0, -0.030), (0, 0.10, 0))
         W = mat((255, 255, 250), 0.2, 0.6)
         for k in range(9):
             a = -1.2 + 0.3 * k
-            cono((0.050 * math.cos(a), 0.047 * math.sin(a), 0.008), 0.0065, 0.002, 0.014, W, s.boca, (math.pi, 0, 0), 10)
+            cono((0.050 * math.cos(a), 0.047 * math.sin(a), 0.004), 0.0065, 0.002, 0.014, W, d, (math.pi, 0, 0), 10)
         for l in (1, -1):                                      # sonrisa: línea clara de la boca
             pts = []
             for q in (.03, .055, .08, .105):
@@ -297,10 +299,10 @@ def pez(m, e=1.0, padre=None, p=(0, 0, 0)):
     return v
 
 
-def higado(r=0.3, padre=None):
+def higado(r=0.3, padre=None, brilla=0.25):
     """Dos lóbulos largos, lisos y dorados, unidos por delante (hacia +X)."""
     v = vacio(padre)
-    m = mat((226, 132, 58), 0.22, 0.8, 0.25)
+    m = mat((226, 132, 58), 0.22, 0.8, brilla)
     for l, k in ((1, 1.0), (-1, 0.88)):
         esfera((-0.55 * r * k, 0.27 * r * l, 0), r * 0.42, m, v, (2.3 * k, 0.72, 0.62), (0, 0, 0.12 * l), 48)
     esfera((0.28 * r, 0, 0.02 * r), r * 0.42, m, v, (1.0, 1.15, 0.68), seg=48)
