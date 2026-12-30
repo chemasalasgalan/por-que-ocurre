@@ -23,3 +23,5 @@ No es para niños · contenido alterado: no (animación 3D propia, no realista) 
 DATOS
 Los mismos del Short en inglés, con sus fuentes: publicacion-en.txt («DATOS Y FUENTE» y «VERSIÓN NUEVA»).
 Miniatura: recursos/miniaturas/shorts/3d-onoda-es.jpg («LA GUERRA ACABÓ / ÉL NO SE LO CREYÓ»). Fecha propuesta: 6 ene 2027, 18:00.
+
+VERSIÓN (30 dic 2026): ejecución 52826389151 (remontaje de 52787700779 con el botón final corregido), bufanda-onoda-es.mp4 en `entregas`, 44,4 s, SHA-256 0507be88e304f254dc6ae98fd12a77ecbb38799d6306c6a7c62b0583249fd3dd, voz «veterano», -14,2 LUFS
