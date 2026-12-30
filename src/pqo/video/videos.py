@@ -73,6 +73,15 @@ VIDEOS = {
                       "b2": "Tres maneras de confundir al viento", "b3": "Por qué creció 300 metros más"},
         "miniatura": "recursos/miniaturas/008-principal.jpg",
     },
+    "009": {
+        "carpeta": "009-orcas-higado",
+        "bloques": {b: (f"{b}.txt", f"pqo.video.escenas_009_{b}") for b in ("apertura", "b1", "b2", "b3", "b4")},
+        "capitulos": {"apertura": "Un tiburón blanco al que le falta una cosa", "b1": "El crimen: dos orcas con la aleta caída",
+                      "b2": "El botín: por qué el hígado", "b3": "El golpe: así se lo quitan",
+                      "b4": "La huida: 17 tiburones en menos de ocho horas"},
+        "blender": "orcas3d",
+        "miniatura": "recursos/miniaturas/009-principal.jpg",
+    },
 }
 
 
