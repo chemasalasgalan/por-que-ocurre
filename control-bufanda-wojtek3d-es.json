@@ -1,0 +1,61 @@
+{
+  "short": "wojtek3d",
+  "idioma": "es",
+  "duracion_s": 36.92,
+  "alineacion": "reconocedor de voz en 10 de 11 líneas; proporcional en el resto",
+  "escenas": [
+    [
+      0.0,
+      "gancho"
+    ],
+    [
+      4.17,
+      "huerfano"
+    ],
+    [
+      10.02,
+      "cachorro"
+    ],
+    [
+      11.68,
+      "barco"
+    ],
+    [
+      14.08,
+      "papeles"
+    ],
+    [
+      17.22,
+      "alistado"
+    ],
+    [
+      19.799999999999997,
+      "numero"
+    ],
+    [
+      21.979999999999997,
+      "cajas"
+    ],
+    [
+      28.13,
+      "cabo"
+    ],
+    [
+      29.54,
+      "insignia"
+    ]
+  ],
+  "texto": [
+    "Este oso tenía rango, número de soldado y hasta lo ascendieron.",
+    "En mil novecientos cuarenta y dos, en Irán, unos soldados polacos adoptan a un osezno huérfano.",
+    "Lo llaman Voytek.",
+    "Entonces, la compañía se va a Italia.",
+    "Pero para ir con ellos, el oso tenía que estar alistado.",
+    "Y eso hicieron. Alistaron al oso.",
+    "Soldado raso, con su propio número.",
+    "En el cuarenta y cuatro, en Monte Cassino, hay testigos que dicen que cargaba cajas de munición de artillería.",
+    "Lo ascendieron a cabo.",
+    "¿Y el nuevo emblema de su compañía? Un oso con un proyectil.",
+    "¿Tú servirías con un oso? Dímelo en los comentarios."
+  ]
+}
