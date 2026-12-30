@@ -31,7 +31,7 @@ NEGRO = (20, 20, 24)
 BLANCO = (255, 255, 255)
 MOSTAZA = (242, 176, 44)
 # en: am_fenrir a 1,12 (unas 166 palabras por minuto), elegida por Chema el 22 dic 2026
-VOCES = {"en": ("am_fenrir", 1.12), "es": ("vecino", 1.0)}   # es: la voz de Por Qué Ocurre (Qwen3-TTS)
+VOCES = {"en": ("am_fenrir", 1.12), "es": ("veterano", 1.0)}   # es: elegida el 30 dic 2026 (Qwen3-TTS)
 SUB_Y = 1470
 GANCHO_HASTA = 2.0          # segundos que se ve el rótulo inicial
 

@@ -59,9 +59,9 @@ def simular(lineas: list[str]):
 
 
 def sintetizar(lineas: list[str], voz: str, velocidad: float, idioma: str = "es"):
-    if voz == "vecino":                       # Qwen3-TTS; las demás voces son de Kokoro
-        from . import voz_qwen as Q
-        audios, informe = Q.frases(lineas)
+    from . import voz_qwen as Q
+    if voz in Q.VOCES:                        # Qwen3-TTS; las demás voces son de Kokoro
+        audios, informe = Q.frases(lineas, voz)
         flojas = [f["linea"] for f in informe if f["parecido"] < 0.85]
         if flojas:
             print(f"Aviso: líneas que conviene escuchar: {flojas}")

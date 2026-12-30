@@ -1,4 +1,4 @@
-"""Voz «vecino» con Qwen3-TTS (Apache 2.0), frase a frase y con control de calidad.
+"""Voces «vecino» (Por Qué Ocurre) y «veterano» (La Bufanda Cuenta) con Qwen3-TTS (Apache 2.0), frase a frase y con control de calidad.
 
 Cada frase se dice, se escucha con el reconocedor de voz y, si no se entiende bien o va a un ritmo raro, se repite con
 otra semilla; se queda la mejor toma.
@@ -20,6 +20,17 @@ REF_TEXTO = ("Imagina que ahora mismo, sin avisar, la Tierra deja de girar. El s
              "Sales disparado hacia el este a casi mil trescientos kilómetros por hora. "
              "Y contigo salen los coches, los árboles... ¡y hasta el mar! "
              "¿Y sabes qué es lo peor? Que salir volando no es lo peor. Lo peor es lo que viene después.")
+
+
+# voz: referencia, lo que dice y su ritmo natural en sílabas por segundo
+VOCES = {
+    "vecino": (REF, REF_TEXTO, 6.6),
+    "veterano": (REF.with_name("veterano.wav"),
+                 "La Segunda Guerra Mundial acabó en el cuarenta y cinco. Este soldado siguió luchando hasta el setenta y cuatro. "
+                 "¿Sus órdenes? No rendirse jamás. Un día, del cielo caen panfletos: ¡la guerra ha terminado! "
+                 "Pero él cree que es una trampa. Así que se queda en la selva casi veintinueve años. "
+                 "¿Y tú? ¿Te lo habrías creído?", 6.2),
+}
 
 
 def letras(s: str) -> str:
@@ -62,24 +73,25 @@ def recorta(x: np.ndarray, tope: float = 0.20) -> np.ndarray:
     return y
 
 
-def nota(igual: float, silabas_s: float) -> float:
-    return igual - 0.06 * max(0.0, abs(silabas_s - 6.6) - 1.2)
+def nota(igual: float, silabas_s: float, natural: float = 6.6) -> float:
+    return igual - 0.06 * max(0.0, abs(silabas_s - natural) - 1.2)
 
 
 def silabas(s: str) -> int:
     return max(1, len(re.findall(r"[aeiouáéíóúü]+", s.lower())))
 
 
-def frases(lineas: list[str]):
+def frases(lineas: list[str], voz: str = "vecino"):
     """Devuelve el audio de cada línea a 24 kHz y un informe con la nota de cada una."""
     import torch
     from faster_whisper import WhisperModel
     from qwen_tts import Qwen3TTSModel
 
+    ref, ref_texto, natural = VOCES[voz]
     torch.set_num_threads(4)
     oye = WhisperModel("small", device="cpu", compute_type="int8")
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
-    p = m.create_voice_clone_prompt(ref_audio=str(REF), ref_text=REF_TEXTO)
+    p = m.create_voice_clone_prompt(ref_audio=str(ref), ref_text=ref_texto)
     audios, informe = [], []
     for n, linea in enumerate(lineas):
         mejor = None
@@ -94,7 +106,7 @@ def frases(lineas: list[str]):
             seg, _ = oye.transcribe(resample_poly(x, 16000, FS).astype(np.float32), language="es", beam_size=5)
             oido = " ".join(s.text.strip() for s in seg)
             igual, ritmo = parecido(linea, oido), silabas(linea) / (len(x) / FS)
-            v = nota(igual, ritmo)
+            v = nota(igual, ritmo, natural)
             if mejor is None or v > mejor[0]:
                 mejor = (v, x, igual, ritmo, toma + 1, oido)
             if v >= 0.96:
