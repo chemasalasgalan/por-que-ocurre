@@ -52,10 +52,10 @@ def banner(idioma: str, salida: Path):
     # personaje a la izquierda de la zona segura, con la cola de la bufanda hacia el texto
     dibujar(d, 800 * S, (sy1 - 6) * S, 70 * S, replace(POSES["senala"], bufanda=1.0), "risa", mira=1)
     x0 = 960
-    d.text((x0 * S, (H / 2 - 55) * S), NOMBRE[idioma], font=f(F_NEGRA, 140 if idioma == "en" else 104),
+    d.text((x0 * S, (H / 2 - 55) * S), NOMBRE[idioma], font=f(F_NEGRA, 140 if idioma == "en" else 88),
            fill=CREMA, anchor="lm")
     d.rectangle([x0 * S, (H / 2 + 22) * S, (x0 + 140) * S, (H / 2 + 34) * S], fill=BUFANDA)
-    d.text((x0 * S, (H / 2 + 85) * S), LEMA[idioma], font=f(F_BOLD, 50), fill=MOSTAZA, anchor="lm")
+    d.text((x0 * S, (H / 2 + 85) * S), LEMA[idioma], font=f(F_BOLD, 50 if idioma == "en" else 41), fill=MOSTAZA, anchor="lm")
     img.resize((W, H), Image.LANCZOS).save(salida / f"banner-{idioma}.png")
 
 
