@@ -58,7 +58,7 @@ def receptores(L, t, dur, ctx):
 def calendario(L, t, dur, ctx):
     """13: 16 de los 17 no vuelven hasta el verano siguiente, o más tarde."""
     for i, s in enumerate(MESES):
-        p = rebote(prog(t, 0.15 + 0.16 * i, 0.25))
+        p = rebote(prog(t, 0.02 + 0.16 * i, 0.25))
         x, y = 400 + 280 * (i % 5) + (140 if i > 4 else 0), 345 + 262 * (i // 5)
         verano = i == 8
         L.caja(x, y, 236 * p, 236 * p, relleno=(248, 248, 244), radio=26)
@@ -70,7 +70,7 @@ def calendario(L, t, dur, ctx):
                 L.linea(x - 84, y + 84, x + 74, y + 84, CIAN, 10)
             else:
                 tachon(L, x, y + 34, 46, prog(t, 0.6 + 0.2 * i, 0.25), (190, 200, 210), 14)
-    rotulo(L, 960, 110, "16 de 17", 90, AMARILLO, rebote(prog(t, 0.2, 0.3)))
+    rotulo(L, 960, 110, "16 de 17", 90, AMARILLO, rebote(prog(t, 0.0, 0.3)))
     rotulo(L, 960, 800, "hasta el verano siguiente, o más tarde", 58, CIAN, rebote(prog(t, 2.6, 0.3)))
 
 
@@ -83,6 +83,8 @@ def australia(L, t, dur, ctx):
         return
     if t < r22:
         chincheta(L, *AUSTRALIA.xy(136.1, -35.2), prog(t, r21, 0.6), "islas Neptune", AMARILLO, 1, 46)
+    if t < r21 + 0.9:
+        return
     L.caja(960, 250, 1560, 330, relleno=PANEL, borde=(70, 84, 104), grosor=4, radio=34)
     rotulo(L, 960, 125, "12 años: 6 ausencias largas", 58, CIAN, rebote(prog(t, r21 + 1.0, 0.3)))
     for i in range(6):
@@ -111,10 +113,10 @@ def _cazas(L, t, dur, ctx):
         L.caja(960, 190, 1500 * p, 300, relleno=PANEL, borde=(70, 84, 104), grosor=4, radio=30)
         if p > 0.95:
             q = suave(prog(t, r30 + 1.0, 0.8))
-            L.texto(330, 130, "normal", 48, BLANCO, "black")
+            L.texto(366, 130, "normal", 48, BLANCO, "black")
             L.caja(520 + 520 * q, 130, 1040 * q, 70, relleno=(98, 160, 210), radio=14)
             q = suave(prog(t, r30 + 3.0, 0.8))
-            L.texto(330, 245, "con orcas", 48, AMARILLO, "black")
+            L.texto(366, 245, "con orcas", 48, AMARILLO, "black")
             w = 40 + 220 * q
             L.caja(520 + w / 2, 245, w, 70, relleno=ROJO, radio=14)
             if t > r30 + 4.4:

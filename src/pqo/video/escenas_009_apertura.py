@@ -18,7 +18,7 @@ def _lista(L, t, dur, ctx):
 
 
 ESCENAS = [
-    (1, escena("ap_playa", [(1, 0.5, "Sudáfrica", 330, 130, 64, CIAN), (3, 0.9, "falta el hígado", 960, 130, 92, ROJO)], _lista), "impacto"),
+    (1, escena("ap_playa", [(1, 0.5, "Sudáfrica", 330, 130, 64, CIAN, 3.5), (3, 0.9, "falta el hígado", 960, 130, 92, ROJO)], _lista), "impacto"),
     (4, escena("ap_sombra", [(4, 3.4, "y ha dejado todo lo demás", 960, 130, 66, AMARILLO)]), "silbido"),
     (5, escena("ap_ocho", [(5, 1.9, "por lo menos 8", 960, 130, 92, AMARILLO)]), "impacto"),
     (6, escena("ap_rueda", [(6, 0.3, "los sospechosos", 960, 120, 80, AMARILLO, 1.9), (6, 2.3, "¿por qué esa pieza?", 1300, 130, 66, NARANJA)]), "barrido"),

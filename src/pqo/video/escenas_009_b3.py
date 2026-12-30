@@ -36,7 +36,7 @@ ESCENAS = [
     (4, escena("joven", [(4, 1.4, "unos 2 metros", 960, 130, 80, CIAN)]), "barrido"),
     (5, escena("empuje", [(5, 0.1, "paso 1: sacarlo de su terreno", 960, 130, 70, AMARILLO), (6, 0.8, "hacia arriba", 1500, 200, 72, CIAN), (7, 1.0, "la mitad de salidas", 960, 130, 76, ROJO)]), "impacto"),
     (8, escena("vuelta", [(8, 0.1, "paso 2: darle la vuelta", 960, 130, 76, AMARILLO), (9, 0.3, "panza arriba", 960, 130, 84, CIAN), (10, 1.8, "se apagan", 960, 130, 96, NARANJA), (11, 2.7, "inmovilidad tónica", 960, 130, 84, AMARILLO)]), "impacto"),
-    (12, escena("buceador", [(12, 0.8, "así los examinan", 960, 130, 70, CIAN), (13, 1.6, "¿lo hacen por eso? probablemente", 960, 130, 62, AMARILLO)]), "barrido"),
+    (12, escena("buceador", [(12, 0.8, "así los examinan", 960, 130, 70, CIAN), (13, 1.6, "¿lo hacen por eso? probablemente", 470, 130, 48, AMARILLO)]), "barrido"),
     (14, escena("mandibula2", [(14, 1.3, "controlar la boca", 960, 130, 76, AMARILLO)], nombre="mandibula2"), "silbido"),
     (15, escena("fuerza", [(15, 3.2, "unos 300 kg", 960, 120, 100, ROJO)]), "impacto"),
     (16, escena("hondo", [(16, 0.1, "paso 3: la extracción", 960, 130, 76, AMARILLO), (17, 0, " ", -900, -900, 10, GRIS), (18, 0.5, "¡el hígado!", 960, 130, 100, NARANJA)], _bajo_el_agua), "impacto"),

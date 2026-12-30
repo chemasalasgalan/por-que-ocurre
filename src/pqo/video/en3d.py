@@ -28,6 +28,7 @@ def escena(nombre3d, rotulos=(), extra=None, nombre=None):
             ini = max(0.0, ctx.rel(linea)) + d
             sig = [ctx.rel(n) for n in lineas if n > linea]
             fin = ini + r[7] if len(r) > 7 else (min(sig) if sig else dur + 9)
+            fin = min([fin] + [q for q in (max(0.0, ctx.rel(o[0])) + o[1] for o in rotulos if o[3:5] == (x, y)) if q > ini])   # el nuevo quita al anterior
             if ini <= t < fin:
                 rotulo(L, x, y, texto, tam, color, rebote(prog(t, ini, 0.3)))
     f.__name__ = nombre or nombre3d
