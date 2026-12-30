@@ -88,6 +88,15 @@ def preparar(nombre, idioma, simulado, con_cierre=None):
                 frases=frases, idioma=idioma, cierre=cierre, inicio_cierre=inicio_cierre)
 
 
+def boton_cierre(rotulo):
+    """Bordes del botón y tamaño de letra: el texto siempre queda dentro, con 45 px de aire a cada lado."""
+    tam = 44
+    while fuente(tam).getlength(rotulo) / S > 860 - 90:
+        tam -= 1
+    medio = max(370, fuente(tam).getlength(rotulo) / S / 2 + 45)
+    return 540 - medio, 540 + medio, tam
+
+
 def tarjeta_cierre(img, d, T, P):
     """Pregunta grande al final y aviso de suscripción, sobre la última escena oscurecida."""
     k = min(1.0, max(0.0, (T - P["inicio_cierre"]) / 0.35))
@@ -105,8 +114,9 @@ def tarjeta_cierre(img, d, T, P):
     texto(d, 540, 760, l1, 84 * esc, BLANCO, NEGRO, 10)
     texto(d, 540, 870, l2, 84 * esc, MOSTAZA, NEGRO, 10)
     texto(d, 540, 1000, "↓   ↓   ↓", 64 * esc, BLANCO, NEGRO, 8)
-    d.rounded_rectangle([170 * S, 1150 * S, 910 * S, 1250 * S], radius=50 * S, fill=(214, 52, 52))
-    texto(d, 540, 1200, P["cierre"]["abajo"], 44, BLANCO, NEGRO, 0)
+    izq, dcha, tam = boton_cierre(P["cierre"]["abajo"])
+    d.rounded_rectangle([izq * S, 1150 * S, dcha * S, 1250 * S], radius=50 * S, fill=(214, 52, 52))
+    texto(d, 540, 1200, P["cierre"]["abajo"], tam, BLANCO, NEGRO, 0)
     return d
 
 

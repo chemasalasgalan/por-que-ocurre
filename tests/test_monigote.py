@@ -109,3 +109,12 @@ def test_shorts_en_espanol(nombre):
                 getattr(G, escena)(d, k * 0.05, 4.0, k * 0.05, 1, "es")
     finally:
         short_s1.IDIOMA = "en"
+
+
+def test_boton_de_suscripcion_sin_salirse():
+    """El aviso de suscripción cabe dentro del botón rojo, y el botón, dentro del panel."""
+    import short_bufanda as B
+    for idioma, cierre in B.CIERRE.items():
+        izq, dcha, tam = B.boton_cierre(cierre["abajo"])
+        assert 60 <= izq and dcha <= 1020
+        assert B.fuente(tam).getlength(cierre["abajo"]) / B.S <= dcha - izq - 88, idioma
