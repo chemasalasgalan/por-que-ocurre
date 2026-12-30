@@ -51,12 +51,12 @@ def viaje(L, t, dur, ctx):
             rotulo(L, 640, 140, f"{_miles(4000 * suave(prog(t, r11, 1.2)))} km", 116, AMARILLO, rebote(prog(t, r11 - 0.1, 0.3)), literal=True)
         if t >= r12:
             q = prog(t, r12, 0.4)                               # plato casi vacío
-            L.circulo(520, 560, 170 * rebote(q), relleno=(246, 246, 248), borde=GRIS, grosor=6)
-            L.circulo(520, 560, 112 * rebote(q), relleno=(226, 230, 236))
+            L.circulo(1180, 630, 170 * rebote(q), relleno=(246, 246, 248), borde=GRIS, grosor=6)
+            L.circulo(1180, 630, 112 * rebote(q), relleno=(226, 230, 236))
             if q > 0.8:
-                L.elipse(520, 560, 40, 18, relleno=NARANJA)
-                L.poligono([(556, 560), (590, 540), (590, 580)], NARANJA)
-            rotulo(L, 520, 790, "comen bastante menos", 54, NARANJA, rebote(prog(t, r12 + 0.5, 0.3)))
+                L.elipse(1180, 630, 40, 18, relleno=NARANJA)
+                L.poligono([(1216, 630), (1250, 610), (1250, 650)], NARANJA)
+            rotulo(L, 1180, 850, "comen bastante menos", 54, NARANJA, rebote(prog(t, r12 + 0.5, 0.3)))
     else:
         EUROPA.dibuja(L, t - m, r12 - m, 0.08)
         a, b, c = (-3.7, 40.4), (37.6, 55.75), (45.5, 57.5)
