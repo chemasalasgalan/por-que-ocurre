@@ -354,7 +354,7 @@ def dientes():
     """La pista: huellas de dientes de orca. Primero la lupa; después, la dueña de los dientes."""
     agua(lejos=16)
     o, l, B, cam = Orca(5.0, True), _lupa(), Burbujas(24), camara(35)
-    s = Tiburon(3.6, (142, 128, 112))
+    s = Tiburon(3.6, (142, 128, 112), siete=True)
     M = mat((74, 62, 58), 0.8)
     for k in range(9):                                         # dos arcos de marcas en el costado que mira a la cámara
         for z, u in ((0.30, 1), (0.62, -1)):
@@ -391,7 +391,7 @@ def pareja():
 
 
 PLANOS["pareja"] = [(15, 0, (0, -7.0, 0.4), (0, 2, 0.2), 32), (16, 0, (0, -6.2, 1.2), (0, 1, 0.2), 32), (17, 0, (0, 8.6, 3.0), (0, 1.0, 0.4), 32),
-                    (17, 2.4, (1.9, 6.4, 2.0), (1.9, 1.3, 0.8), 38), (17, 4.4, (-1.9, 6.4, 2.0), (-1.9, 1.3, 0.8), 38), (18, 0, (0, -7.0, 0.8), (0, 1, 0.3), 34)]
+                    (17, 3.4, (1.9, 6.4, 2.0), (1.9, 1.3, 0.8), 38), (17, 5.1, (-1.9, 6.4, 2.0), (-1.9, 1.3, 0.8), 38), (18, 0, (0, -7.0, 0.8), (0, 1, 0.3), 34)]
 
 
 def _superficie(**k):
@@ -455,7 +455,7 @@ def dron():
     return f
 
 
-PLANOS["dron"] = [(20, 0, (1.4, -5.4, 4.6), (0, 0, 4.2), 32), (21, 0, (0.6, -7.6, 7.4), (0.2, 1.2, 1.2), 30), (21, 2.4, (0.6, -4.6, 7.4), (0.6, 1.8, 0), 32)]
+PLANOS["dron"] = [(20, 0, (1.4, -5.4, 4.6), (0, 0, 4.2), 32), (21, 0, (0.4, -1.6, 9.4), (0.3, 1.5, 0), 32), (21, 2.4, (-0.4, 0.9, 7.2), (-0.2, 2.1, 0), 34)]
 
 
 def dos_barcos():
@@ -567,7 +567,7 @@ def siete_branquias():
     ss = []
     for k in range(17):
         x, y = -4.6 + 1.85 * (k % 6) + 0.6 * ((k // 6) % 2) + rng.uniform(-0.2, 0.2), 4.6 - 2.1 * (k // 6) + rng.uniform(-0.2, 0.2)
-        s = _varado((x, y, 0), rng.uniform(-0.3, 0.6), 1.75, True, lomo=(150, 132, 108), panza=(240, 232, 216))
+        s = _varado((x, y, 0), rng.uniform(-0.3, 0.6), 1.75, True, lomo=(150, 132, 108), panza=(240, 232, 216), siete=True)
         ss.append(s)
     camara(33)
 
@@ -1143,7 +1143,7 @@ def misterio():
     """Marcas de estiramiento en el cuerpo de un tiburón."""
     ola = playa()
     s = _varado((0, 1.6, 0), 0.2, 4.8)
-    M = mat((70, 84, 100), 0.8)
+    M = mat((186, 190, 198), 0.8)
     for k in range(7):
         q = .40 + .035 * k
         a = s.en(q)

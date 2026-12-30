@@ -78,3 +78,11 @@ Título: «solo por el hígado» no es exacto; mejor «¿Por qué las orcas abre
 Cómo se enteran los tiburones: el guion dice que es suposición nuestra. Imagen: sin sangre ni primeros planos de la herida.
 
 Segundo veredicto (29 dic): «listo» para enviar a Chema; retoques aplicados.
+
+## Tras montar el vídeo (30 dic)
+
+| Dato | Fuente | Estado |
+| --- | --- | --- |
+| Sin tiburones blancos, las focas pueden cazar pingüinos o competir por el pescado que comen | eurekalert.org/news-releases/957266 | Abierta (texto del comunicado) |
+| Port, aleta a la izquierda; Starboard, a la derecha | mg.co.za/?p=542147 (Mail & Guardian) | Abierta (extracto) |
+| Tiburón de siete branquias: siete ranuras y una sola aleta dorsal, muy atrás | rasgo de la especie, usado en el dibujo | Conocimiento general |

@@ -155,7 +155,7 @@ ESCENAS = [
     (28, escena("fiesta", [(28, 0.9, "¡los elefantes marinos!", 960, 130, 76, AMARILLO), (29, *VACIA), (30, *VACIA), (31, 0.6, "su guardaespaldas", 960, 130, 80, NARANJA)], _cazas), "toque2"),
     (32, escena("jaula_vacia", [(32, 0.4, "Sudáfrica", 330, 130, 76, CIAN), (33, 3.0, "antes: solo 2 ausencias", 960, 130, 68, VERDE), (34, 0.9, "semanas... y meses", 960, 130, 80, ROJO)]), "silbido"),
     (35, escena("trono", [(36, 1.3, "el tiburón cobrizo", 960, 130, 76, NARANJA, 2.0), (36, 3.6, "adivina quién lo caza", 960, 130, 72, AMARILLO)]), "impacto"),
-    (37, escena("cadena", [(37, 1.6, "focas sin miedo", 960, 130, 76, AMARILLO, 3.0), (37, 4.9, "menos peces", 960, 130, 76, CIAN, 2.2), (37, 7.3, "¿y los pingüinos?", 960, 130, 76, ROJO)]), "barrido"),
+    (37, escena("cadena", [(37, 1.6, "focas sin miedo", 960, 130, 76, AMARILLO, 3.0), (37, 5.4, "¿comerán más pescado?", 960, 130, 76, CIAN, 1.8), (37, 7.3, "¿y los pingüinos?", 960, 130, 76, ROJO)]), "barrido"),
     (38, escena("pesca", [(38, 1.7, "la pesca también cuenta", 960, 130, 70, AMARILLO), (39, 1.0, "pero no explica un vacío tan de golpe", 960, 130, 58, ROJO)]), "barrido"),
     (40, escena("torre"), "barrido"),
     (41, escena("playa_fin", [(42, 1.1, "una clase de economía", 960, 120, 76, AMARILLO)]), "barrido"),
@@ -166,7 +166,7 @@ ESCENAS = [
 ]
 EFECTOS = [(3, 1.4, "toque"), (5, 2.9, "impacto"), (7, 0.0, "barrido"), (10, 0.0, "toque"), (10, 0.8, "toque2"), (11, 0.4, "toque"), (11, 1.7, "impacto"), (13, 2.6, "impacto"), (15, 0.0, "barrido"),
            (16, 2.2, "impacto"), (18, 1.8, "toque"), (18, 3.5, "toque2"), (21, 2.4, "toque"), (21, 5.0, "impacto"), (24, 3.6, "toque"), (25, 0.0, "barrido"), (27, 0.3, "toque2"), (29, 0.3, "toque"), (30, 3.0, "impacto"),
-           (31, 0.2, "impacto"), (34, 0.9, "impacto"), (36, 3.6, "impacto"), (37, 4.9, "toque"), (37, 7.3, "toque2"), (39, 0.0, "barrido"), (40, 1.2, "impacto"), (42, 1.1, "impacto"), (44, 3.4, "toque2")]
+           (31, 0.2, "impacto"), (34, 0.9, "impacto"), (36, 3.6, "impacto"), (37, 5.4, "toque"), (37, 7.3, "toque2"), (39, 0.0, "barrido"), (40, 1.2, "impacto"), (42, 1.1, "impacto"), (44, 3.4, "toque2")]
 SILENCIOS = [(6, 0.3), (12, 0.3), (17, 0.3), (46, 0.5)]
 MOSTRAR = {**MOSTRAR}
 CLAVES = {"higado": "naranja", "tiburon": "cian", "tiburones": "cian", "orca": "amarillo", "orcas": "amarillo", "diecisiete": "amarillo", "meses": "naranja", "nadie": "naranja", "cobrizo": "naranja",
