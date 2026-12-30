@@ -1,0 +1,43 @@
+name: Casting de voz
+
+# Muestras de voces para un canal, con modelos libres de uso comercial (Apache 2.0). Sin claves, cuentas ni gasto.
+on:
+  workflow_dispatch:
+  push:
+    branches: [casting-bufanda]
+    paths: ["herramientas/casting_voz.py", ".github/workflows/casting-voz.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        voz: [qwen-cuentista, qwen-ella, qwen-veterano, vox-cuentista, vox-ella, vox-veterano]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ matrix.voz }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg sox
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          case "$V" in qwen*) pip install qwen-tts;; *) pip install voxcpm;; esac
+          pip install soundfile faster-whisper scipy
+          python herramientas/casting_voz.py "$V" "$V.wav"
+          ffmpeg -loglevel error -y -i "$V.wav" -af loudnorm=I=-15:TP=-1.5 -ar 48000 -b:a 160k "$V.mp3"
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch entregas "$URL" entregas
+          mkdir -p entregas/voces-bufanda && cp "$V.mp3" "$V.wav" entregas/voces-bufanda/
+          cd entregas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Casting: $V"
+          for i in 1 2 3 4 5 6 7 8; do git push -q "$URL" HEAD:entregas && break; git pull -q --rebase "$URL" entregas; sleep $((i * 4)); done
