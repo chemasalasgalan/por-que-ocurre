@@ -39,6 +39,12 @@
     const i = document.querySelector(sel); if (!i) throw 'sin selector de archivo';
     archivo(i, b, o.f + '.mp4', 'video/mp4'); await zz(6000);
   };
+  // Un canal nuevo no tiene idioma ni categoría por defecto: se eligen en cada subida si hace falta.
+  w.elegir = async (sel, re) => {
+    const c = dl().querySelector(sel); if (re.test(c.innerText.trim())) return;
+    (c.querySelector('ytcp-dropdown-trigger') || c).click(); await zz(2000);
+    [...document.querySelectorAll('tp-yt-paper-item')].find(x => x.offsetParent && re.test(x.innerText.trim()))?.click(); await zz(1500);
+  };
   w.fichar = async id => {
     const o = D.find(x => x.id == id), d = dl();
     const t = await poner(d.querySelector('#title-textarea #textbox'), o.t);
@@ -51,7 +57,9 @@
       if (i) archivo(i, b, 'mini.jpg', 'image/jpeg');
     }
     const mas = d.querySelector('#toggle-button');
-    if (mas && /Mostrar más|Show more/.test(mas.innerText)) mas.click(); await zz(1200);
+    if (mas && /Mostrar más|Show more/.test(mas.innerText)) mas.click(); await zz(2500);
+    await elegir('#language-input', o.idioma == 'en' ? /^(Idioma del vídeo\s+)?Inglés$/ : /^(Idioma del vídeo\s+)?Español$/);
+    await elegir('#category', /^Educación$/);
     if (!d.querySelector('#tags-container ytcp-chip')) {
       const ti = d.querySelector('#tags-container #text-input'); ti.focus(); ti.value = o.tags + ',';
       ti.dispatchEvent(new Event('input', { bubbles: true }));
@@ -62,6 +70,7 @@
     if (N.some(x => d.querySelector(`tp-yt-paper-radio-button[name=${x}]`)?.getAttribute('aria-checked') !== 'true')) throw 'declaraciones';
     const idioma = d.querySelector('#language-input')?.innerText || '';
     if (!(o.idioma == 'en' ? /Inglés|English/ : /Español/).test(idioma)) throw 'idioma ' + idioma;
+    if (!/Educación/.test(d.querySelector('#category')?.innerText)) throw 'categoría';
     return [n, d.querySelectorAll('#tags-container ytcp-chip').length + ' etiquetas', idioma.trim(), d.querySelector('#category')?.innerText.trim()].join(' · ');
   };
   // El día se elige pulsando en el calendario: el campo de texto no confirma la fecha si la ventana no tiene el foco.
