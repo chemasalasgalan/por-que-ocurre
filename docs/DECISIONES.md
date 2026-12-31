@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo | Quién |
 | --- | --- | --- | --- |
+| 31 dic 2026 | Tres primeros Shorts de La Bufanda Cuenta aprobados: Wojtek 2 ene, globos 4 ene, Onoda 6 ene, 18:00 | «los del español lo veo bien», tras recibirlos con título, miniatura y fecha | Chema |
 | 30 dic 2026 | 009 aprobado: estreno el domingo 24 ene 2027 a las 17:00 | Chema vio el vídeo completo («sí, estrenarlo») | Chema |
 | 30 dic 2026 | Voces: Por Qué Ocurre sigue con «vecino»; La Bufanda Cuenta, con «veterano» (voz 4 del casting) | Chema dejó elegir a Claude entre las dos que le gustan; una voz distinta por canal les da identidad propia y no obliga a rehacer el 009 | Claude, por encargo de Chema |
 | 30 dic 2026 | Crear el canal La Bufanda Cuenta (gemelo en español de Scarf Tales) | Ya hay segundo número para verificarlo | Chema |
